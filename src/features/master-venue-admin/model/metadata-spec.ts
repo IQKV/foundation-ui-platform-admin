@@ -14,11 +14,22 @@ export type MetadataFieldType =
   | "boolean"
   | "enum"
   | "enum_multi"
+  | "record_array"
   | "time";
 
 export interface MetadataFieldOption {
   value: string;
   label: string;
+}
+
+export interface MetadataRecordFieldDefinition {
+  key: string;
+  label: string;
+  type: "string" | "integer" | "decimal";
+  unit?: string;
+  placeholder?: string;
+  min?: number;
+  max?: number;
 }
 
 export interface MetadataFieldDefinition {
@@ -32,6 +43,7 @@ export interface MetadataFieldDefinition {
   min?: number;
   max?: number;
   options?: MetadataFieldOption[];
+  recordFields?: MetadataRecordFieldDefinition[];
   /** Rendered as a read-only chip; excluded from the edit drawer. */
   readOnly?: boolean;
 }
@@ -99,6 +111,20 @@ const CATERING_POLICY_OPTIONS: MetadataFieldOption[] = [
 
 export const METADATA_SECTIONS: MetadataSectionDefinition[] = [
   {
+    key: "profile",
+    label: "Venue category",
+    tab: "overview",
+    order: 0,
+    fields: [
+      {
+        key: "profile.category",
+        label: "Category",
+        type: "enum",
+        options: VENUE_TYPE_OPTIONS,
+      },
+    ],
+  },
+  {
     key: "basic",
     label: "Basic info",
     tab: "overview",
@@ -112,7 +138,7 @@ export const METADATA_SECTIONS: MetadataSectionDefinition[] = [
         hint: "Context not captured by the address.",
       },
       {
-        key: "amenities",
+        key: "basic.amenities",
         label: "Amenities",
         type: "string_array",
         placeholder: "Rooftop terrace, Built-in bar, Green room",
@@ -122,7 +148,7 @@ export const METADATA_SECTIONS: MetadataSectionDefinition[] = [
   },
   {
     key: "venue_type",
-    label: "Venue type",
+    label: "Legacy venue types",
     tab: "overview",
     order: 2,
     fields: [
@@ -131,6 +157,7 @@ export const METADATA_SECTIONS: MetadataSectionDefinition[] = [
         label: "Venue type(s)",
         type: "enum_multi",
         options: VENUE_TYPE_OPTIONS,
+        readOnly: true,
       },
     ],
   },
@@ -377,6 +404,17 @@ export const METADATA_SECTIONS: MetadataSectionDefinition[] = [
         label: "Rental fee (indicative)",
         type: "decimal",
         hint: "Indicative hire fee — not a confirmed quote.",
+      },
+      {
+        key: "pricing.price_lines",
+        label: "Price lines",
+        type: "record_array",
+        hint: "Venue pricing scraped from the source listing.",
+        recordFields: [
+          { key: "name", label: "Name", type: "string", placeholder: "Exclusive hire" },
+          { key: "amount", label: "Amount", type: "decimal", min: 0 },
+          { key: "unit", label: "Unit", type: "string", placeholder: "per person, min. spend" },
+        ],
       },
     ],
   },

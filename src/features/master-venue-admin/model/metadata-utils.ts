@@ -15,6 +15,22 @@ export interface MetadataDocument {
   items: MetadataItem[];
 }
 
+export interface MasterVenueMetadataSummary {
+  category: string | null;
+  amenityCount: number;
+  priceLineCount: number;
+}
+
+function isMetadataItem(value: unknown): value is MetadataItem {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    typeof (value as MetadataItem).group === "string" &&
+    typeof (value as MetadataItem).field === "string" &&
+    "value" in value
+  );
+}
+
 /**
  * Parse the raw `metadata` JSON string into the canonical document.
  * Returns an empty document for empty input and `null` when the string is not
@@ -48,6 +64,54 @@ export function parseMetadata(raw: string | null | undefined): MetadataDocument 
   }
 }
 
+/** Summarize current and legacy scraper rows for the master-venue listing. */
+export function summarizeMasterVenueMetadata(
+  raw: string | null | undefined,
+): MasterVenueMetadataSummary {
+  const empty: MasterVenueMetadataSummary = {
+    category: null,
+    amenityCount: 0,
+    priceLineCount: 0,
+  };
+  const metadata = parseMetadata(raw);
+  if (!metadata) return empty;
+
+  const items = (metadata.items as unknown[]).filter(isMetadataItem);
+  const primaryCategory = items.find(
+    (item) => item.group === "profile" && item.field === "category",
+  )?.value;
+  const legacyCategory = items.find(
+    (item) => item.group === "venue_type" && item.field === "venue_type",
+  )?.value;
+  const category =
+    (typeof primaryCategory === "string" && primaryCategory.trim()) ||
+    (typeof legacyCategory === "string" && legacyCategory.trim()) ||
+    null;
+
+  const currentAmenities = items
+    .filter((item) => item.group === "basic" && item.field === "amenities")
+    .map((item) => item.value)
+    .filter((value): value is string => typeof value === "string" && value.trim() !== "");
+  const legacyAmenities =
+    currentAmenities.length > 0
+      ? currentAmenities
+      : items
+          .filter((item) => item.group === "amenities" && item.field === "amenities")
+          .map((item) => item.value)
+          .filter((value): value is string => typeof value === "string" && value.trim() !== "");
+  const amenityCount = new Set(legacyAmenities.map((amenity) => amenity.trim())).size;
+  const priceLineCount = items.filter((item) => {
+    if (item.group !== "pricing" || item.field !== "price_lines") return false;
+    if (typeof item.value !== "object" || item.value === null || Array.isArray(item.value)) {
+      return false;
+    }
+    const amount = (item.value as { amount?: unknown }).amount;
+    return typeof amount === "number" && Number.isFinite(amount);
+  }).length;
+
+  return { category, amenityCount, priceLineCount };
+}
+
 /** Map a spec key to its row coordinates: `capacity.max_total` → group capacity / field max_total. */
 function splitKey(key: string): { group: string; field: string } {
   const [group, ...rest] = key.split(".").filter(Boolean);
@@ -56,7 +120,7 @@ function splitKey(key: string): { group: string; field: string } {
 
 /** List-typed fields expand to one row per element; scalars to a single row. */
 function isListField(type: MetadataFieldType): boolean {
-  return type === "string_array" || type === "enum_multi";
+  return type === "string_array" || type === "enum_multi" || type === "record_array";
 }
 
 /** Read a field's value from the flat rows (an array for list-typed fields). */
@@ -66,9 +130,14 @@ export function resolveFieldValue(
 ): unknown {
   if (!metadata) return undefined;
   const { group, field } = splitKey(definition.key);
-  const values = metadata.items
+  let values = metadata.items
     .filter((item) => item.group === group && item.field === field)
     .map((item) => item.value);
+  if (values.length === 0 && definition.key === "basic.amenities") {
+    values = metadata.items
+      .filter((item) => item.group === "amenities" && item.field === "amenities")
+      .map((item) => item.value);
+  }
   if (isListField(definition.type)) return values;
   return values.length > 0 ? values[0] : undefined;
 }
@@ -98,8 +167,23 @@ export function setFieldValue(
       ? []
       : [value];
 
-  const kept = metadata.items.filter((item) => !(item.group === group && item.field === field));
-  const added: MetadataItem[] = values.map((item) => ({ group, field, value: item }));
+  const isLegacyAmenity = (item: MetadataItem) =>
+    definition.key === "basic.amenities" &&
+    item.group === "amenities" &&
+    item.field === "amenities";
+  const kept = metadata.items.filter(
+    (item) => !((item.group === group && item.field === field) || isLegacyAmenity(item)),
+  );
+  const recordValues =
+    definition.type === "record_array" && definition.recordFields?.length
+      ? values.filter((item) => {
+          if (typeof item !== "object" || item === null || Array.isArray(item)) return true;
+          return definition.recordFields!.some(
+            (field) => !isFieldEmpty((item as Record<string, unknown>)[field.key]),
+          );
+        })
+      : values;
+  const added: MetadataItem[] = recordValues.map((item) => ({ group, field, value: item }));
   return { ...metadata, items: [...kept, ...added] };
 }
 

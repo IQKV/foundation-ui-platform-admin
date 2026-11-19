@@ -60,6 +60,7 @@ import {
   EditMasterVenueModal,
   DeleteMasterVenueModal,
   BulkDeleteMasterVenuesModal,
+  summarizeMasterVenueMetadata,
 } from "@/features/master-venue-admin";
 import {
   MasterVenueSemanticSearchWidget,
@@ -115,6 +116,31 @@ function SimilarityBadge({ value }: { value: number | undefined }) {
     <Badge variant="filled" color="blue" size="xs" leftSection={<IconSparkles size={10} />}>
       {pct}%
     </Badge>
+  );
+}
+
+function VenueMetadataHighlights({ metadata }: { metadata: string | null }) {
+  const summary = summarizeMasterVenueMetadata(metadata);
+  if (!summary.category && summary.amenityCount === 0 && summary.priceLineCount === 0) return null;
+
+  return (
+    <Group gap={4} wrap="wrap">
+      {summary.category && (
+        <Badge variant="light" color="blue" size="xs">
+          <Trans>Category: {summary.category}</Trans>
+        </Badge>
+      )}
+      {summary.amenityCount > 0 && (
+        <Badge variant="light" color="gray" size="xs">
+          <Trans>Amenities: {summary.amenityCount}</Trans>
+        </Badge>
+      )}
+      {summary.priceLineCount > 0 && (
+        <Badge variant="light" color="teal" size="xs">
+          <Trans>Prices: {summary.priceLineCount}</Trans>
+        </Badge>
+      )}
+    </Group>
   );
 }
 
@@ -299,6 +325,7 @@ function VenueCard({ venue, selected, onToggleSelect, onView, onEdit, onDelete }
             </Text>
           </Group>
         )}
+        <VenueMetadataHighlights metadata={venue.metadata} />
         <Group gap="xs" wrap="wrap">
           <Badge variant="outline" color="gray" size="xs" tt="uppercase">
             {venue.source.replace(/_/g, " ")}
@@ -412,6 +439,8 @@ function VenueRow({ venue, selected, onToggleSelect, onView, onEdit, onDelete }:
               {venue.source.replace(/_/g, " ")}
             </Badge>
           </Group>
+
+          <VenueMetadataHighlights metadata={venue.metadata} />
 
           <Group gap={4} wrap="nowrap">
             <IconMapPin size={13} color="var(--mantine-color-gray-5)" style={{ flexShrink: 0 }} />

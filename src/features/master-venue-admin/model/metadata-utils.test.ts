@@ -5,6 +5,7 @@ import {
   resolveFieldValue,
   sectionCompleteness,
   setFieldValue,
+  summarizeMasterVenueMetadata,
 } from "./metadata-utils";
 import type { MetadataDocument } from "./metadata-utils";
 import type { MetadataFieldDefinition } from "./metadata-spec";
@@ -45,6 +46,52 @@ describe("parseMetadata", () => {
   });
 });
 
+describe("summarizeMasterVenueMetadata", () => {
+  it("summarizes category, amenities and structured price rows", () => {
+    const raw = JSON.stringify({
+      _schema_version: 1,
+      items: [
+        { group: "profile", field: "category", value: "Restaurant" },
+        { group: "basic", field: "amenities", value: "Wi-Fi" },
+        { group: "basic", field: "amenities", value: "Parking" },
+        { group: "basic", field: "amenities", value: "Wi-Fi" },
+        {
+          group: "pricing",
+          field: "price_lines",
+          value: { name: "Exclusive Venue Hire", amount: 1000, unit: "min. spend" },
+        },
+        { group: "pricing", field: "price_lines", value: { name: "Unpriced" } },
+      ],
+    });
+
+    expect(summarizeMasterVenueMetadata(raw)).toEqual({
+      category: "Restaurant",
+      amenityCount: 2,
+      priceLineCount: 1,
+    });
+  });
+
+  it("falls back to legacy category and amenities and handles malformed metadata", () => {
+    const legacy = JSON.stringify({
+      items: [
+        { group: "venue_type", field: "venue_type", value: "Bar or lounge" },
+        { group: "amenities", field: "amenities", value: "Wi-Fi" },
+      ],
+    });
+
+    expect(summarizeMasterVenueMetadata(legacy)).toEqual({
+      category: "Bar or lounge",
+      amenityCount: 1,
+      priceLineCount: 0,
+    });
+    expect(summarizeMasterVenueMetadata("{not json")).toEqual({
+      category: null,
+      amenityCount: 0,
+      priceLineCount: 0,
+    });
+  });
+});
+
 describe("resolveFieldValue", () => {
   const metadata: MetadataDocument = {
     _schema_version: 1,
@@ -66,6 +113,36 @@ describe("resolveFieldValue", () => {
     expect(resolveFieldValue(metadata, field("amenities", "string_array"))).toEqual([
       "Wi-Fi",
       "Parking",
+    ]);
+  });
+
+  it("reads legacy amenity rows through the current basic address", () => {
+    expect(resolveFieldValue(metadata, field("basic.amenities", "string_array"))).toEqual([
+      "Wi-Fi",
+      "Parking",
+    ]);
+  });
+
+  it("collects record-array values from repeated metadata rows", () => {
+    const priceLines: MetadataDocument = {
+      _schema_version: 1,
+      items: [
+        {
+          group: "pricing",
+          field: "price_lines",
+          value: { name: "Exclusive hire", amount: 1000, unit: "min. spend" },
+        },
+        {
+          group: "pricing",
+          field: "price_lines",
+          value: { name: "Per person", amount: 50, unit: "per person" },
+        },
+      ],
+    };
+
+    expect(resolveFieldValue(priceLines, field("pricing.price_lines", "record_array"))).toEqual([
+      { name: "Exclusive hire", amount: 1000, unit: "min. spend" },
+      { name: "Per person", amount: 50, unit: "per person" },
     ]);
   });
 
@@ -94,6 +171,48 @@ describe("setFieldValue", () => {
       { group: "amenities", field: "amenities", value: "Wi-Fi" },
       { group: "amenities", field: "amenities", value: "Parking" },
     ]);
+  });
+
+  it("migrates legacy amenities when writing the current basic address", () => {
+    const source: MetadataDocument = {
+      _schema_version: 1,
+      items: [
+        { group: "amenities", field: "amenities", value: "Wi-Fi" },
+        { group: "profile", field: "category", value: "Restaurant" },
+      ],
+    };
+
+    expect(
+      setFieldValue(source, field("basic.amenities", "string_array"), ["Projector"]).items,
+    ).toEqual([
+      { group: "profile", field: "category", value: "Restaurant" },
+      { group: "basic", field: "amenities", value: "Projector" },
+    ]);
+  });
+
+  it("writes price records as repeated rows and drops empty draft rows", () => {
+    const definition: MetadataFieldDefinition = {
+      ...field("pricing.price_lines", "record_array"),
+      recordFields: [
+        { key: "name", label: "Name", type: "string" },
+        { key: "amount", label: "Amount", type: "decimal" },
+        { key: "unit", label: "Unit", type: "string" },
+      ],
+    };
+    const value = [
+      { name: "Exclusive hire", amount: 1000, unit: "min. spend" },
+      { name: "", amount: null, unit: "" },
+    ];
+    const next = setFieldValue(empty, definition, value);
+
+    expect(next.items).toEqual([
+      {
+        group: "pricing",
+        field: "price_lines",
+        value: { name: "Exclusive hire", amount: 1000, unit: "min. spend" },
+      },
+    ]);
+    expect(resolveFieldValue(next, definition)).toEqual([value[0]]);
   });
 
   it("replaces existing rows for the same group and field", () => {

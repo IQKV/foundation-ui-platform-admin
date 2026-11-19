@@ -43,6 +43,26 @@ function formatFieldValue(definition: MetadataFieldDefinition, value: unknown): 
       )
       .join(", ");
   }
+  if (definition.type === "record_array") {
+    const rows = Array.isArray(value) ? value : [];
+    const columns = definition.recordFields ?? [];
+    if (columns.length === 0) return `${rows.length} entries`;
+    const formattedRows = rows
+      .map((row) => {
+        if (typeof row !== "object" || row === null || Array.isArray(row)) return null;
+        return columns
+          .map((column) => {
+            const cell = (row as Record<string, unknown>)[column.key];
+            if (isFieldEmpty(cell)) return null;
+            return column.unit ? `${String(cell)} ${column.unit}` : String(cell);
+          })
+          .filter((cell): cell is string => cell !== null)
+          .join(" · ");
+      })
+      .filter((row): row is string => row !== null && row !== "")
+      .join(" | ");
+    return formattedRows || null;
+  }
   if (Array.isArray(value)) {
     const primitives = value.filter((item) => typeof item === "string" || typeof item === "number");
     if (primitives.length > 0) return primitives.join(", ");
@@ -146,7 +166,11 @@ function MetadataSectionCard({
 
             {!hasAny ? (
               <Text size="xs" c="dimmed" fs="italic">
-                <Trans>No data yet — click Edit to add.</Trans>
+                {editable.length > 0 ? (
+                  <Trans>No data yet — click Edit to add.</Trans>
+                ) : (
+                  <Trans>No data available.</Trans>
+                )}
               </Text>
             ) : (
               <Stack gap={6}>

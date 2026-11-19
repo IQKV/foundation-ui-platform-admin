@@ -145,6 +145,10 @@ msgstr "Type d'acteur"
 msgid "Add locale"
 msgstr "Ajouter une langue"
 
+#: src/features/master-venue-admin/ui/section-fields-form.tsx
+msgid "Add price line"
+msgstr "Ajouter une ligne de prix"
+
 #: src/pages/admin/master-venue.index.tsx
 #: src/pages/admin/venues.index.tsx
 msgid "Add venue"
@@ -235,6 +239,11 @@ msgstr "Tous les abonnements"
 #: src/pages/admin/announcements.index.tsx
 msgid "All types"
 msgstr "Tous les types"
+
+#. placeholder {0}: summary.amenityCount
+#: src/pages/admin/master-venue.index.tsx
+msgid "Amenities: {0}"
+msgstr "Équipements : {0}"
 
 #: src/features/master-venue-semantic-search/ui/SemanticSearchFiltersSummary.tsx
 #: src/features/tenant-venue-semantic-search/ui/SemanticSearchFiltersSummary.tsx
@@ -519,6 +528,11 @@ msgstr "URL canonique"
 #: src/shared/ui/admin-layout/nav-config.tsx
 msgid "Catalog"
 msgstr ""
+
+#. placeholder {0}: summary.category
+#: src/pages/admin/master-venue.index.tsx
+msgid "Category: {0}"
+msgstr "Catégorie : {0}"
 
 #: src/features/master-venue-semantic-search/ui/SemanticSearchFiltersSummary.tsx
 #: src/features/tenant-venue-semantic-search/ui/SemanticSearchFiltersSummary.tsx
@@ -2031,6 +2045,10 @@ msgid "No critical events — all clear"
 msgstr "Aucun événement critique — tout est en ordre"
 
 #: src/features/master-venue-admin/ui/venue-metadata-sections.tsx
+msgid "No data available."
+msgstr "Aucune donnée disponible."
+
+#: src/features/master-venue-admin/ui/venue-metadata-sections.tsx
 #: src/features/tenant-venue-admin/ui/venue-metadata-sections.tsx
 msgid "No data yet — click Edit to add."
 msgstr ""
@@ -2524,6 +2542,11 @@ msgstr ""
 msgid "Price (minor units)"
 msgstr "Prix (unités mineures)"
 
+#. placeholder {0}: summary.priceLineCount
+#: src/pages/admin/master-venue.index.tsx
+msgid "Prices: {0}"
+msgstr "Prix : {0}"
+
 #: src/features/master-venue-semantic-search/ui/MasterVenueSemanticSearchWidget.tsx
 #: src/features/tenant-venue-semantic-search/ui/TenantVenueSemanticSearchWidget.tsx
 msgid "Pro tip: You can search by vibe, amenities, capacity, or specific location details."
@@ -2677,6 +2700,10 @@ msgstr "ID de remboursement"
 #: src/shared/ui/admin-layout/nav-config.tsx
 msgid "Refunds"
 msgstr "Remboursements"
+
+#: src/features/master-venue-admin/ui/section-fields-form.tsx
+msgid "Remove price line"
+msgstr "Supprimer la ligne de prix"
 
 #: src/pages/admin/-organization-tenant-panels.tsx
 msgid "Renews"

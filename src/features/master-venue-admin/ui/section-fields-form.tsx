@@ -1,5 +1,6 @@
 import { useState } from "react";
 import {
+  ActionIcon,
   Alert,
   Button,
   Divider,
@@ -14,10 +15,14 @@ import {
   TextInput,
   Textarea,
 } from "@mantine/core";
-import { IconAlertCircle } from "@tabler/icons-react";
+import { IconAlertCircle, IconPlus, IconTrash } from "@tabler/icons-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { resolveFieldValue } from "../model";
-import type { MetadataDocument, MetadataFieldDefinition } from "../model";
+import type {
+  MetadataDocument,
+  MetadataFieldDefinition,
+  MetadataRecordFieldDefinition,
+} from "../model";
 import { useUpdateVenueMetadata } from "../model";
 
 // ── Single-field input ────────────────────────────────────────────────────────
@@ -27,6 +32,122 @@ function toInputText(value: unknown): string {
   if (typeof value === "string") return value;
   if (typeof value === "number" || typeof value === "boolean") return String(value);
   return "";
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function RecordArrayInput({
+  definition,
+  value,
+  onChange,
+}: {
+  definition: MetadataFieldDefinition;
+  value: unknown;
+  onChange: (value: unknown) => void;
+}) {
+  const { t } = useLingui();
+  const columns = definition.recordFields ?? [];
+  const rows = Array.isArray(value) ? value : [];
+
+  function updateCell(index: number, key: string, nextValue: unknown) {
+    const current = rows[index];
+    const next = [...rows];
+    next[index] = { ...(isRecord(current) ? current : {}), [key]: nextValue };
+    onChange(next);
+  }
+
+  function addRow() {
+    onChange([...rows, Object.fromEntries(columns.map((column) => [column.key, null]))]);
+  }
+
+  function removeRow(index: number) {
+    onChange(rows.filter((_, rowIndex) => rowIndex !== index));
+  }
+
+  return (
+    <Stack gap="xs">
+      <Stack gap={0}>
+        <Text size="sm" fw={500}>
+          {definition.label}
+        </Text>
+        {definition.hint && (
+          <Text size="xs" c="dimmed">
+            {definition.hint}
+          </Text>
+        )}
+      </Stack>
+      {rows.map((row, index) => {
+        const record = isRecord(row) ? row : {};
+        return (
+          <Group key={index} align="flex-end" gap="xs" wrap="nowrap">
+            {columns.map((column) => (
+              <RecordFieldInput
+                key={column.key}
+                column={column}
+                value={record[column.key]}
+                onChange={(nextValue) => updateCell(index, column.key, nextValue)}
+              />
+            ))}
+            <ActionIcon
+              aria-label={t`Remove price line`}
+              variant="subtle"
+              color="red"
+              onClick={() => removeRow(index)}
+            >
+              <IconTrash size={15} />
+            </ActionIcon>
+          </Group>
+        );
+      })}
+      <Button
+        variant="light"
+        size="compact-sm"
+        leftSection={<IconPlus size={14} />}
+        onClick={addRow}
+        style={{ alignSelf: "flex-start" }}
+      >
+        <Trans>Add price line</Trans>
+      </Button>
+    </Stack>
+  );
+}
+
+function RecordFieldInput({
+  column,
+  value,
+  onChange,
+}: {
+  column: MetadataRecordFieldDefinition;
+  value: unknown;
+  onChange: (value: unknown) => void;
+}) {
+  const label = column.unit ? `${column.label} (${column.unit})` : column.label;
+  if (column.type === "integer" || column.type === "decimal") {
+    return (
+      <NumberInput
+        label={label}
+        value={toInputText(value)}
+        onChange={(next) => onChange(next === "" ? null : Number(next))}
+        placeholder={column.placeholder}
+        min={column.min}
+        max={column.max}
+        allowDecimal={column.type === "decimal"}
+        decimalScale={column.type === "decimal" ? 2 : undefined}
+        style={{ flex: 1, minWidth: 0 }}
+      />
+    );
+  }
+  return (
+    <TextInput
+      label={label}
+      value={toInputText(value)}
+      onChange={(event) => onChange(event.currentTarget.value || null)}
+      placeholder={column.placeholder}
+      style={{ flex: 1, minWidth: 0 }}
+    />
+  );
 }
 
 function FieldInput({
@@ -40,6 +161,10 @@ function FieldInput({
 }) {
   const { type, label, placeholder, unit, min, max, options, hint } = definition;
   const inputLabel = unit ? `${label} (${unit})` : label;
+
+  if (type === "record_array") {
+    return <RecordArrayInput definition={definition} value={value} onChange={onChange} />;
+  }
 
   if (type === "boolean") {
     return (

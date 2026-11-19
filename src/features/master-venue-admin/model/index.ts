@@ -14,6 +14,7 @@ export type {
   MetadataFieldDefinition,
   MetadataFieldOption,
   MetadataFieldType,
+  MetadataRecordFieldDefinition,
   MetadataSectionDefinition,
 } from "./metadata-spec";
 export {
