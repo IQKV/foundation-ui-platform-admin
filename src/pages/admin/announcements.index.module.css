@@ -1,0 +1,43 @@
+.card {
+  overflow: hidden;
+}
+
+.cardHeader {
+  border-bottom: 1px solid var(--mantine-color-gray-1);
+}
+
+.typeFilter {
+  width: 150px;
+}
+
+.statusFilter {
+  width: 150px;
+}
+
+.grow {
+  flex: 1;
+}
+
+.dataTableHeader {
+  background: var(--mantine-color-gray-0);
+  font-size: var(--mantine-font-size-xs);
+  font-weight: 600;
+  color: var(--mantine-color-gray-6);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.typeIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--type-color-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tightText {
+  line-height: 1.3;
+}

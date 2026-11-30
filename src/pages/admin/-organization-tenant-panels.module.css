@@ -1,0 +1,33 @@
+.card {
+  overflow: hidden;
+}
+
+.cardHeader {
+  border-bottom: 1px solid var(--mantine-color-gray-1);
+}
+
+.linkButton {
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.searchInput {
+  width: 220px;
+}
+
+.grow {
+  flex: 1;
+}
+
+.dataTableHeader {
+  background: var(--mantine-color-gray-0);
+  font-size: var(--mantine-font-size-xs);
+  font-weight: 600;
+  color: var(--mantine-color-gray-6);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tightText {
+  line-height: 1.3;
+}

@@ -38,6 +38,7 @@ import { iamApi, cmsApi } from "@/shared/api";
 import type { CmsPageSummary, CmsPageStatus } from "@/shared/api";
 import { PageHeader } from "@/shared/ui";
 import { DeletePageModal } from "@/features/page-admin";
+import classes from "./cms-pages.index.module.css";
 
 export const Route = createFileRoute("/admin/cms-pages/")({
   component: AdminCmsPagesPage,
@@ -156,7 +157,7 @@ function AdminCmsPagesPage() {
 
       <Stack gap="md">
         {/* ─── Organization selector ───────────────────────────────────────── */}
-        <Paper p="md" withBorder={false} style={{ background: "var(--mantine-color-gray-0)" }}>
+        <Paper p="md" withBorder={false} className={classes.subtlePanel}>
           <Group align="flex-end" gap="sm">
             <Select
               label={
@@ -174,7 +175,7 @@ function AdminCmsPagesPage() {
               searchable
               clearable
               disabled={tenantsLoading}
-              style={{ minWidth: 320 }}
+              className={classes.tenantSelect}
               data-testid={TestSelectors.SELECT.CMS_PAGES_TENANT}
             />
             {!tenantKey && (
@@ -200,14 +201,14 @@ function AdminCmsPagesPage() {
         )}
 
         {tenantKey && (
-          <Paper style={{ overflow: "hidden" }}>
+          <Paper className={classes.card}>
             {/* ─── Table toolbar ─────────────────────────────────────────── */}
             <Group
               justify="space-between"
               align="center"
               px="md"
               py="sm"
-              style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
+              className={classes.cardHeader}
             >
               <Group gap="xs">
                 <Text fw={600} size="sm">
@@ -240,7 +241,7 @@ function AdminCmsPagesPage() {
                   onChange={handleStatusChange}
                   clearable
                   size="xs"
-                  style={{ width: 150 }}
+                  className={classes.statusFilter}
                   data-testid={TestSelectors.INPUT.CMS_PAGES_STATUS_FILTER}
                 />
 
@@ -263,15 +264,10 @@ function AdminCmsPagesPage() {
             {pagesLoading ? (
               <Stack gap={0}>
                 {Array.from({ length: 6 }).map((_, i) => (
-                  <Box
-                    key={i}
-                    px="md"
-                    py="sm"
-                    style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
-                  >
+                  <Box key={i} px="md" py="sm" className={classes.cardHeader}>
                     <Group gap="sm">
                       <Skeleton circle height={32} width={32} />
-                      <Stack gap={4} style={{ flex: 1 }}>
+                      <Stack gap={4} className={classes.grow}>
                         <Skeleton height={12} width="35%" radius="sm" />
                         <Skeleton height={10} width="20%" radius="sm" />
                       </Stack>
@@ -299,38 +295,18 @@ function AdminCmsPagesPage() {
                     ? t`No pages match the current filter`
                     : t`No pages found for this tenant`
                 }
-                styles={{
-                  header: {
-                    background: "var(--mantine-color-gray-0)",
-                    fontSize: "var(--mantine-font-size-xs)",
-                    fontWeight: 600,
-                    color: "var(--mantine-color-gray-6)",
-                    textTransform: "uppercase",
-                    letterSpacing: "0.04em",
-                  },
-                }}
+                classNames={{ header: classes.dataTableHeader }}
                 columns={[
                   {
                     accessor: "title",
                     title: t`Page`,
                     render: (p) => (
                       <Group gap="sm" wrap="nowrap">
-                        <Box
-                          style={{
-                            width: 32,
-                            height: 32,
-                            borderRadius: "50%",
-                            background: "var(--mantine-color-indigo-1)",
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            flexShrink: 0,
-                          }}
-                        >
+                        <Box className={classes.pageIcon}>
                           <IconFileText size={16} color="var(--mantine-color-indigo-6)" />
                         </Box>
                         <Stack gap={1}>
-                          <Text size="sm" fw={500} style={{ lineHeight: 1.3 }}>
+                          <Text size="sm" fw={500} className={classes.tightText}>
                             {p.title ?? t`(no title)`}
                           </Text>
                           <Text size="xs" c="dimmed" ff="monospace">

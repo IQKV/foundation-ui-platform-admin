@@ -1,0 +1,27 @@
+.card {
+  overflow: hidden;
+}
+
+.cardHeader {
+  border-bottom: 1px solid var(--mantine-color-gray-1);
+}
+
+.linkButton {
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.avatarRing {
+  border: 3px solid var(--mantine-color-blue-3);
+}
+
+.authorityIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--mantine-color-blue-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}

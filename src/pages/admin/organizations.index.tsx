@@ -40,6 +40,7 @@ import type { TenantSortField, SortDirection } from "@/shared/api";
 import { TenantStatusBadge, PageHeader } from "@/shared/ui";
 import { EditTenantModal } from "@/features/edit-tenant";
 import { TestSelectors } from "@/shared/lib/test-selectors";
+import classes from "./organizations.index.module.css";
 
 export const Route = createFileRoute("/admin/organizations/")({
   component: AdminOrganizationsPage,
@@ -156,13 +157,13 @@ function AdminOrganizationsPage() {
           </Alert>
         )}
 
-        <Paper style={{ overflow: "hidden" }}>
+        <Paper className={classes.card}>
           <Group
             justify="space-between"
             align="center"
             px="md"
             py="sm"
-            style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
+            className={classes.cardHeader}
           >
             <Group gap="xs">
               <Text fw={600} size="sm">
@@ -189,7 +190,7 @@ function AdminOrganizationsPage() {
                 value={search}
                 onChange={(e) => handleSearchChange(e.currentTarget.value)}
                 size="xs"
-                style={{ width: 220 }}
+                className={classes.searchInput}
                 rightSection={
                   search ? (
                     <CloseButton
@@ -210,7 +211,7 @@ function AdminOrganizationsPage() {
                 onChange={handleStatusChange}
                 clearable
                 size="xs"
-                style={{ width: 150 }}
+                className={classes.statusSelect}
               />
 
               {hasActiveFilters && (
@@ -245,15 +246,10 @@ function AdminOrganizationsPage() {
           {isLoading ? (
             <Stack gap={0}>
               {Array.from({ length: 8 }).map((_, i) => (
-                <Box
-                  key={i}
-                  px="md"
-                  py="sm"
-                  style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
-                >
+                <Box key={i} px="md" py="sm" className={classes.cardHeader}>
                   <Group gap="sm">
                     <Skeleton circle height={36} width={36} />
-                    <Stack gap={4} style={{ flex: 1 }}>
+                    <Stack gap={4} className={classes.grow}>
                       <Skeleton height={12} width="30%" radius="sm" />
                       <Skeleton height={10} width="20%" radius="sm" />
                     </Stack>
@@ -281,16 +277,7 @@ function AdminOrganizationsPage() {
               }
               sortStatus={sortStatus}
               onSortStatusChange={handleSortChange}
-              styles={{
-                header: {
-                  background: "var(--mantine-color-gray-0)",
-                  fontSize: "var(--mantine-font-size-xs)",
-                  fontWeight: 600,
-                  color: "var(--mantine-color-gray-6)",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.04em",
-                },
-              }}
+              classNames={{ header: classes.dataTableHeader }}
               columns={[
                 {
                   accessor: "name",
@@ -298,32 +285,14 @@ function AdminOrganizationsPage() {
                   sortable: true,
                   render: (tenant) => (
                     <Group gap="sm" wrap="nowrap">
-                      <Box
-                        style={{
-                          width: 36,
-                          height: 36,
-                          borderRadius: "50%",
-                          background: "var(--mantine-color-blue-1)",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                        }}
-                      >
+                      <Box className={classes.avatarIcon}>
                         <IconBuilding size={18} color="var(--mantine-color-blue-6)" />
                       </Box>
                       <Stack gap={1}>
-                        <Text size="sm" fw={500} style={{ lineHeight: 1.3 }}>
+                        <Text size="sm" fw={500} className={classes.tightText}>
                           {tenant.name}
                         </Text>
-                        <Code
-                          style={{
-                            fontSize: "var(--mantine-font-size-xs)",
-                            lineHeight: 1.3,
-                            padding: "0 4px",
-                          }}
-                        >
-                          {tenant.tenantKey}
-                        </Code>
+                        <Code className={classes.codeBadge}>{tenant.tenantKey}</Code>
                       </Stack>
                     </Group>
                   ),

@@ -27,6 +27,7 @@ import { billingApi } from "@/shared/api";
 import type { WebhookLog } from "@/entities";
 import type { WebhookLogSortField, SortDirection } from "@/shared/api";
 import { PageHeader } from "@/shared/ui";
+import classes from "./webhook-logs.module.css";
 
 export const Route = createFileRoute("/admin/webhook-logs")({
   component: AdminWebhookLogsPage,
@@ -161,13 +162,13 @@ function AdminWebhookLogsPage() {
           </Alert>
         )}
 
-        <Paper style={{ overflow: "hidden" }}>
+        <Paper className={classes.card}>
           <Group
             justify="space-between"
             align="center"
             px="md"
             py="sm"
-            style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
+            className={classes.cardHeader}
           >
             <Group gap="xs">
               <Text fw={600} size="sm">
@@ -194,7 +195,7 @@ function AdminWebhookLogsPage() {
                 value={search}
                 onChange={(e) => handleSearchChange(e.currentTarget.value)}
                 size="xs"
-                style={{ width: 220 }}
+                className={classes.searchInput}
                 rightSection={
                   search ? (
                     <CloseButton
@@ -212,7 +213,7 @@ function AdminWebhookLogsPage() {
                 value={tenantKey}
                 onChange={(e) => handleTenantKeyChange(e.currentTarget.value)}
                 size="xs"
-                style={{ width: 200 }}
+                className={classes.tenantKeyInput}
                 rightSection={
                   tenantKey ? (
                     <CloseButton
@@ -229,7 +230,7 @@ function AdminWebhookLogsPage() {
                 value={status}
                 onChange={handleStatusChange}
                 size="xs"
-                style={{ width: 150 }}
+                className={classes.statusSelect}
                 clearable={false}
               />
             </Group>
@@ -337,7 +338,7 @@ function AdminWebhookLogsPage() {
             ]}
           />
 
-          <Box px="md" py="xs" style={{ borderTop: "1px solid var(--mantine-color-gray-2)" }}>
+          <Box px="md" py="xs" className={classes.cardFooter}>
             <Group justify="space-between">
               <Text size="xs" c="dimmed">
                 <Trans>

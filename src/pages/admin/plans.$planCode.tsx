@@ -24,6 +24,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { PageTitle } from "@/shared/lib/page-title";
 import { billingApi } from "@/shared/api";
 import { PageHeader } from "@/shared/ui";
+import classes from "./plans.$planCode.module.css";
 
 export const Route = createFileRoute("/admin/plans/$planCode")({
   component: PlanDetailPage,
@@ -67,7 +68,7 @@ function PlanDetailPage() {
             component="span"
             size="sm"
             c="red"
-            style={{ cursor: "pointer", textDecoration: "underline" }}
+            className={classes.linkButton}
             onClick={() => void refetch()}
           >
             <Trans>Retry</Trans>
@@ -143,12 +144,7 @@ function PlanDetailPage() {
               value={isLoading ? "" : (plan?.id ?? "")}
               readOnly
               disabled={isLoading}
-              styles={{
-                input: {
-                  fontFamily: "var(--mantine-font-family-monospace)",
-                  fontSize: "var(--mantine-font-size-xs)",
-                },
-              }}
+              classNames={{ input: classes.monoInput }}
             />
           </SimpleGrid>
 

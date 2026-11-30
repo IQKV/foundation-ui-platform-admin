@@ -26,6 +26,7 @@ import { billingApi } from "@/shared/api";
 import type { Refund } from "@/entities";
 import type { RefundSortField, SortDirection } from "@/shared/api";
 import { PageHeader } from "@/shared/ui";
+import classes from "./refunds.module.css";
 
 export const Route = createFileRoute("/admin/refunds")({
   component: AdminRefundsPage,
@@ -124,13 +125,13 @@ function AdminRefundsPage() {
           </Alert>
         )}
 
-        <Paper style={{ overflow: "hidden" }}>
+        <Paper className={classes.card}>
           <Group
             justify="space-between"
             align="center"
             px="md"
             py="sm"
-            style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
+            className={classes.cardHeader}
           >
             <Group gap="xs">
               <Text fw={600} size="sm">
@@ -157,7 +158,7 @@ function AdminRefundsPage() {
                 value={tenantKey}
                 onChange={(e) => handleTenantKeyChange(e.currentTarget.value)}
                 size="xs"
-                style={{ width: 220 }}
+                className={classes.filterSearch}
                 rightSection={
                   tenantKey ? (
                     <CloseButton
@@ -260,7 +261,7 @@ function AdminRefundsPage() {
             ]}
           />
 
-          <Box px="md" py="xs" style={{ borderTop: "1px solid var(--mantine-color-gray-2)" }}>
+          <Box px="md" py="xs" className={classes.cardFooter}>
             <Group justify="space-between">
               <Text size="xs" c="dimmed">
                 <Trans>

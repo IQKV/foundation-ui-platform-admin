@@ -32,6 +32,7 @@ import {
   EMPTY_TRANSLATION,
 } from "@/features/page-admin";
 import type { PageFormValues } from "@/features/page-admin";
+import classes from "./cms-pages.$tenantKey.create.module.css";
 
 export const Route = createFileRoute("/admin/cms-pages/$tenantKey/create")({
   component: CreateCmsPagePage,
@@ -134,9 +135,9 @@ function CreateCmsPagePage() {
       />
 
       <form onSubmit={handleSubmit} data-testid={TestSelectors.FORM.CMS_PAGE_CREATE}>
-        <SimpleGrid cols={{ base: 1, md: 3 }} spacing="md" style={{ alignItems: "start" }}>
+        <SimpleGrid cols={{ base: 1, md: 3 }} spacing="md" className={classes.gridTop}>
           {/* ─── Main: translations ─────────────────────────────────────── */}
-          <Box style={{ gridColumn: "span 2" }}>
+          <Box className={classes.mainColumn}>
             <Paper p="lg" withBorder={false} shadow="xs">
               {mutation.isError && (
                 <Alert

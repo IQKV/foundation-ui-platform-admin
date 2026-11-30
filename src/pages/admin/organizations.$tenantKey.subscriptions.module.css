@@ -1,0 +1,19 @@
+.card {
+  overflow: hidden;
+}
+
+.cardHeader {
+  border-bottom: 1px solid var(--mantine-color-gray-1);
+}
+
+.searchInput {
+  width: 180px;
+}
+
+.statusSelect {
+  width: 150px;
+}
+
+.cardFooter {
+  border-top: 1px solid var(--mantine-color-gray-2);
+}

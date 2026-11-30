@@ -27,6 +27,7 @@ import { PageTitle } from "@/shared/lib/page-title";
 import { billingApi } from "@/shared/api";
 import type { Plan } from "@/shared/api";
 import { PageHeader } from "@/shared/ui";
+import classes from "./plans.index.module.css";
 
 export const Route = createFileRoute("/admin/plans/")({
   component: AdminPlansPage,
@@ -157,13 +158,13 @@ function AdminPlansPage() {
           </Alert>
         )}
 
-        <Paper style={{ overflow: "hidden" }}>
+        <Paper className={classes.card}>
           <Group
             justify="space-between"
             align="center"
             px="md"
             py="sm"
-            style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
+            className={classes.cardHeader}
           >
             <Group gap="xs">
               <Text fw={600} size="sm">
@@ -183,7 +184,7 @@ function AdminPlansPage() {
                 value={search}
                 onChange={(e) => handleSearchChange(e.currentTarget.value)}
                 size="xs"
-                style={{ width: 220 }}
+                className={classes.filterSearch}
                 rightSection={
                   search ? <CloseButton size="xs" onClick={() => handleSearchChange("")} /> : null
                 }
@@ -200,7 +201,7 @@ function AdminPlansPage() {
                 onChange={handleActiveFilterChange}
                 clearable
                 size="xs"
-                style={{ width: 150 }}
+                className={classes.filterSelect}
               />
 
               {hasActiveFilters && (
@@ -228,14 +229,9 @@ function AdminPlansPage() {
           {isLoading ? (
             <Stack gap={0}>
               {Array.from({ length: 8 }).map((_, i) => (
-                <Box
-                  key={i}
-                  px="md"
-                  py="sm"
-                  style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
-                >
+                <Box key={i} px="md" py="sm" className={classes.cardHeader}>
                   <Group gap="sm">
-                    <Stack gap={4} style={{ flex: 1 }}>
+                    <Stack gap={4} className={classes.grow}>
                       <Skeleton height={12} width="30%" radius="sm" />
                       <Skeleton height={10} width="20%" radius="sm" />
                     </Stack>
@@ -264,16 +260,7 @@ function AdminPlansPage() {
               }
               sortStatus={sortStatus}
               onSortStatusChange={handleSortChange}
-              styles={{
-                header: {
-                  background: "var(--mantine-color-gray-0)",
-                  fontSize: "var(--mantine-font-size-xs)",
-                  fontWeight: 600,
-                  color: "var(--mantine-color-gray-6)",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.04em",
-                },
-              }}
+              classNames={{ header: classes.dataTableHeader }}
               columns={[
                 {
                   accessor: "planCode",
