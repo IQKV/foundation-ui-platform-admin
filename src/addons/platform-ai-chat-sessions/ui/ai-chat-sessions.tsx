@@ -2,6 +2,7 @@ import { Stack, Text, Group } from "@mantine/core";
 import { IconInfoCircle } from "@tabler/icons-react";
 import { SubCard } from "@/widgets/dashboard-sub-card/ui/sub-card";
 import { SessionsList } from "./sessions-list";
+import classes from "./ai-chat-sessions.module.css";
 
 export function AiChatSessionsPage() {
   return (
@@ -12,7 +13,7 @@ export function AiChatSessionsPage() {
 
       <SubCard>
         <Group gap="xs" align="flex-start">
-          <IconInfoCircle size={16} style={{ marginTop: 2, flexShrink: 0 }} />
+          <IconInfoCircle size={16} className={classes.infoIcon} />
           <Text size="sm" c="dimmed">
             Read-only overview of all AI chat sessions across all users. Sessions are stored in the
             system schema — users are global, not tenant-scoped. This view is restricted to{" "}

@@ -5,6 +5,7 @@ import { NotesListTab } from "./notes-list-tab";
 import { CreateNoteForm } from "./create-note-form";
 import { useNoteCount } from "../model";
 import { useState } from "react";
+import classes from "./health-notes.module.css";
 
 /**
  * HealthNotesPage — the addon's full-page route at /admin/addons/health-notes.
@@ -43,7 +44,7 @@ export function HealthNotesPage() {
       {/* ── About card ── */}
       <SubCard>
         <Group gap="xs" align="flex-start">
-          <IconInfoCircle size={16} style={{ marginTop: 2, flexShrink: 0 }} />
+          <IconInfoCircle size={16} className={classes.infoIcon} />
           <Text size="sm" c="dimmed">
             This page is part of the <strong>platform-health-notes</strong> addon — a reference
             implementation that shows end-users how to build an addon covering routing, tabs, forms,
@@ -62,17 +63,7 @@ export function HealthNotesPage() {
             leftSection={<IconList size={14} />}
             rightSection={
               openCount?.total != null && openCount.total > 0 ? (
-                <Text
-                  component="span"
-                  size="xs"
-                  fw={600}
-                  c="green"
-                  style={{
-                    background: "var(--mantine-color-green-light)",
-                    borderRadius: 99,
-                    padding: "0 6px",
-                  }}
-                >
+                <Text component="span" size="xs" fw={600} c="green" className={classes.countBadge}>
                   {openCount.total}
                 </Text>
               ) : undefined

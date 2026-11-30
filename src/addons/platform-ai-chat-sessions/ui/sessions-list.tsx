@@ -20,6 +20,7 @@ import { ModelBadge } from "./model-badge";
 import { SessionMessagesModal } from "./session-messages-modal";
 import type { SessionListFilters } from "../types";
 import type { ChatSession } from "../api/ai-chat-sessions-api";
+import classes from "./sessions-list.module.css";
 
 const PAGE_SIZE = 20;
 
@@ -73,7 +74,7 @@ export function SessionsList() {
               onChange={(e) => setSearchInput(e.currentTarget.value)}
               onKeyDown={(e) => e.key === "Enter" && applySearch()}
               onBlur={applySearch}
-              style={{ flex: 1 }}
+              className={classes.searchInput}
               data-testid="input--search"
             />
             <Select
@@ -85,7 +86,7 @@ export function SessionsList() {
                 setPage(1);
               }}
               clearable
-              style={{ width: 180 }}
+              className={classes.modelSelect}
               data-testid="select--model"
             />
           </Group>
@@ -107,7 +108,7 @@ export function SessionsList() {
                 <Table.Th>Model</Table.Th>
                 <Table.Th>Created</Table.Th>
                 <Table.Th>Updated</Table.Th>
-                <Table.Th style={{ width: 48 }} />
+                <Table.Th className={classes.actionsCell} />
               </Table.Tr>
             </Table.Thead>
             <Table.Tbody>
@@ -147,10 +148,7 @@ export function SessionsList() {
                         href={`/admin/users/${session.userId}`}
                         size="xs"
                         c="blue"
-                        style={{
-                          fontFamily: "var(--mantine-font-family-monospace)",
-                          textDecoration: "none",
-                        }}
+                        className={classes.userLink}
                         title={session.userId}
                       >
                         {session.userId.substring(0, 8)}…

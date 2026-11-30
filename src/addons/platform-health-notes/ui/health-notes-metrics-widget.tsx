@@ -2,6 +2,7 @@ import { Stack, Text, Group, Badge, Skeleton, Anchor, Divider, ThemeIcon } from 
 import { IconNotes, IconAlertTriangle, IconCircleCheck } from "@tabler/icons-react";
 import { SubCard } from "@/widgets/dashboard-sub-card/ui/sub-card";
 import { useNoteCount, useNoteList, SEVERITY_COLORS } from "../model";
+import classes from "./health-notes-metrics-widget.module.css";
 
 /**
  * HealthNotesMetricsWidget — dashboard widget registered by the sample addon.
@@ -84,14 +85,14 @@ export function HealthNotesMetricsWidget() {
           ) : (
             critical.map((note) => (
               <Group key={note.id} justify="space-between" gap="xs" wrap="nowrap">
-                <Text size="xs" lineClamp={1} style={{ flex: 1 }}>
+                <Text size="xs" lineClamp={1} className={classes.titleText}>
                   {note.title}
                 </Text>
                 <Badge
                   color={SEVERITY_COLORS[note.severity] ?? "gray"}
                   variant="light"
                   size="xs"
-                  style={{ flexShrink: 0 }}
+                  className={classes.severityBadge}
                 >
                   {note.severity}
                 </Badge>
