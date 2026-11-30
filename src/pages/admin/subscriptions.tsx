@@ -43,6 +43,7 @@ import type { SubscriptionSortField, SortDirection } from "@/shared/api";
 import { PageHeader } from "@/shared/ui";
 import { modals } from "@mantine/modals";
 import { notifications } from "@mantine/notifications";
+import classes from "./subscriptions.module.css";
 
 export const Route = createFileRoute("/admin/subscriptions")({
   component: AdminSubscriptionsPage,
@@ -321,14 +322,14 @@ function AdminSubscriptionsPage() {
           </Alert>
         )}
 
-        <Paper style={{ overflow: "hidden" }}>
+        <Paper className={classes.card}>
           {/* Card inner header */}
           <Group
             justify="space-between"
             align="center"
             px="md"
             py="sm"
-            style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
+            className={classes.cardHeader}
           >
             <Group gap="xs">
               <Text fw={600} size="sm">
@@ -356,7 +357,7 @@ function AdminSubscriptionsPage() {
                 value={search}
                 onChange={(e) => handleSearchChange(e.currentTarget.value)}
                 size="xs"
-                style={{ width: 220 }}
+                className={classes.filterSearch}
                 rightSection={
                   search ? (
                     <CloseButton
@@ -378,7 +379,7 @@ function AdminSubscriptionsPage() {
                 onChange={handleStatusChange}
                 clearable
                 size="xs"
-                style={{ width: 150 }}
+                className={classes.filterSelect}
               />
 
               {/* Clear all filters */}
@@ -415,14 +416,9 @@ function AdminSubscriptionsPage() {
           {isLoading ? (
             <Stack gap={0}>
               {Array.from({ length: 8 }).map((_, i) => (
-                <Box
-                  key={i}
-                  px="md"
-                  py="sm"
-                  style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
-                >
+                <Box key={i} px="md" py="sm" className={classes.cardHeader}>
                   <Group gap="sm">
-                    <Stack gap={4} style={{ flex: 1 }}>
+                    <Stack gap={4} className={classes.grow}>
                       <Skeleton height={12} width="30%" radius="sm" />
                       <Skeleton height={10} width="20%" radius="sm" />
                     </Stack>
@@ -452,16 +448,7 @@ function AdminSubscriptionsPage() {
               // ── Sorting ──────────────────────────────────────────────────
               sortStatus={sortStatus}
               onSortStatusChange={handleSortChange}
-              styles={{
-                header: {
-                  background: "var(--mantine-color-gray-0)",
-                  fontSize: "var(--mantine-font-size-xs)",
-                  fontWeight: 600,
-                  color: "var(--mantine-color-gray-6)",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.04em",
-                },
-              }}
+              classNames={{ header: classes.dataTableHeader }}
               columns={[
                 {
                   accessor: "tenantKey",
@@ -469,10 +456,10 @@ function AdminSubscriptionsPage() {
                   sortable: true,
                   render: (subscription) => (
                     <Stack gap={1}>
-                      <Text size="sm" fw={500} style={{ lineHeight: 1.3 }}>
+                      <Text size="sm" fw={500} className={classes.tightText}>
                         {subscription.tenantKey}
                       </Text>
-                      <Text size="xs" c="dimmed" style={{ lineHeight: 1.3 }}>
+                      <Text size="xs" c="dimmed" className={classes.tightText}>
                         {subscription.externalSubscriptionId}
                       </Text>
                     </Stack>

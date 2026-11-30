@@ -39,6 +39,7 @@ import {
   EditAnnouncementModal,
   DeleteAnnouncementModal,
 } from "@/features/announcement-admin";
+import classes from "./announcements.index.module.css";
 
 export const Route = createFileRoute("/admin/announcements/")({
   component: AdminAnnouncementsPage,
@@ -178,14 +179,14 @@ function AdminAnnouncementsPage() {
           </Alert>
         )}
 
-        <Paper style={{ overflow: "hidden" }}>
+        <Paper className={classes.card}>
           {/* ─── Toolbar ──────────────────────────────────────────────────── */}
           <Group
             justify="space-between"
             align="center"
             px="md"
             py="sm"
-            style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
+            className={classes.cardHeader}
           >
             <Group gap="xs">
               <Text fw={600} size="sm">
@@ -214,7 +215,7 @@ function AdminAnnouncementsPage() {
                 onChange={handleTypeChange}
                 clearable
                 size="xs"
-                style={{ width: 150 }}
+                className={classes.typeFilter}
                 rightSection={
                   typeFilter ? (
                     <CloseButton size="xs" onClick={() => handleTypeChange(null)} />
@@ -231,7 +232,7 @@ function AdminAnnouncementsPage() {
                 onChange={handleStatusChange}
                 clearable
                 size="xs"
-                style={{ width: 150 }}
+                className={classes.statusFilter}
               />
 
               {hasActiveFilters && (
@@ -267,15 +268,10 @@ function AdminAnnouncementsPage() {
           {isLoading ? (
             <Stack gap={0}>
               {Array.from({ length: 8 }).map((_, i) => (
-                <Box
-                  key={i}
-                  px="md"
-                  py="sm"
-                  style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
-                >
+                <Box key={i} px="md" py="sm" className={classes.cardHeader}>
                   <Group gap="sm">
                     <Skeleton circle height={36} width={36} />
-                    <Stack gap={4} style={{ flex: 1 }}>
+                    <Stack gap={4} className={classes.grow}>
                       <Skeleton height={12} width="40%" radius="sm" />
                       <Skeleton height={10} width="25%" radius="sm" />
                     </Stack>
@@ -304,16 +300,7 @@ function AdminAnnouncementsPage() {
                   ? t`No announcements match the current filters`
                   : t`No announcements found`
               }
-              styles={{
-                header: {
-                  background: "var(--mantine-color-gray-0)",
-                  fontSize: "var(--mantine-font-size-xs)",
-                  fontWeight: 600,
-                  color: "var(--mantine-color-gray-6)",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.04em",
-                },
-              }}
+              classNames={{ header: classes.dataTableHeader }}
               columns={[
                 {
                   accessor: "type",
@@ -326,16 +313,12 @@ function AdminAnnouncementsPage() {
                     return (
                       <Group gap="sm" wrap="nowrap">
                         <Box
-                          style={{
-                            width: 36,
-                            height: 36,
-                            borderRadius: "50%",
-                            background: `var(--mantine-color-${typeColor}-1)`,
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            flexShrink: 0,
-                          }}
+                          className={classes.typeIcon}
+                          style={
+                            {
+                              "--type-color-bg": `var(--mantine-color-${typeColor}-1)`,
+                            } as React.CSSProperties
+                          }
                         >
                           <IconSpeakerphone
                             size={18}
@@ -343,7 +326,7 @@ function AdminAnnouncementsPage() {
                           />
                         </Box>
                         <Stack gap={1}>
-                          <Text size="sm" fw={500} style={{ lineHeight: 1.3 }}>
+                          <Text size="sm" fw={500} className={classes.tightText}>
                             {enTranslation?.title ?? t`(no title)`}
                           </Text>
                           <Text size="xs" c="dimmed" lineClamp={1} maw={320}>

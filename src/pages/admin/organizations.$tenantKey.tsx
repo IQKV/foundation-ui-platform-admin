@@ -38,6 +38,7 @@ import { useState } from "react";
 import type { Tenant } from "@/entities";
 import { EditTenantModal } from "@/features/edit-tenant";
 import { organizationTenantSubtab } from "./-organization-tenant-subtab";
+import classes from "./organizations.$tenantKey.module.css";
 
 export const Route = createFileRoute("/admin/organizations/$tenantKey")({
   component: OrganizationTenantLayout,
@@ -112,7 +113,7 @@ function OrganizationTenantLayout() {
             component="span"
             size="sm"
             c="red"
-            style={{ cursor: "pointer", textDecoration: "underline" }}
+            className={classes.linkButton}
             onClick={() => void refetch()}
           >
             <Trans>Retry</Trans>
@@ -165,20 +166,7 @@ function OrganizationTenantLayout() {
 
       <Paper data-testid="org-detail-hero-card" p="xl" mb="md">
         <Stack align="center" gap="xs">
-          <Box
-            data-testid="org-detail-icon"
-            style={{
-              width: 72,
-              height: 72,
-              borderRadius: "50%",
-              background: "var(--mantine-color-blue-1)",
-              border: "3px solid var(--mantine-color-blue-3)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              flexShrink: 0,
-            }}
-          >
+          <Box data-testid="org-detail-icon" className={classes.heroIcon}>
             <IconBuilding size={36} color="var(--mantine-color-blue-6)" />
           </Box>
 
@@ -201,10 +189,7 @@ function OrganizationTenantLayout() {
               {isLoading ? (
                 <Skeleton height={14} width={80} radius="sm" />
               ) : (
-                <Code
-                  data-testid="org-detail-tenant-key"
-                  style={{ fontSize: "var(--mantine-font-size-sm)" }}
-                >
+                <Code data-testid="org-detail-tenant-key" className={classes.tenantKeyCode}>
                   {tenant?.tenantKey}
                 </Code>
               )}
@@ -257,13 +242,7 @@ function OrganizationTenantLayout() {
         </Stack>
       </Paper>
 
-      <Tabs
-        value={activeTab}
-        styles={{
-          tab: { fontSize: "var(--mantine-font-size-sm)" },
-          list: { borderBottom: "1px solid var(--mantine-color-gray-1)" },
-        }}
-      >
+      <Tabs value={activeTab} classNames={{ tab: classes.tabsTab, list: classes.tabsList }}>
         <Tabs.List>
           <Tabs.Tab
             data-testid="tab-org-overview"

@@ -1,0 +1,10 @@
+.linkButton {
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.errorMonoInput {
+  font-family: var(--mantine-font-family-monospace);
+  font-size: var(--mantine-font-size-xs);
+  color: var(--mantine-color-red-7);
+}

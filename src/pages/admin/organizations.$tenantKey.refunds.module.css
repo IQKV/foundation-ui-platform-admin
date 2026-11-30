@@ -1,0 +1,11 @@
+.card {
+  overflow: hidden;
+}
+
+.cardHeader {
+  border-bottom: 1px solid var(--mantine-color-gray-1);
+}
+
+.cardFooter {
+  border-top: 1px solid var(--mantine-color-gray-2);
+}

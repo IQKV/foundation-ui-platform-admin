@@ -56,6 +56,7 @@ import { decodeJwt } from "@/shared/lib/jwt";
 import { TestSelectors } from "@/shared/lib/test-selectors";
 import { modals } from "@mantine/modals";
 import { notifications } from "@mantine/notifications";
+import classes from "./users.$userId.module.css";
 
 // ─── Route ────────────────────────────────────────────────────────────────────
 
@@ -119,8 +120,8 @@ function PlatformAuthorityTab({ user, isLoading, isSelf }: PlatformAuthorityTabP
   return (
     <>
       <Stack gap="md" pt="md">
-        <Paper style={{ overflow: "hidden" }}>
-          <Group px="md" py="sm" style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}>
+        <Paper className={classes.card}>
+          <Group px="md" py="sm" className={classes.cardHeader}>
             <IconShield size={15} color="var(--mantine-color-gray-6)" />
             <Text fw={600} size="sm">
               <Trans>Platform Authority</Trans>
@@ -296,8 +297,8 @@ function OidcIdentitiesTab({ userId }: { userId: string }) {
 
   return (
     <Stack gap="md" pt="md">
-      <Paper style={{ overflow: "hidden" }}>
-        <Group px="md" py="sm" style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}>
+      <Paper className={classes.card}>
+        <Group px="md" py="sm" className={classes.cardHeader}>
           <IconLink size={15} color="var(--mantine-color-gray-6)" />
           <Text fw={600} size="sm">
             <Trans>OIDC Identities</Trans>
@@ -337,12 +338,7 @@ function OidcIdentitiesTab({ userId }: { userId: string }) {
         ) : (
           <Stack gap={0}>
             {identities.map((identity) => (
-              <Box
-                key={identity.id}
-                px="md"
-                py="sm"
-                style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
-              >
+              <Box key={identity.id} px="md" py="sm" className={classes.cardHeader}>
                 <Group justify="space-between" align="flex-start" wrap="nowrap">
                   <Group gap="sm" align="center" wrap="nowrap">
                     <Avatar
@@ -426,7 +422,7 @@ function OverviewTab({ user, isLoading }: { user: User | undefined; isLoading: b
   return (
     <Stack gap="md" pt="md">
       {/* Stats bar */}
-      <Paper style={{ overflow: "hidden" }}>
+      <Paper className={classes.card}>
         <SimpleGrid cols={{ base: 2, sm: 4 }} spacing={0}>
           <StatCard
             label={<Trans>Organizations</Trans>}
@@ -470,8 +466,8 @@ function OverviewTab({ user, isLoading }: { user: User | undefined; isLoading: b
       </Paper>
 
       {/* Organizations list */}
-      <Paper style={{ overflow: "hidden" }}>
-        <Group px="md" py="sm" style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}>
+      <Paper className={classes.card}>
+        <Group px="md" py="sm" className={classes.cardHeader}>
           <IconBuilding size={15} color="var(--mantine-color-gray-6)" />
           <Text fw={600} size="sm">
             <Trans>Organizations</Trans>
@@ -493,12 +489,7 @@ function OverviewTab({ user, isLoading }: { user: User | undefined; isLoading: b
         {isLoading ? (
           <Stack gap={0}>
             {Array.from({ length: 3 }).map((_, i) => (
-              <Box
-                key={i}
-                px="md"
-                py="sm"
-                style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
-              >
+              <Box key={i} px="md" py="sm" className={classes.cardHeader}>
                 <Group gap="sm">
                   <Skeleton circle height={32} width={32} />
                   <Skeleton height={12} width="40%" radius="sm" />
@@ -513,25 +504,9 @@ function OverviewTab({ user, isLoading }: { user: User | undefined; isLoading: b
         ) : (
           <Stack gap={0}>
             {user.organizations.map((orgName) => (
-              <Box
-                key={orgName}
-                px="md"
-                py="sm"
-                style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
-              >
+              <Box key={orgName} px="md" py="sm" className={classes.cardHeader}>
                 <Group gap="sm">
-                  <Box
-                    style={{
-                      width: 32,
-                      height: 32,
-                      borderRadius: "50%",
-                      background: "var(--mantine-color-blue-1)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      flexShrink: 0,
-                    }}
-                  >
+                  <Box className={`${classes.orgIcon} ${classes.orgIconSm}`}>
                     <IconBuilding size={16} color="var(--mantine-color-blue-6)" />
                   </Box>
                   <Text size="sm" fw={500}>
@@ -616,7 +591,7 @@ function UserDetailPage() {
             component="span"
             size="sm"
             c="red"
-            style={{ cursor: "pointer", textDecoration: "underline" }}
+            className={classes.linkButton}
             onClick={() => void refetch()}
           >
             <Trans>Retry</Trans>
@@ -704,7 +679,7 @@ function UserDetailPage() {
               radius="xl"
               color={user ? avatarColor(user.email) : "gray"}
               variant="filled"
-              style={{ border: "3px solid var(--mantine-color-blue-3)" }}
+              className={classes.avatarRing}
             >
               {user ? initials(user.firstName, user.lastName) : "?"}
             </Avatar>
@@ -792,10 +767,7 @@ function UserDetailPage() {
       <Tabs
         value={activeTab}
         onChange={setActiveTab}
-        styles={{
-          tab: { fontSize: "var(--mantine-font-size-sm)" },
-          list: { borderBottom: "1px solid var(--mantine-color-gray-1)" },
-        }}
+        classNames={{ tab: classes.tabsTab, list: classes.tabsList }}
       >
         <Tabs.List>
           <Tabs.Tab
@@ -841,12 +813,8 @@ function UserDetailPage() {
 
         <Tabs.Panel value="organizations">
           <Stack gap="md" pt="md">
-            <Paper style={{ overflow: "hidden" }}>
-              <Group
-                px="md"
-                py="sm"
-                style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
-              >
+            <Paper className={classes.card}>
+              <Group px="md" py="sm" className={classes.cardHeader}>
                 <IconBuilding size={15} color="var(--mantine-color-gray-6)" />
                 <Text fw={600} size="sm">
                   <Trans>Joined Organizations</Trans>
@@ -868,12 +836,7 @@ function UserDetailPage() {
               {isLoading ? (
                 <Stack gap={0}>
                   {Array.from({ length: 4 }).map((_, i) => (
-                    <Box
-                      key={i}
-                      px="md"
-                      py="sm"
-                      style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
-                    >
+                    <Box key={i} px="md" py="sm" className={classes.cardHeader}>
                       <Group gap="sm">
                         <Skeleton circle height={36} width={36} />
                         <Skeleton height={12} width="40%" radius="sm" />
@@ -888,26 +851,10 @@ function UserDetailPage() {
               ) : (
                 <Stack gap={0}>
                   {user.organizations.map((orgName) => (
-                    <Box
-                      key={orgName}
-                      px="md"
-                      py="sm"
-                      style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
-                    >
+                    <Box key={orgName} px="md" py="sm" className={classes.cardHeader}>
                       <Group gap="sm" justify="space-between">
                         <Group gap="sm">
-                          <Box
-                            style={{
-                              width: 36,
-                              height: 36,
-                              borderRadius: "50%",
-                              background: "var(--mantine-color-blue-1)",
-                              display: "flex",
-                              alignItems: "center",
-                              justifyContent: "center",
-                              flexShrink: 0,
-                            }}
-                          >
+                          <Box className={`${classes.orgIcon} ${classes.orgIconMd}`}>
                             <IconBuilding size={18} color="var(--mantine-color-blue-6)" />
                           </Box>
                           <Text size="sm" fw={500}>

@@ -23,6 +23,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { billingApi } from "@/shared/api";
 import type { Refund } from "@/entities";
 import type { RefundSortField, SortDirection } from "@/shared/api";
+import classes from "./organizations.$tenantKey.refunds.module.css";
 
 export const Route = createFileRoute("/admin/organizations/$tenantKey/refunds")({
   component: OrganizationRefundsPage,
@@ -104,13 +105,13 @@ function OrganizationRefundsPage() {
         </Alert>
       )}
 
-      <Paper style={{ overflow: "hidden" }}>
+      <Paper className={classes.card}>
         <Group
           justify="space-between"
           align="center"
           px="md"
           py="sm"
-          style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
+          className={classes.cardHeader}
         >
           <Group gap="xs">
             <Text fw={600} size="sm">
@@ -209,7 +210,7 @@ function OrganizationRefundsPage() {
           ]}
         />
 
-        <Box px="md" py="xs" style={{ borderTop: "1px solid var(--mantine-color-gray-2)" }}>
+        <Box px="md" py="xs" className={classes.cardFooter}>
           <Text size="xs" c="dimmed">
             <Trans>
               Showing {rangeStart} – {rangeEnd} of {totalElements} refunds

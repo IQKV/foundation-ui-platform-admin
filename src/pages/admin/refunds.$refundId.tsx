@@ -20,6 +20,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { PageTitle } from "@/shared/lib/page-title";
 import { billingApi } from "@/shared/api";
 import { PageHeader } from "@/shared/ui";
+import classes from "./refunds.$refundId.module.css";
 
 export const Route = createFileRoute("/admin/refunds/$refundId")({
   component: RefundDetailPage,
@@ -76,7 +77,7 @@ function RefundDetailPage() {
             component="span"
             size="sm"
             c="red"
-            style={{ cursor: "pointer", textDecoration: "underline" }}
+            className={classes.linkButton}
             onClick={() => void refetch()}
           >
             <Trans>Retry</Trans>

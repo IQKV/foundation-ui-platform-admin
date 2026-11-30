@@ -59,6 +59,7 @@ import type {
   ListAuditRecordsParams,
 } from "@/shared/api";
 import { PageHeader } from "@/shared/ui";
+import classes from "./audit-logs.module.css";
 
 export const Route = createFileRoute("/admin/audit-logs")({
   component: AdminAuditLogsPage,
@@ -332,7 +333,7 @@ function AdminAuditLogsPage() {
                 </Paper>
               ))}
               {(!stats || stats.length === 0) && (
-                <Paper p="md" style={{ gridColumn: "1 / -1" }}>
+                <Paper p="md" className={classes.fullWidthGridItem}>
                   <Text size="sm" c="dimmed" ta="center">
                     <Trans>No event statistics available</Trans>
                   </Text>
@@ -414,13 +415,13 @@ function AdminAuditLogsPage() {
           </Alert>
         )}
 
-        <Paper style={{ overflow: "hidden" }}>
+        <Paper className={classes.card}>
           <Group
             justify="space-between"
             align="center"
             px="md"
             py="sm"
-            style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
+            className={classes.cardHeader}
           >
             <Group gap="xs">
               <Text fw={600} size="sm">
@@ -677,7 +678,7 @@ function AdminAuditLogsPage() {
                     <Trans>User Agent</Trans>
                   </Text>
                 </Group>
-                <Text size="sm" style={{ wordBreak: "break-all" }}>
+                <Text size="sm" className={classes.breakAll}>
                   {selectedRecord.actorUa || "—"}
                 </Text>
               </Stack>
@@ -703,7 +704,7 @@ function AdminAuditLogsPage() {
                 <Text size="xs" c="dimmed" fw={700} tt="uppercase">
                   <Trans>Correlation ID</Trans>
                 </Text>
-                <Text size="sm" style={{ wordBreak: "break-all" }}>
+                <Text size="sm" className={classes.breakAll}>
                   {selectedRecord.correlationId || "—"}
                 </Text>
               </Stack>
@@ -713,7 +714,7 @@ function AdminAuditLogsPage() {
               <Trans>Event Payload</Trans>
             </Title>
             <ScrollArea.Autosize mah={300} type="always">
-              <Code block style={{ width: "100%" }}>
+              <Code block className={classes.codeBlock}>
                 {JSON.stringify(selectedRecord.details, null, 2)}
               </Code>
             </ScrollArea.Autosize>

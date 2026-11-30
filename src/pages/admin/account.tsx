@@ -37,6 +37,7 @@ import { UserStatusBadge, PageHeader } from "@/shared/ui";
 import { EditAccountModal } from "@/features/edit-account";
 import { ChangeAdminPasswordModal } from "@/features/change-admin-password";
 import { TestSelectors } from "@/shared/lib/test-selectors";
+import classes from "./account.module.css";
 
 // ─── Route ────────────────────────────────────────────────────────────────────
 
@@ -115,7 +116,7 @@ function AccountPage() {
             component="span"
             size="sm"
             c="red"
-            style={{ cursor: "pointer", textDecoration: "underline" }}
+            className={classes.linkButton}
             onClick={() => void refetch()}
           >
             <Trans>Retry</Trans>
@@ -190,7 +191,7 @@ function AccountPage() {
               radius="xl"
               color={account ? avatarColor(account.email) : "gray"}
               variant="filled"
-              style={{ border: "3px solid var(--mantine-color-blue-3)" }}
+              className={classes.avatarRing}
             >
               {account ? initials(account.firstName, account.lastName) : "?"}
             </Avatar>
@@ -276,7 +277,7 @@ function AccountPage() {
       </Paper>
 
       {/* ── Stats bar ───────────────────────────────────────────────────── */}
-      <Paper mb="md" style={{ overflow: "hidden" }}>
+      <Paper mb="md" className={classes.card}>
         <SimpleGrid cols={{ base: 2, sm: 3 }} spacing={0}>
           <StatCard
             testId="account-stat-email"
@@ -313,11 +314,8 @@ function AccountPage() {
       </Paper>
 
       {/* ── Platform authorities ─────────────────────────────────────────── */}
-      <Paper
-        data-testid={TestSelectors.ACCOUNT_PLATFORM_AUTHORITIES}
-        style={{ overflow: "hidden" }}
-      >
-        <Group px="md" py="sm" style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}>
+      <Paper data-testid={TestSelectors.ACCOUNT_PLATFORM_AUTHORITIES} className={classes.card}>
+        <Group px="md" py="sm" className={classes.cardHeader}>
           <IconShieldHalf size={15} color="var(--mantine-color-gray-6)" />
           <Text fw={600} size="sm">
             <Trans>Platform Authorities</Trans>
@@ -332,12 +330,7 @@ function AccountPage() {
         {isLoading ? (
           <Stack gap={0}>
             {Array.from({ length: 2 }).map((_, i) => (
-              <Box
-                key={i}
-                px="md"
-                py="sm"
-                style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
-              >
+              <Box key={i} px="md" py="sm" className={classes.cardHeader}>
                 <Skeleton height={12} width="30%" radius="sm" />
               </Box>
             ))}
@@ -354,21 +347,10 @@ function AccountPage() {
                 data-testid={TestSelectors.ACCOUNT_PLATFORM_AUTHORITY(authority)}
                 px="md"
                 py="sm"
-                style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
+                className={classes.cardHeader}
               >
                 <Group gap="sm">
-                  <Box
-                    style={{
-                      width: 32,
-                      height: 32,
-                      borderRadius: "50%",
-                      background: "var(--mantine-color-blue-1)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      flexShrink: 0,
-                    }}
-                  >
+                  <Box className={classes.authorityIcon}>
                     <IconShieldHalf size={16} color="var(--mantine-color-blue-6)" />
                   </Box>
                   <Text size="sm" fw={500} ff="monospace">

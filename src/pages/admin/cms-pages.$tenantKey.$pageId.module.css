@@ -1,0 +1,12 @@
+.mainColumn {
+  grid-column: span 2;
+}
+
+.gridTop {
+  align-items: start;
+}
+
+.idCode {
+  font-size: var(--mantine-font-size-xs);
+  word-break: break-all;
+}

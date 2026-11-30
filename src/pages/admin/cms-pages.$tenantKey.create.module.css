@@ -1,0 +1,7 @@
+.mainColumn {
+  grid-column: span 2;
+}
+
+.gridTop {
+  align-items: start;
+}

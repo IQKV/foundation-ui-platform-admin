@@ -1,0 +1,19 @@
+.card {
+  overflow: hidden;
+}
+
+.cardHeader {
+  border-bottom: 1px solid var(--mantine-color-gray-1);
+}
+
+.fullWidthGridItem {
+  grid-column: 1 / -1;
+}
+
+.breakAll {
+  word-break: break-all;
+}
+
+.codeBlock {
+  width: 100%;
+}

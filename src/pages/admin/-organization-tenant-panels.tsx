@@ -39,6 +39,7 @@ import type {
   TenantMemberAuthoritiesResponse,
   AdminUpdateMemberAuthoritiesRequest,
 } from "@/shared/api";
+import classes from "./-organization-tenant-panels.module.css";
 
 export const ORG_MEMBERS_PAGE_SIZE = 20;
 
@@ -87,7 +88,7 @@ export function OverviewTab({
 }: OverviewTabProps) {
   return (
     <Stack gap="md" pt="md">
-      <Paper style={{ overflow: "hidden" }}>
+      <Paper className={classes.card}>
         <SimpleGrid cols={{ base: 2, sm: 4 }} spacing={0}>
           <StatCard
             data-testid="stat-org-member-count"
@@ -116,8 +117,8 @@ export function OverviewTab({
         </SimpleGrid>
       </Paper>
 
-      <Paper style={{ overflow: "hidden" }}>
-        <Group px="md" py="sm" style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}>
+      <Paper className={classes.card}>
+        <Group px="md" py="sm" className={classes.cardHeader}>
           <IconCreditCard size={15} color="var(--mantine-color-gray-6)" />
           <Text fw={600} size="sm">
             <Trans>Subscriptions</Trans>
@@ -139,12 +140,7 @@ export function OverviewTab({
         {subsLoading ? (
           <Stack gap={0}>
             {Array.from({ length: 3 }).map((_, i) => (
-              <Box
-                key={i}
-                px="md"
-                py="sm"
-                style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
-              >
+              <Box key={i} px="md" py="sm" className={classes.cardHeader}>
                 <Group gap="sm">
                   <Skeleton height={12} width="25%" radius="sm" />
                   <Skeleton height={12} width="15%" radius="sm" />
@@ -160,12 +156,7 @@ export function OverviewTab({
         ) : (
           <Stack gap={0}>
             {subscriptionsPage?.content.map((sub) => (
-              <Box
-                key={sub.id}
-                px="md"
-                py="sm"
-                style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
-              >
+              <Box key={sub.id} px="md" py="sm" className={classes.cardHeader}>
                 <Group justify="space-between" wrap="nowrap">
                   <Stack gap={2}>
                     <Text size="sm" fw={500}>
@@ -381,7 +372,7 @@ export function MembersTab({ tenantKey }: { tenantKey: string }) {
             component="span"
             size="sm"
             c="red"
-            style={{ cursor: "pointer", textDecoration: "underline" }}
+            className={classes.linkButton}
             onClick={() => void refetch()}
           >
             <Trans>Retry</Trans>
@@ -389,13 +380,13 @@ export function MembersTab({ tenantKey }: { tenantKey: string }) {
         </Alert>
       )}
 
-      <Paper style={{ overflow: "hidden" }}>
+      <Paper className={classes.card}>
         <Group
           justify="space-between"
           align="center"
           px="md"
           py="sm"
-          style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
+          className={classes.cardHeader}
         >
           <Group gap="xs">
             <Text fw={600} size="sm">
@@ -424,7 +415,7 @@ export function MembersTab({ tenantKey }: { tenantKey: string }) {
                 setPage(1);
               }}
               size="xs"
-              style={{ width: 220 }}
+              className={classes.searchInput}
               rightSection={
                 search ? (
                   <CloseButton
@@ -456,15 +447,10 @@ export function MembersTab({ tenantKey }: { tenantKey: string }) {
         {isLoading ? (
           <Stack gap={0}>
             {Array.from({ length: 6 }).map((_, i) => (
-              <Box
-                key={i}
-                px="md"
-                py="sm"
-                style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
-              >
+              <Box key={i} px="md" py="sm" className={classes.cardHeader}>
                 <Group gap="sm">
                   <Skeleton circle height={36} width={36} />
-                  <Stack gap={4} style={{ flex: 1 }}>
+                  <Stack gap={4} className={classes.grow}>
                     <Skeleton height={12} width="30%" radius="sm" />
                     <Skeleton height={10} width="20%" radius="sm" />
                   </Stack>
@@ -486,16 +472,7 @@ export function MembersTab({ tenantKey }: { tenantKey: string }) {
             fetching={isFetching && !isLoading}
             minHeight={200}
             noRecordsText={debouncedSearch ? t`No members match the search` : t`No members found`}
-            styles={{
-              header: {
-                background: "var(--mantine-color-gray-0)",
-                fontSize: "var(--mantine-font-size-xs)",
-                fontWeight: 600,
-                color: "var(--mantine-color-gray-6)",
-                textTransform: "uppercase",
-                letterSpacing: "0.04em",
-              },
-            }}
+            classNames={{ header: classes.dataTableHeader }}
             columns={[
               {
                 accessor: "firstName",
@@ -506,10 +483,10 @@ export function MembersTab({ tenantKey }: { tenantKey: string }) {
                       {initials(user.firstName, user.lastName)}
                     </Avatar>
                     <Stack gap={1}>
-                      <Text size="sm" fw={500} style={{ lineHeight: 1.3 }}>
+                      <Text size="sm" fw={500} className={classes.tightText}>
                         {formatName(user.firstName, user.lastName) || user.email}
                       </Text>
-                      <Text size="xs" c="dimmed" style={{ lineHeight: 1.3 }}>
+                      <Text size="xs" c="dimmed" className={classes.tightText}>
                         {user.email}
                       </Text>
                     </Stack>

@@ -1,0 +1,9 @@
+.linkButton {
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.monoInput {
+  font-family: var(--mantine-font-family-monospace);
+  font-size: var(--mantine-font-size-xs);
+}

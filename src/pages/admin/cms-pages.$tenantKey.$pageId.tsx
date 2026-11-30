@@ -42,6 +42,7 @@ import {
   EMPTY_TRANSLATION,
 } from "@/features/page-admin";
 import type { PageFormValues } from "@/features/page-admin";
+import classes from "./cms-pages.$tenantKey.$pageId.module.css";
 
 export const Route = createFileRoute("/admin/cms-pages/$tenantKey/$pageId")({
   component: EditCmsPagePage,
@@ -173,7 +174,7 @@ function EditCmsPagePage() {
           ]}
         />
         <SimpleGrid cols={{ base: 1, md: 3 }} spacing="md">
-          <Box style={{ gridColumn: "span 2" }}>
+          <Box className={classes.mainColumn}>
             <Paper p="lg" shadow="xs">
               <Stack gap="md">
                 {Array.from({ length: 3 }).map((_, i) => (
@@ -278,9 +279,9 @@ function EditCmsPagePage() {
       )}
 
       <form onSubmit={handleSubmit} data-testid={TestSelectors.FORM.CMS_PAGE_EDIT}>
-        <SimpleGrid cols={{ base: 1, md: 3 }} spacing="md" style={{ alignItems: "start" }}>
+        <SimpleGrid cols={{ base: 1, md: 3 }} spacing="md" className={classes.gridTop}>
           {/* ─── Main: translations ─────────────────────────────────────── */}
-          <Box style={{ gridColumn: "span 2" }}>
+          <Box className={classes.mainColumn}>
             <Paper p="lg" withBorder={false} shadow="xs">
               {mutation.isError && (
                 <Alert
@@ -330,10 +331,7 @@ function EditCmsPagePage() {
                 <Text size="xs" c="dimmed">
                   <Trans>ID</Trans>
                 </Text>
-                <Code
-                  block={false}
-                  style={{ fontSize: "var(--mantine-font-size-xs)", wordBreak: "break-all" }}
-                >
+                <Code block={false} className={classes.idCode}>
                   {page.id}
                 </Code>
               </Stack>

@@ -24,6 +24,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { billingApi } from "@/shared/api";
 import type { Subscription } from "@/entities";
 import type { SubscriptionSortField, SortDirection } from "@/shared/api";
+import classes from "./organizations.$tenantKey.subscriptions.module.css";
 
 export const Route = createFileRoute("/admin/organizations/$tenantKey/subscriptions")({
   component: OrganizationSubscriptionsPage,
@@ -139,13 +140,13 @@ function OrganizationSubscriptionsPage() {
         </Alert>
       )}
 
-      <Paper style={{ overflow: "hidden" }}>
+      <Paper className={classes.card}>
         <Group
           justify="space-between"
           align="center"
           px="md"
           py="sm"
-          style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
+          className={classes.cardHeader}
         >
           <Group gap="xs">
             <Text fw={600} size="sm">
@@ -172,7 +173,7 @@ function OrganizationSubscriptionsPage() {
               value={search}
               onChange={(e) => handleSearchChange(e.currentTarget.value)}
               size="xs"
-              style={{ width: 180 }}
+              className={classes.searchInput}
               rightSection={
                 search ? (
                   <CloseButton
@@ -191,7 +192,7 @@ function OrganizationSubscriptionsPage() {
               value={statusFilter}
               onChange={handleStatusChange}
               size="xs"
-              style={{ width: 150 }}
+              className={classes.statusSelect}
               clearable
             />
           </Group>
@@ -272,7 +273,7 @@ function OrganizationSubscriptionsPage() {
           ]}
         />
 
-        <Box px="md" py="xs" style={{ borderTop: "1px solid var(--mantine-color-gray-2)" }}>
+        <Box px="md" py="xs" className={classes.cardFooter}>
           <Text size="xs" c="dimmed">
             <Trans>
               Showing {rangeStart} – {rangeEnd} of {totalElements} subscriptions

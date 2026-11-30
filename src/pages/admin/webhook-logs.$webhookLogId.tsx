@@ -20,6 +20,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { PageTitle } from "@/shared/lib/page-title";
 import { billingApi } from "@/shared/api";
 import { PageHeader } from "@/shared/ui";
+import classes from "./webhook-logs.$webhookLogId.module.css";
 
 export const Route = createFileRoute("/admin/webhook-logs/$webhookLogId")({
   component: WebhookLogDetailPage,
@@ -82,7 +83,7 @@ function WebhookLogDetailPage() {
             component="span"
             size="sm"
             c="red"
-            style={{ cursor: "pointer", textDecoration: "underline" }}
+            className={classes.linkButton}
             onClick={() => void refetch()}
           >
             <Trans>Retry</Trans>
@@ -215,13 +216,7 @@ function WebhookLogDetailPage() {
                   autosize
                   minRows={2}
                   maxRows={8}
-                  styles={{
-                    input: {
-                      fontFamily: "var(--mantine-font-family-monospace)",
-                      fontSize: "var(--mantine-font-size-xs)",
-                      color: "var(--mantine-color-red-7)",
-                    },
-                  }}
+                  classNames={{ input: classes.errorMonoInput }}
                 />
               )}
             </Stack>

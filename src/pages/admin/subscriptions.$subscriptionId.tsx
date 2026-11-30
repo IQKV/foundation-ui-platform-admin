@@ -37,6 +37,7 @@ import { PageTitle } from "@/shared/lib/page-title";
 import { billingApi } from "@/shared/api";
 import type { UpdateSubscriptionRequest } from "@/shared/api";
 import { PageHeader } from "@/shared/ui";
+import classes from "./subscriptions.$subscriptionId.module.css";
 
 export const Route = createFileRoute("/admin/subscriptions/$subscriptionId")({
   component: SubscriptionDetailPage,
@@ -206,7 +207,7 @@ function SubscriptionDetailPage() {
             component="span"
             size="sm"
             c="red"
-            style={{ cursor: "pointer", textDecoration: "underline" }}
+            className={classes.linkButton}
             onClick={() => void refetch()}
           >
             <Trans>Retry</Trans>

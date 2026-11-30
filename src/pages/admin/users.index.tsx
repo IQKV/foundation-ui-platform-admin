@@ -49,6 +49,7 @@ import { SetUserPasswordModal } from "@/features/set-user-password";
 import { BanUserModal, UnbanUserModal } from "@/features/ban-user";
 import { UnlockUserModal } from "@/features/unlock-user";
 import { TestSelectors } from "@/shared/lib/test-selectors";
+import classes from "./users.index.module.css";
 
 export const Route = createFileRoute("/admin/users/")({
   component: AdminUsersPage,
@@ -218,13 +219,13 @@ function AdminUsersPage() {
           </Alert>
         )}
 
-        <Paper style={{ overflow: "hidden" }}>
+        <Paper className={classes.card}>
           <Group
             justify="space-between"
             align="center"
             px="md"
             py="sm"
-            style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
+            className={classes.cardHeader}
           >
             <Group gap="xs">
               <Text fw={600} size="sm">
@@ -251,7 +252,7 @@ function AdminUsersPage() {
                 value={search}
                 onChange={(e) => handleSearchChange(e.currentTarget.value)}
                 size="xs"
-                style={{ width: 220 }}
+                className={classes.searchInput}
                 rightSection={
                   search ? (
                     <CloseButton
@@ -271,7 +272,7 @@ function AdminUsersPage() {
                 onChange={handleStatusChange}
                 clearable
                 size="xs"
-                style={{ width: 150 }}
+                className={classes.statusSelect}
               />
               {hasActiveFilters && (
                 <Tooltip label={t`Clear filters`} withArrow>
@@ -304,15 +305,10 @@ function AdminUsersPage() {
           {isLoading ? (
             <Stack gap={0}>
               {Array.from({ length: 8 }).map((_, i) => (
-                <Box
-                  key={i}
-                  px="md"
-                  py="sm"
-                  style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
-                >
+                <Box key={i} px="md" py="sm" className={classes.cardHeader}>
                   <Group gap="sm">
                     <Skeleton circle height={36} width={36} />
-                    <Stack gap={4} style={{ flex: 1 }}>
+                    <Stack gap={4} className={classes.grow}>
                       <Skeleton height={12} width="30%" radius="sm" />
                       <Skeleton height={10} width="20%" radius="sm" />
                     </Stack>
@@ -339,16 +335,7 @@ function AdminUsersPage() {
               }
               sortStatus={sortStatus}
               onSortStatusChange={handleSortChange}
-              styles={{
-                header: {
-                  background: "var(--mantine-color-gray-0)",
-                  fontSize: "var(--mantine-font-size-xs)",
-                  fontWeight: 600,
-                  color: "var(--mantine-color-gray-6)",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.04em",
-                },
-              }}
+              classNames={{ header: classes.dataTableHeader }}
               columns={[
                 {
                   accessor: "firstName",
@@ -370,19 +357,12 @@ function AdminUsersPage() {
                           to={`/admin/users/${user.id}`}
                           size="sm"
                           fw={500}
-                          style={{ lineHeight: 1.3, textDecoration: "none", color: "inherit" }}
-                          styles={{
-                            root: {
-                              "&:hover": {
-                                color: "var(--mantine-color-blue-6)",
-                                textDecoration: "underline",
-                              },
-                            },
-                          }}
+                          className={classes.tightText}
+                          classNames={{ root: classes.linkText }}
                         >
                           {formatName(user.firstName, user.lastName) || user.email}
                         </Text>
-                        <Text size="xs" c="dimmed" style={{ lineHeight: 1.3 }}>
+                        <Text size="xs" c="dimmed" className={classes.tightText}>
                           {user.email}
                         </Text>
                       </Stack>
