@@ -1,0 +1,9 @@
+.readOnlyInput {
+  cursor: default;
+  color: var(--mantine-color-gray-6);
+  background: var(--mantine-color-gray-0);
+}
+
+.mono {
+  font-family: var(--mantine-font-family-monospace);
+}

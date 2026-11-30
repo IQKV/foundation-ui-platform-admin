@@ -1,0 +1,20 @@
+.editor {
+  border-radius: var(--mantine-radius-sm);
+}
+
+.editorNormal {
+  border: 1px solid var(--mantine-color-gray-3);
+}
+
+.editorError {
+  border: 1px solid var(--mantine-color-red-6);
+}
+
+.editorDisabled {
+  opacity: 0.6;
+}
+
+.content {
+  min-height: 280px;
+  font-size: var(--mantine-font-size-sm);
+}
