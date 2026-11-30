@@ -1,0 +1,11 @@
+.searchInput {
+  flex: 1;
+}
+
+.filterSelect {
+  width: 160px;
+}
+
+.actionsCell {
+  width: 48px;
+}

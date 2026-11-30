@@ -1,0 +1,10 @@
+.infoIcon {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.countBadge {
+  background: var(--mantine-color-green-light);
+  border-radius: 99px;
+  padding: 0 6px;
+}

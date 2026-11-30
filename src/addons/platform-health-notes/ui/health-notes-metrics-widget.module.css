@@ -1,0 +1,7 @@
+.titleText {
+  flex: 1;
+}
+
+.severityBadge {
+  flex-shrink: 0;
+}

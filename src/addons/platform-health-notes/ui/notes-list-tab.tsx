@@ -37,6 +37,7 @@ import { NoteStatusBadge } from "./note-status-badge";
 import { EditNoteModal } from "./edit-note-modal";
 import type { NoteListFilters } from "../types";
 import type { PlatformNoteStatus } from "../types";
+import classes from "./notes-list-tab.module.css";
 
 const PAGE_SIZE = 10;
 
@@ -104,7 +105,7 @@ export function NotesListTab() {
               onChange={(e) => setSearchInput(e.currentTarget.value)}
               onKeyDown={(e) => e.key === "Enter" && applySearch()}
               onBlur={applySearch}
-              style={{ flex: 1 }}
+              className={classes.searchInput}
               data-testid="input--search"
             />
             <Select
@@ -116,7 +117,7 @@ export function NotesListTab() {
                 setPage(1);
               }}
               clearable
-              style={{ width: 160 }}
+              className={classes.filterSelect}
               data-testid="select--severity"
             />
             <Select
@@ -128,7 +129,7 @@ export function NotesListTab() {
                 setPage(1);
               }}
               clearable
-              style={{ width: 160 }}
+              className={classes.filterSelect}
               data-testid="select--status"
             />
           </Group>
@@ -149,7 +150,7 @@ export function NotesListTab() {
                 <Table.Th>Severity</Table.Th>
                 <Table.Th>Status</Table.Th>
                 <Table.Th>Created</Table.Th>
-                <Table.Th style={{ width: 48 }} />
+                <Table.Th className={classes.actionsCell} />
               </Table.Tr>
             </Table.Thead>
             <Table.Tbody>

@@ -1,0 +1,16 @@
+.searchInput {
+  flex: 1;
+}
+
+.modelSelect {
+  width: 180px;
+}
+
+.actionsCell {
+  width: 48px;
+}
+
+.userLink {
+  font-family: var(--mantine-font-family-monospace);
+  text-decoration: none;
+}
