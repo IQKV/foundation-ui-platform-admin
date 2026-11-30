@@ -6,6 +6,7 @@ import type { Tenant } from "@/entities";
 import { useEditTenant, getStatusOptions, buildEditTenantSchema } from "../model";
 import type { EditTenantFormValues } from "../model";
 import { validateWithZod } from "@/shared/lib/zod-form-validation";
+import classes from "./edit-tenant-modal.module.css";
 
 interface EditTenantModalProps {
   tenant: Tenant | null;
@@ -82,14 +83,7 @@ export function EditTenantModal({ tenant, opened, onClose }: EditTenantModalProp
             label={t`Tenant key`}
             value={tenant?.tenantKey ?? ""}
             readOnly
-            styles={{
-              input: {
-                cursor: "default",
-                color: "var(--mantine-color-gray-6)",
-                background: "var(--mantine-color-gray-0)",
-                fontFamily: "var(--mantine-font-family-monospace)",
-              },
-            }}
+            classNames={{ input: `${classes.readOnlyInput} ${classes.mono}` }}
             rightSection={
               <Text size="xs" c="dimmed" pr={4}>
                 <Trans>read-only</Trans>

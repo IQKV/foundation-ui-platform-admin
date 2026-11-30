@@ -17,6 +17,7 @@ import type { User } from "@/entities";
 import { useEditUser, STATUS_OPTIONS, getStatusOptions, buildEditUserSchema } from "../model";
 import type { EditUserFormValues } from "../model";
 import { validateWithZod } from "@/shared/lib/zod-form-validation";
+import classes from "./edit-user-modal.module.css";
 
 interface EditUserModalProps {
   user: User | null;
@@ -85,14 +86,7 @@ export function EditUserModal({ user, opened, onClose }: EditUserModalProps) {
       <form onSubmit={handleSubmit} data-testid="modal--edit-user">
         <Stack gap="md">
           {user && (
-            <Box
-              p="sm"
-              style={{
-                background: "var(--mantine-color-gray-0)",
-                borderRadius: "var(--mantine-radius-sm)",
-                border: "1px solid var(--mantine-color-gray-2)",
-              }}
-            >
+            <Box p="sm" className={classes.infoBox}>
               <Group gap="xs">
                 <Text size="sm" c="dimmed">
                   <Trans>Email verified:</Trans>
@@ -123,13 +117,7 @@ export function EditUserModal({ user, opened, onClose }: EditUserModalProps) {
             label={t`Email`}
             value={user?.email ?? ""}
             readOnly
-            styles={{
-              input: {
-                cursor: "default",
-                color: "var(--mantine-color-gray-6)",
-                background: "var(--mantine-color-gray-0)",
-              },
-            }}
+            classNames={{ input: classes.readOnlyInput }}
             rightSection={
               <Text size="xs" c="dimmed" pr={4}>
                 <Trans>read-only</Trans>

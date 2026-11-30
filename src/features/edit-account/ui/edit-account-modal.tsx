@@ -20,6 +20,7 @@ import { localesApi } from "@/shared/api";
 import { useEditAccount, buildEditAccountSchema } from "../model";
 import type { EditAccountFormValues } from "../model";
 import { validateWithZod } from "@/shared/lib/zod-form-validation";
+import classes from "./edit-account-modal.module.css";
 
 interface EditAccountModalProps {
   account: AdminAccount | null;
@@ -97,14 +98,7 @@ export function EditAccountModal({ account, opened, onClose }: EditAccountModalP
       <form onSubmit={handleSubmit} data-testid="modal--edit-account">
         <Stack gap="md">
           {account && (
-            <Box
-              p="sm"
-              style={{
-                background: "var(--mantine-color-gray-0)",
-                borderRadius: "var(--mantine-radius-sm)",
-                border: "1px solid var(--mantine-color-gray-2)",
-              }}
-            >
+            <Box p="sm" className={classes.infoBox}>
               <Group gap="xs">
                 <Text size="sm" c="dimmed">
                   <Trans>Email verified:</Trans>
@@ -135,13 +129,7 @@ export function EditAccountModal({ account, opened, onClose }: EditAccountModalP
             label={t`Email`}
             value={account?.email ?? ""}
             readOnly
-            styles={{
-              input: {
-                cursor: "default",
-                color: "var(--mantine-color-gray-6)",
-                background: "var(--mantine-color-gray-0)",
-              },
-            }}
+            classNames={{ input: classes.readOnlyInput }}
             rightSection={
               <Text size="xs" c="dimmed" pr={4}>
                 <Trans>read-only</Trans>

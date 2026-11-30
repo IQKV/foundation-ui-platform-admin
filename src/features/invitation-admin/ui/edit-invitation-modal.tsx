@@ -5,6 +5,7 @@ import type { Invitation } from "@/entities";
 import { InvitationStatusBadge } from "@/shared/ui";
 import { useRevokeInvitation } from "../model";
 import { TestSelectors } from "@/shared/lib/test-selectors";
+import classes from "./edit-invitation-modal.module.css";
 
 interface EditInvitationModalProps {
   invitation: Invitation | null;
@@ -27,14 +28,6 @@ export function EditInvitationModal({ invitation, opened, onClose }: EditInvitat
     revokeMutation.reset();
     onClose();
   }
-
-  const readOnlyInputStyles = {
-    input: {
-      cursor: "default",
-      color: "var(--mantine-color-gray-6)",
-      background: "var(--mantine-color-gray-0)",
-    },
-  } as const;
 
   return (
     <Modal
@@ -61,26 +54,21 @@ export function EditInvitationModal({ invitation, opened, onClose }: EditInvitat
             label={t`Email`}
             value={invitation.email}
             readOnly
-            styles={readOnlyInputStyles}
+            classNames={{ input: classes.readOnlyInput }}
           />
 
           <TextInput
             label={t`Tenant key`}
             value={invitation.tenantKey}
             readOnly
-            styles={{
-              input: {
-                ...readOnlyInputStyles.input,
-                fontFamily: "var(--mantine-font-family-monospace)",
-              },
-            }}
+            classNames={{ input: `${classes.readOnlyInput} ${classes.mono}` }}
           />
 
           <TextInput
             label={t`Authority`}
             value={invitation.authority}
             readOnly
-            styles={readOnlyInputStyles}
+            classNames={{ input: classes.readOnlyInput }}
           />
 
           <Stack gap={4}>
@@ -94,20 +82,14 @@ export function EditInvitationModal({ invitation, opened, onClose }: EditInvitat
             label={t`Invited by (user ID)`}
             value={invitation.invitedBy}
             readOnly
-            styles={{
-              input: {
-                ...readOnlyInputStyles.input,
-                fontFamily: "var(--mantine-font-family-monospace)",
-                fontSize: "var(--mantine-font-size-xs)",
-              },
-            }}
+            classNames={{ input: `${classes.readOnlyInput} ${classes.monoXs}` }}
           />
 
           <TextInput
             label={t`Expires`}
             value={dayjs(invitation.expiresAt).format("MMM D, YYYY HH:mm")}
             readOnly
-            styles={readOnlyInputStyles}
+            classNames={{ input: classes.readOnlyInput }}
           />
 
           <TextInput
@@ -116,14 +98,14 @@ export function EditInvitationModal({ invitation, opened, onClose }: EditInvitat
               invitation.acceptedAt ? dayjs(invitation.acceptedAt).format("MMM D, YYYY HH:mm") : "—"
             }
             readOnly
-            styles={readOnlyInputStyles}
+            classNames={{ input: classes.readOnlyInput }}
           />
 
           <TextInput
             label={t`Created`}
             value={dayjs(invitation.createdAt).format("MMM D, YYYY HH:mm")}
             readOnly
-            styles={readOnlyInputStyles}
+            classNames={{ input: classes.readOnlyInput }}
           />
 
           {isPending && (

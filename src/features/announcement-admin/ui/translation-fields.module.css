@@ -1,0 +1,12 @@
+.translationCard {
+  border: 1px solid var(--mantine-color-gray-2);
+  border-radius: var(--mantine-radius-sm);
+}
+
+.translationCardDefault {
+  background: var(--mantine-color-blue-0);
+}
+
+.localeSelect {
+  width: 220px;
+}

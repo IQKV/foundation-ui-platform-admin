@@ -1,6 +1,7 @@
 import { ActionIcon, Group, Stack, Text, Tooltip, UnstyledButton } from "@mantine/core";
 import { IconTrash } from "@tabler/icons-react";
 import type { Notification } from "@/entities";
+import classes from "./notification-item.module.css";
 
 interface NotificationItemProps {
   notification: Notification;
@@ -25,11 +26,7 @@ export function NotificationItem({ notification, onMarkAsRead, onDelete }: Notif
       align="flex-start"
       px="sm"
       py="xs"
-      style={{
-        borderRadius: "var(--mantine-radius-sm)",
-        background: isRead ? "transparent" : "var(--mantine-color-blue-light)",
-        cursor: isRead ? "default" : "pointer",
-      }}
+      className={`${classes.item} ${!isRead ? classes.itemUnread : ""}`}
       onClick={() => {
         if (!isRead) onMarkAsRead(id);
       }}
@@ -37,17 +34,11 @@ export function NotificationItem({ notification, onMarkAsRead, onDelete }: Notif
     >
       {/* Unread dot */}
       <div
-        style={{
-          width: 8,
-          height: 8,
-          borderRadius: "50%",
-          background: isRead ? "transparent" : `var(--mantine-color-${color}-6)`,
-          flexShrink: 0,
-          marginTop: 6,
-        }}
+        className={`${classes.dot} ${!isRead ? classes.dotUnread : ""}`}
+        style={{ "--dot-color": `var(--mantine-color-${color}-6)` } as React.CSSProperties}
       />
 
-      <Stack gap={2} style={{ flex: 1, minWidth: 0 }}>
+      <Stack gap={2} className={classes.body}>
         <Text size="sm" fw={isRead ? 400 : 600} truncate="end">
           {title}
         </Text>

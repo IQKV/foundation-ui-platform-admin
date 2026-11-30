@@ -15,6 +15,7 @@ import { IconPlus, IconTrash } from "@tabler/icons-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { SUPPORTED_LOCALES } from "../model";
 import type { AnnouncementFormValues } from "../model";
+import classes from "./translation-fields.module.css";
 
 interface TranslationFieldsProps {
   form: UseFormReturnType<AnnouncementFormValues>;
@@ -67,17 +68,13 @@ export function TranslationFields({ form }: TranslationFieldsProps) {
           <Box
             key={index}
             p="sm"
-            style={{
-              border: "1px solid var(--mantine-color-gray-2)",
-              borderRadius: "var(--mantine-radius-sm)",
-              background: isEnUs ? "var(--mantine-color-blue-0)" : undefined,
-            }}
+            className={`${classes.translationCard} ${isEnUs ? classes.translationCardDefault : ""}`}
           >
             <Stack gap="xs">
               <Group justify="space-between" align="center">
                 <Select
                   size="xs"
-                  style={{ width: 220 }}
+                  className={classes.localeSelect}
                   data={localeOptions}
                   {...form.getInputProps(`translations.${index}.locale`)}
                   disabled={isEnUs}
