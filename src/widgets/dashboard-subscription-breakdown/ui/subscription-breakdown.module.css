@@ -1,0 +1,11 @@
+.legendSwatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background-color: var(--swatch-color);
+  flex-shrink: 0;
+}
+
+.capitalize {
+  text-transform: capitalize;
+}

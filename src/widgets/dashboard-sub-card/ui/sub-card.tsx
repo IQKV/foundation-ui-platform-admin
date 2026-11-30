@@ -1,4 +1,5 @@
 import { Paper } from "@mantine/core";
+import classes from "./sub-card.module.css";
 
 export interface SubCardProps {
   children: React.ReactNode;
@@ -7,15 +8,7 @@ export interface SubCardProps {
 
 export function SubCard({ children, style }: SubCardProps) {
   return (
-    <Paper
-      p="md"
-      radius="md"
-      style={{
-        background: "var(--app-surface-bg)",
-        boxShadow: "0 1px 4px rgba(17,28,43,0.07), 0 0 0 1px rgba(17,28,43,0.05)",
-        ...style,
-      }}
-    >
+    <Paper p="md" radius="md" className={classes.card} style={style}>
       {children}
     </Paper>
   );

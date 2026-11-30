@@ -7,6 +7,7 @@ import { CardGroup } from "@/widgets/dashboard-card-group";
 import { SubCard } from "@/widgets/dashboard-sub-card";
 import { getSeverityColor } from "@/shared/lib/color-utils";
 import type { UseDashboardWidgetsResult } from "@/shared/api";
+import classes from "./recent-critical-audit.module.css";
 
 interface RecentCriticalAuditWidgetProps {
   data: UseDashboardWidgetsResult["recentCriticalAudit"];
@@ -44,12 +45,15 @@ export function RecentCriticalAuditWidget({ data }: RecentCriticalAuditWidgetPro
                     px="sm"
                     py={8}
                     withBorder
-                    style={{
-                      borderLeft: `3px solid var(--mantine-color-${getSeverityColor(record.severity)}-6)`,
-                    }}
+                    className={classes.auditItem}
+                    style={
+                      {
+                        "--audit-accent": `var(--mantine-color-${getSeverityColor(record.severity)}-6)`,
+                      } as React.CSSProperties
+                    }
                   >
                     <Group justify="space-between" wrap="nowrap">
-                      <Stack gap={2} style={{ minWidth: 0 }}>
+                      <Stack gap={2} className={classes.textStack}>
                         <Text size="xs" fw={500} truncate>
                           {record.action}
                         </Text>
@@ -58,19 +62,11 @@ export function RecentCriticalAuditWidget({ data }: RecentCriticalAuditWidgetPro
                             {record.actorEmail ?? record.actorId ?? "system"}
                           </Text>
                           {record.tenantKey && (
-                            <Code
-                              style={{
-                                fontSize: "var(--mantine-font-size-xs)",
-                                padding: "0 4px",
-                                lineHeight: 1.4,
-                              }}
-                            >
-                              {record.tenantKey}
-                            </Code>
+                            <Code className={classes.inlineCode}>{record.tenantKey}</Code>
                           )}
                         </Group>
                       </Stack>
-                      <Stack gap={4} align="flex-end" style={{ flexShrink: 0 }}>
+                      <Stack gap={4} align="flex-end" className={classes.metaStack}>
                         <Badge
                           data-testid={`badge-audit-severity-${record.severity.toLowerCase()}`}
                           color={getSeverityColor(record.severity)}

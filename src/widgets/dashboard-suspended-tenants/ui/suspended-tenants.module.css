@@ -1,0 +1,14 @@
+.textStack {
+  min-width: 0;
+}
+
+.inlineCode {
+  font-size: var(--mantine-font-size-xs);
+  padding: 0 4px;
+  line-height: 1.4;
+  display: inline-block;
+}
+
+.noShrink {
+  flex-shrink: 0;
+}
