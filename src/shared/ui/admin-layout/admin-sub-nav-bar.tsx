@@ -25,6 +25,7 @@ import { useRouterState } from "@tanstack/react-router";
 import { buildNavSections, getActiveSection, type NavItem } from "./nav-config";
 import { NavItemRenderer } from "./nav-item-renderer";
 import { navigationExtension } from "@/app/addons";
+import classes from "./admin-layout.module.css";
 
 export function AdminSubNavBar() {
   const routerState = useRouterState();
@@ -48,38 +49,8 @@ export function AdminSubNavBar() {
   if (activeSection.items.length === 1) return null;
 
   return (
-    <Box
-      component="nav"
-      data-testid="admin-sub-nav-bar"
-      style={
-        {
-          height: 44,
-          background: "var(--app-subnav-bg)",
-          borderBottom: "1px solid var(--app-subnav-border)",
-          position: "sticky",
-          // Sticks immediately below the top nav bar (52px)
-          top: 52,
-          zIndex: 100,
-          flexShrink: 0,
-          // Override nav-item CSS vars so they flip to dark text in light mode
-          // while keeping white text in dark mode. light-dark() resolves based
-          // on the Mantine-set color-scheme on the root element.
-          "--app-nav-text": "light-dark(rgba(27,35,50,0.70), rgba(255,255,255,0.65))",
-          "--app-nav-text-active": "light-dark(#1b2332, #ffffff)",
-          "--app-nav-icon": "light-dark(rgba(27,35,50,0.50), rgba(255,255,255,0.45))",
-          "--app-nav-icon-active": "light-dark(#1b2332, #ffffff)",
-          "--app-nav-hover-bg": "light-dark(rgba(27,35,50,0.07), rgba(255,255,255,0.07))",
-          "--app-nav-active-bg": "light-dark(rgba(59,78,240,0.12), rgba(59,78,240,0.75))",
-        } as React.CSSProperties
-      }
-    >
-      <Group
-        h="100%"
-        px={4}
-        gap={0}
-        wrap="nowrap"
-        style={{ overflowX: "auto", overflowY: "hidden" }}
-      >
+    <Box component="nav" data-testid="admin-sub-nav-bar" className={classes.subNavBar}>
+      <Group h="100%" px={4} gap={0} wrap="nowrap" className={classes.subNavBarItems}>
         {activeSection.items.map((item) => (
           <NavItemRenderer key={item.to} item={item} currentPath={currentPath} iconSize={14} />
         ))}

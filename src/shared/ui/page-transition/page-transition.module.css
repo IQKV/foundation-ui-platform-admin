@@ -1,0 +1,9 @@
+/*
+ * Page transition wrapper. The animation itself is driven by Framer Motion;
+ * this only holds the static layout/layout-stability styles.
+ */
+
+.root {
+  width: 100%;
+  will-change: opacity, transform;
+}

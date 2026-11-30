@@ -30,6 +30,7 @@ import { ColorSchemeToggle } from "@/shared/ui/color-scheme-toggle/color-scheme-
 import { LocaleSwitcher } from "@/shared/ui/locale-switcher/locale-switcher";
 import { navigationExtension } from "@/app/addons";
 import { AdminHeaderUserMenu } from "./admin-header";
+import classes from "./admin-layout.module.css";
 
 // ─── Section tab ─────────────────────────────────────────────────────────────
 
@@ -44,24 +45,7 @@ function SectionTab({ section, isActive, onClick }: SectionTabProps) {
     <UnstyledButton
       onClick={onClick}
       data-testid={`top-nav-section-${section.id}`}
-      style={{
-        height: 52,
-        paddingInline: 14,
-        display: "flex",
-        alignItems: "center",
-        borderBottom: isActive ? "2px solid var(--mantine-color-blue-4)" : "2px solid transparent",
-        color: isActive ? "#ffffff" : "rgba(255,255,255,0.65)",
-        fontWeight: isActive ? 600 : 400,
-        fontSize: "var(--mantine-font-size-sm)",
-        transition: "color 120ms ease, border-color 120ms ease",
-        whiteSpace: "nowrap",
-      }}
-      onMouseEnter={(e) => {
-        if (!isActive) (e.currentTarget as HTMLElement).style.color = "rgba(255,255,255,0.9)";
-      }}
-      onMouseLeave={(e) => {
-        if (!isActive) (e.currentTarget as HTMLElement).style.color = "rgba(255,255,255,0.65)";
-      }}
+      className={`${classes.sectionTab} ${isActive ? classes.sectionTabActive : ""}`}
     >
       <Text inherit>{section.label}</Text>
     </UnstyledButton>
@@ -92,27 +76,15 @@ export function AdminTopNavBar() {
   };
 
   return (
-    <Box
-      component="header"
-      data-testid="admin-top-nav-bar"
-      style={{
-        height: 52,
-        background: "var(--app-topbar-bg)",
-        borderBottom: "1px solid var(--app-topbar-border)",
-        position: "sticky",
-        top: 0,
-        zIndex: 200,
-        flexShrink: 0,
-      }}
-    >
+    <Box component="header" data-testid="admin-top-nav-bar" className={classes.topBar}>
       <Group h="100%" px="md" gap={0} wrap="nowrap" justify="space-between">
         {/* ── Brand mark ───────────────────────────────────────────── */}
-        <Box style={{ flexShrink: 0, marginRight: 16 }}>
+        <Box className={classes.brandZone}>
           <NavBrandMark />
         </Box>
 
         {/* ── Section tabs — desktop ────────────────────────────────── */}
-        <Group gap={0} visibleFrom="sm" style={{ flex: 1, overflow: "hidden" }} wrap="nowrap">
+        <Group gap={0} visibleFrom="sm" className={classes.sectionTabs} wrap="nowrap">
           {sections.map((section) => (
             <SectionTab
               key={section.id}
@@ -127,18 +99,7 @@ export function AdminTopNavBar() {
         {/* Force light-on-dark icon colours — topbar is always dark regardless
             of colour scheme. Mantine's ActionIcon subtle/gray resolves to dark
             colours in light mode, becoming invisible against the dark bar. */}
-        <Group
-          gap={4}
-          style={
-            {
-              flexShrink: 0,
-              marginLeft: "auto",
-              "--ai-color": "rgba(255,255,255,0.75)",
-              "--ai-hover": "rgba(255,255,255,0.08)",
-              "--ai-color-hover": "#ffffff",
-            } as React.CSSProperties
-          }
-        >
+        <Group gap={4} className={classes.utilityStrip}>
           <LocaleSwitcher />
           <ColorSchemeToggle />
           <NotificationBell />
@@ -163,13 +124,10 @@ export function AdminTopNavBar() {
         opened={drawerOpened}
         onClose={closeDrawer}
         title={<NavBrandMark />}
-        styles={{
-          header: {
-            background: "var(--app-sidebar-bg)",
-            borderBottom: "1px solid var(--app-sidebar-border)",
-          },
-          body: { background: "var(--app-sidebar-bg)", padding: 0 },
-          close: { color: "rgba(255,255,255,0.6)" },
+        classNames={{
+          header: classes.drawerHeader,
+          body: classes.drawerBody,
+          close: classes.drawerClose,
         }}
         hiddenFrom="sm"
         size="xs"
@@ -177,9 +135,7 @@ export function AdminTopNavBar() {
         <Stack gap={0} py={6}>
           {sections.map((section, idx) => (
             <Box key={section.id}>
-              {idx > 0 && (
-                <Divider mx={10} my={6} style={{ borderColor: "var(--app-nav-divider)" }} />
-              )}
+              {idx > 0 && <Divider mx={10} my={6} className={classes.navDivider} />}
               <Text
                 size="xs"
                 fw={600}
@@ -188,11 +144,7 @@ export function AdminTopNavBar() {
                 px={14}
                 pt={12}
                 pb={4}
-                style={{
-                  color: "var(--app-nav-section-label)",
-                  userSelect: "none",
-                  fontSize: "0.625rem",
-                }}
+                className={classes.sectionLabel}
               >
                 {section.label}
               </Text>

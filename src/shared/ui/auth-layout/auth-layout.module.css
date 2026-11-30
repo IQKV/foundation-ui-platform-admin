@@ -1,0 +1,155 @@
+/*
+ * Two-column auth layout styles: form panel (left) + brand panel (right).
+ *
+ * Dynamic light/dark values use the light-dark() CSS function so they resolve
+ * from Mantine's color-scheme without a JS re-render.
+ */
+
+/* ── Root ───────────────────────────────────────────────────────────────── */
+
+.root {
+  min-height: 100vh;
+  display: flex;
+}
+
+/* ── Form panel (left) ──────────────────────────────────────────────────── */
+
+.formPanel {
+  flex: 1;
+  min-height: 100vh;
+  background: light-dark(#fff, var(--mantine-color-dark-7));
+  align-items: center;
+  justify-content: center;
+  padding: 48px 32px;
+  position: relative;
+}
+
+.utilityBar {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 1;
+}
+
+.mobileLogoMark {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: light-dark(var(--mantine-color-blue-1), rgb(59 130 246 / 15%));
+  border: 1px solid light-dark(transparent, rgb(59 130 246 / 30%));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Brand panel (right, desktop only) ──────────────────────────────────── */
+
+.brandPanel {
+  flex: 0 0 50%;
+  min-height: 100vh;
+  background: linear-gradient(145deg, #1a1f2e 0%, #0f172a 55%, #1e3a5f 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 48px 56px;
+  position: relative;
+  overflow: hidden;
+}
+
+.decorWrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.decorCircle1 {
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  background: rgb(59 130 246 / 8%);
+  top: -120px;
+  right: -120px;
+}
+
+.decorCircle2 {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: rgb(99 102 241 / 7%);
+  bottom: 80px;
+  left: -80px;
+}
+
+.decorCircle3 {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: rgb(59 130 246 / 5%);
+  bottom: 240px;
+  right: 80px;
+}
+
+.brandTop {
+  position: relative;
+  z-index: 1;
+}
+
+.brandLogoMark {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: rgb(59 130 246 / 25%);
+  border: 1px solid rgb(59 130 246 / 40%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brandTitle {
+  letter-spacing: -0.02em;
+}
+
+.brandCenter {
+  position: relative;
+  z-index: 1;
+}
+
+.brandHeadline {
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin-bottom: 20px;
+}
+
+.brandTagline {
+  line-height: 1.65;
+}
+
+.brandBadges {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid rgb(255 255 255 / 8%);
+  padding-top: 28px;
+}
+
+.brandSectionLabel {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+/* ── Gradient headline span ─────────────────────────────────────────────── */
+
+.headlineGradient {
+  background: linear-gradient(90deg, #60a5fa, #818cf8);
+  /* stylelint-disable-next-line property-no-vendor-prefix -- Safari needs the prefixed form for gradient text */
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

@@ -7,6 +7,7 @@ import { TestSelectors } from "@/shared/lib/test-selectors";
 import { navigationExtension } from "@/app/addons";
 import { buildNavSections, type NavItem } from "./nav-config";
 import { NavItemRenderer } from "./nav-item-renderer";
+import classes from "./admin-layout.module.css";
 
 /** Uppercase section label styled for the dark sidebar */
 function SectionLabel({ children }: { children: React.ReactNode }) {
@@ -19,11 +20,7 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
       px={14}
       pt={12}
       pb={4}
-      style={{
-        color: "var(--app-nav-section-label)",
-        userSelect: "none",
-        fontSize: "0.625rem",
-      }}
+      className={classes.sectionLabel}
     >
       {children}
     </Text>
@@ -68,17 +65,7 @@ export function AdminNav() {
           value={search}
           onChange={(e) => setSearch(e.currentTarget.value)}
           data-testid={TestSelectors.NAV_SEARCH_INPUT}
-          styles={{
-            input: {
-              background: "var(--app-nav-search-bg)",
-              border: "1px solid var(--app-nav-search-border)",
-              color: "var(--app-nav-search-text)",
-              fontSize: "var(--mantine-font-size-xs)",
-              "&::placeholder": {
-                color: "var(--app-nav-search-placeholder)",
-              },
-            },
-          }}
+          classNames={{ input: classes.navSearchInput }}
         />
       </Box>
 
@@ -89,7 +76,7 @@ export function AdminNav() {
             <NavItemRenderer key={item.to} item={item} currentPath={currentPath} />
           ))
         ) : (
-          <Text size="xs" px="md" py="xs" style={{ color: "var(--app-nav-section-label)" }}>
+          <Text size="xs" px="md" py="xs" className={classes.noResults}>
             <Trans>No results</Trans>
           </Text>
         )
@@ -97,9 +84,7 @@ export function AdminNav() {
         <>
           {sections.map((section, idx) => (
             <Box key={section.id}>
-              {idx > 0 && (
-                <Divider mx={10} my={6} style={{ borderColor: "var(--app-nav-divider)" }} />
-              )}
+              {idx > 0 && <Divider mx={10} my={6} className={classes.navDivider} />}
               <SectionLabel>{section.label}</SectionLabel>
               {section.items.map((item) => (
                 <NavItemRenderer key={item.to} item={item} currentPath={currentPath} />

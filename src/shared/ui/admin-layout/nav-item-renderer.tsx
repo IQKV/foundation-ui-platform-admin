@@ -13,6 +13,7 @@ import { Link } from "@tanstack/react-router";
 import type { NavItem } from "./nav-config";
 import { isNavItemActive, navSlug } from "./nav-config";
 import { TestSelectors } from "@/shared/lib/test-selectors";
+import classes from "./admin-layout.module.css";
 
 export interface NavItemRendererProps {
   item: NavItem;
@@ -41,27 +42,10 @@ export function NavItemRenderer({ item, currentPath, iconSize = 15 }: NavItemRen
       component={Link}
       to={item.to}
       data-testid={TestSelectors.NAV_ITEM(slug)}
-      styles={{
-        root: {
-          borderRadius: "var(--mantine-radius-xs)",
-          marginInline: "8px",
-          paddingBlock: "7px",
-          paddingInline: "10px",
-          background: isActive ? "var(--app-nav-active-bg)" : "transparent",
-          "&:hover": {
-            background: isActive ? "var(--app-nav-active-bg)" : "var(--app-nav-hover-bg)",
-          },
-        },
-        label: {
-          fontSize: "var(--mantine-font-size-sm)",
-          fontWeight: isActive ? 600 : 400,
-          color: isActive ? "var(--app-nav-text-active)" : "var(--app-nav-text)",
-        },
-        section: {
-          width: 20,
-          marginRight: 8,
-          color: isActive ? "var(--app-nav-icon-active)" : "var(--app-nav-icon)",
-        },
+      classNames={{
+        root: `${classes.navItem} ${isActive ? classes.navItemActive : ""}`,
+        label: `${classes.navItemLabel} ${isActive ? classes.navItemLabelActive : ""}`,
+        section: `${classes.navItemSection} ${isActive ? classes.navItemSectionActive : ""}`,
       }}
     />
   );

@@ -1,5 +1,6 @@
 import { Group, Burger, Box } from "@mantine/core";
 import { NavBrandMark } from "./nav-brand-mark";
+import classes from "./admin-layout.module.css";
 
 interface AdminNavLogoProps {
   opened: boolean;
@@ -17,17 +18,7 @@ interface AdminNavLogoProps {
  */
 export function AdminNavLogo({ opened, onToggle }: AdminNavLogoProps) {
   return (
-    <Group
-      h={52}
-      px="md"
-      gap="xs"
-      style={{
-        background: "var(--app-sidebar-logo-bg)",
-        borderBottom: "1px solid var(--app-sidebar-border)",
-        flexShrink: 0,
-      }}
-      data-testid="admin-nav-logo"
-    >
+    <Group h={52} px="md" gap="xs" className={classes.logoZone} data-testid="admin-nav-logo">
       {/* Mobile hamburger — only visible below the sm breakpoint */}
       <Burger
         opened={opened}
