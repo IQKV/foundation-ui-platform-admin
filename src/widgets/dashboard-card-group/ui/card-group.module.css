@@ -1,0 +1,4 @@
+.card {
+  background: var(--mantine-color-default);
+  box-shadow: var(--mantine-shadow-sm);
+}

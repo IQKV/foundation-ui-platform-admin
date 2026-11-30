@@ -1,0 +1,7 @@
+.textStack {
+  min-width: 0;
+}
+
+.noShrink {
+  flex-shrink: 0;
+}

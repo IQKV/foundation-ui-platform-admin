@@ -5,6 +5,7 @@ import { Trans } from "@lingui/react/macro";
 import { CardGroup } from "@/widgets/dashboard-card-group";
 import { SubCard } from "@/widgets/dashboard-sub-card";
 import type { UseDashboardWidgetsResult } from "@/shared/api";
+import classes from "./suspended-tenants.module.css";
 
 interface SuspendedTenantsWidgetProps {
   data: UseDashboardWidgetsResult["failedTenants"];
@@ -39,22 +40,13 @@ export function SuspendedTenantsWidget({ data }: SuspendedTenantsWidgetProps) {
                 {data.tenants.map((tenant) => (
                   <Paper key={tenant.id} px="sm" py={8} withBorder>
                     <Group justify="space-between" wrap="nowrap">
-                      <Stack gap={2} style={{ minWidth: 0 }}>
+                      <Stack gap={2} className={classes.textStack}>
                         <Text size="xs" fw={500} truncate>
                           {tenant.name}
                         </Text>
-                        <Code
-                          style={{
-                            fontSize: "var(--mantine-font-size-xs)",
-                            padding: "0 4px",
-                            lineHeight: 1.4,
-                            display: "inline-block",
-                          }}
-                        >
-                          {tenant.tenantKey}
-                        </Code>
+                        <Code className={classes.inlineCode}>{tenant.tenantKey}</Code>
                       </Stack>
-                      <Group gap="xs" style={{ flexShrink: 0 }}>
+                      <Group gap="xs" className={classes.noShrink}>
                         <Badge
                           data-testid={`badge-suspended-org-status-${tenant.tenantKey}`}
                           color="orange"

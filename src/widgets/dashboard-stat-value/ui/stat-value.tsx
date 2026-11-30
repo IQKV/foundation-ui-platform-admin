@@ -2,6 +2,7 @@ import { Text, Skeleton, Tooltip } from "@mantine/core";
 import { IconAlertCircle } from "@tabler/icons-react";
 import { Trans } from "@lingui/react/macro";
 import type { DashboardCountResult, WidgetCountResult } from "@/shared/api";
+import classes from "./stat-value.module.css";
 
 interface StatValueProps {
   count: DashboardCountResult;
@@ -15,8 +16,15 @@ export function StatValue({ count, "data-testid": testId }: StatValueProps) {
   if (count.isError) {
     return (
       <Tooltip label={<Trans>Failed to load</Trans>} withArrow>
-        <Text size="xl" fw={700} c="red" mb={4} style={{ cursor: "default" }} data-testid={testId}>
-          <IconAlertCircle size={20} style={{ verticalAlign: "middle" }} />
+        <Text
+          size="xl"
+          fw={700}
+          c="red"
+          mb={4}
+          className={classes.cursorDefault}
+          data-testid={testId}
+        >
+          <IconAlertCircle size={20} className={classes.iconMiddle} />
         </Text>
       </Tooltip>
     );
@@ -40,8 +48,15 @@ export function WidgetStatValue({ count, "data-testid": testId }: WidgetStatValu
   if (count.isError) {
     return (
       <Tooltip label={<Trans>Failed to load</Trans>} withArrow>
-        <Text size="xl" fw={700} c="red" mb={4} style={{ cursor: "default" }} data-testid={testId}>
-          <IconAlertCircle size={20} style={{ verticalAlign: "middle" }} />
+        <Text
+          size="xl"
+          fw={700}
+          c="red"
+          mb={4}
+          className={classes.cursorDefault}
+          data-testid={testId}
+        >
+          <IconAlertCircle size={20} className={classes.iconMiddle} />
         </Text>
       </Tooltip>
     );

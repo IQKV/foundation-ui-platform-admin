@@ -9,6 +9,7 @@ import { CardGroup } from "@/widgets/dashboard-card-group";
 import { SubCard } from "@/widgets/dashboard-sub-card";
 import { iamApi } from "@/shared/api";
 import type { TenantUserStatsParams } from "@/shared/api/iam";
+import classes from "./tenant-signup-chart.module.css";
 
 export function TenantSignupChartCard() {
   const { t } = useLingui();
@@ -80,7 +81,7 @@ export function TenantSignupChartCard() {
             clearable
             leftSection={<IconBuilding size={14} />}
             size="xs"
-            style={{ minWidth: 280 }}
+            className={classes.tenantSelect}
             disabled={tenantsLoading}
             nothingFoundMessage={t`No organizations found`}
           />

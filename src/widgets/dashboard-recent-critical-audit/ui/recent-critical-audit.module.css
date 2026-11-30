@@ -1,0 +1,17 @@
+.auditItem {
+  border-left: 3px solid var(--audit-accent);
+}
+
+.textStack {
+  min-width: 0;
+}
+
+.inlineCode {
+  font-size: var(--mantine-font-size-xs);
+  padding: 0 4px;
+  line-height: 1.4;
+}
+
+.metaStack {
+  flex-shrink: 0;
+}

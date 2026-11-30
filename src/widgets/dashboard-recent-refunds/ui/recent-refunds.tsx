@@ -7,6 +7,7 @@ import { CardGroup } from "@/widgets/dashboard-card-group";
 import { SubCard } from "@/widgets/dashboard-sub-card";
 import { getRefundStatusColor } from "@/shared/lib/color-utils";
 import type { UseDashboardWidgetsResult } from "@/shared/api";
+import classes from "./recent-refunds.module.css";
 
 interface RecentRefundsWidgetProps {
   data: UseDashboardWidgetsResult["recentRefunds"];
@@ -41,7 +42,7 @@ export function RecentRefundsWidget({ data }: RecentRefundsWidgetProps) {
                 {data.refunds.map((refund) => (
                   <Paper key={refund.id} px="sm" py={8} withBorder>
                     <Group justify="space-between" wrap="nowrap">
-                      <Stack gap={2} style={{ minWidth: 0 }}>
+                      <Stack gap={2} className={classes.textStack}>
                         <Text size="xs" ff="monospace" truncate>
                           {refund.tenantKey}
                         </Text>
@@ -49,7 +50,7 @@ export function RecentRefundsWidget({ data }: RecentRefundsWidgetProps) {
                           {dayjs(refund.occurredAt).format("MMM D, YYYY HH:mm")}
                         </Text>
                       </Stack>
-                      <Group gap="xs" style={{ flexShrink: 0 }}>
+                      <Group gap="xs" className={classes.noShrink}>
                         <Badge
                           data-testid={`badge-refund-status-${refund.status.toLowerCase()}`}
                           color={getRefundStatusColor(refund.status)}

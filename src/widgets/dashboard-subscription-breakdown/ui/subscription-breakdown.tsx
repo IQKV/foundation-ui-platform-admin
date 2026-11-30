@@ -6,6 +6,7 @@ import { Trans } from "@lingui/react/macro";
 import { CardGroup } from "@/widgets/dashboard-card-group";
 import { SubCard } from "@/widgets/dashboard-sub-card";
 import type { UseDashboardWidgetsResult } from "@/shared/api";
+import classes from "./subscription-breakdown.module.css";
 
 interface SubscriptionBreakdownWidgetProps {
   data: UseDashboardWidgetsResult["subscriptionBreakdown"];
@@ -51,15 +52,14 @@ export function SubscriptionBreakdownWidget({ data }: SubscriptionBreakdownWidge
                   {data.data.map((item) => (
                     <Group key={item.status} gap="xs" wrap="nowrap">
                       <Box
-                        style={{
-                          width: 10,
-                          height: 10,
-                          borderRadius: 2,
-                          backgroundColor: `var(--mantine-color-${item.color}-6)`,
-                          flexShrink: 0,
-                        }}
+                        className={classes.legendSwatch}
+                        style={
+                          {
+                            "--swatch-color": `var(--mantine-color-${item.color}-6)`,
+                          } as React.CSSProperties
+                        }
                       />
-                      <Text size="xs" c="dimmed" style={{ textTransform: "capitalize" }}>
+                      <Text size="xs" c="dimmed" className={classes.capitalize}>
                         {item.status.replace(/_/g, " ")}
                       </Text>
                       <Text size="xs" fw={600} ml="auto">
