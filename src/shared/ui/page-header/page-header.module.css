@@ -1,0 +1,20 @@
+/*
+ * Page header styles: title row + breadcrumbs + optional toolbar row.
+ */
+
+.borderedRow {
+  border-bottom: 1px solid var(--mantine-color-gray-2);
+}
+
+.title {
+  letter-spacing: -0.02em;
+}
+
+.breadcrumbSeparator {
+  color: var(--mantine-color-gray-4);
+  font-size: var(--mantine-font-size-xs);
+}
+
+.crumbLink:hover {
+  color: var(--mantine-color-blue-6);
+}

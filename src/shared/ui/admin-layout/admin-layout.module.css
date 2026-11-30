@@ -1,19 +1,62 @@
 /*
- * Admin layout — sidebar & backdrop mobile behaviour.
+ * Admin shell — all styles for the sidebar and top-nav layout variants and
+ * the components that live in this folder (logo, nav, header, sub-nav, brand).
  *
  * Desktop (≥ 768px): sidebar is a sticky column in normal flow.
  * Mobile (< 768px): sidebar is a fixed overlay that slides in from the left.
  */
 
-/* ── Sidebar ─────────────────────────────────────────────────────────────── */
+/* ── Sidebar layout ──────────────────────────────────────────────────────── */
 
-.sidebar {
-  /* desktop: nothing extra needed — inline styles handle sticky column */
+.layout {
+  min-height: 100vh;
 }
 
-@media (max-width: 767px) {
+.sidebar {
+  width: 216px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--app-sidebar-bg);
+  box-shadow: var(--app-sidebar-shadow);
+  min-height: 100vh;
+
+  /* Sticky so it stays in view while the right column scrolls */
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  align-self: flex-start;
+}
+
+.sidebarScroll {
+  flex: 1;
+}
+
+.mainColumn {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--app-shell-bg);
+}
+
+.headerBar {
+  height: 52px;
+  flex-shrink: 0;
+  background: var(--app-header-bg);
+  box-shadow: var(--app-header-shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.content {
+  flex: 1;
+}
+
+@media (width <= 767px) {
   .sidebar {
-    position: fixed !important;
+    position: fixed;
     top: 0;
     left: 0;
     height: 100vh;
@@ -32,12 +75,249 @@
   display: none;
 }
 
-@media (max-width: 767px) {
+@media (width <= 767px) {
   .backdrop {
     display: block;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.45);
+    background: rgb(0 0 0 / 45%);
     z-index: 199;
   }
+}
+
+/* ── Sidebar logo zone (admin-nav-logo.tsx) ──────────────────────────────── */
+
+.logoZone {
+  background: var(--app-sidebar-logo-bg);
+  border-bottom: 1px solid var(--app-sidebar-border);
+  flex-shrink: 0;
+}
+
+/* ── Sidebar nav (admin-nav.tsx) ─────────────────────────────────────────── */
+
+.sectionLabel {
+  color: var(--app-nav-section-label);
+  user-select: none;
+  font-size: 0.625rem;
+}
+
+.navSearchInput {
+  background: var(--app-nav-search-bg);
+  border: 1px solid var(--app-nav-search-border);
+  color: var(--app-nav-search-text);
+  font-size: var(--mantine-font-size-xs);
+}
+
+.navSearchInput::placeholder {
+  color: var(--app-nav-search-placeholder);
+}
+
+.noResults {
+  color: var(--app-nav-section-label);
+}
+
+.navDivider {
+  border-color: var(--app-nav-divider);
+}
+
+/* ── Nav item (nav-item-renderer.tsx) ────────────────────────────────────── */
+
+.navItem {
+  border-radius: var(--mantine-radius-xs);
+  margin-inline: 8px;
+  padding-block: 7px;
+  padding-inline: 10px;
+}
+
+.navItem:hover {
+  background: var(--app-nav-hover-bg);
+}
+
+.navItemActive,
+.navItemActive:hover {
+  background: var(--app-nav-active-bg);
+}
+
+.navItemLabel {
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 400;
+  color: var(--app-nav-text);
+}
+
+.navItemLabelActive {
+  font-weight: 600;
+  color: var(--app-nav-text-active);
+}
+
+.navItemSection {
+  width: 20px;
+  margin-right: 8px;
+  color: var(--app-nav-icon);
+}
+
+.navItemSectionActive {
+  color: var(--app-nav-icon-active);
+}
+
+/* ── Header utility strip (admin-header.tsx) ─────────────────────────────── */
+
+.userMenuTrigger {
+  cursor: pointer;
+  border-radius: 50%;
+  line-height: 0;
+}
+
+.accountEmailLabel {
+  font-size: var(--mantine-font-size-xs);
+  opacity: 0.7;
+}
+
+/* ── Top-nav layout (admin-layout-top-nav.tsx) ───────────────────────────── */
+
+.topNavLayout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topNavContent {
+  flex: 1;
+  background: var(--app-shell-bg);
+}
+
+/* ── Top nav bar (admin-top-nav-bar.tsx) ─────────────────────────────────── */
+
+.topBar {
+  height: 52px;
+  background: var(--app-topbar-bg);
+  border-bottom: 1px solid var(--app-topbar-border);
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  flex-shrink: 0;
+}
+
+.brandZone {
+  flex-shrink: 0;
+  margin-right: 16px;
+}
+
+.sectionTabs {
+  flex: 1;
+  overflow: hidden;
+}
+
+.sectionTab {
+  height: 52px;
+  padding-inline: 14px;
+  display: flex;
+  align-items: center;
+  border-bottom: 2px solid transparent;
+  color: rgb(255 255 255 / 65%);
+  font-weight: 400;
+  font-size: var(--mantine-font-size-sm);
+  transition:
+    color 120ms ease,
+    border-color 120ms ease;
+  white-space: nowrap;
+}
+
+.sectionTab:hover {
+  color: rgb(255 255 255 / 90%);
+}
+
+.sectionTabActive,
+.sectionTabActive:hover {
+  border-bottom-color: var(--mantine-color-blue-4);
+  color: #fff;
+  font-weight: 600;
+}
+
+.utilityStrip {
+  flex-shrink: 0;
+  margin-left: auto;
+
+  --ai-color: rgb(255 255 255 / 75%);
+  --ai-hover: rgb(255 255 255 / 8%);
+  --ai-color-hover: #fff;
+}
+
+.drawerHeader {
+  background: var(--app-sidebar-bg);
+  border-bottom: 1px solid var(--app-sidebar-border);
+}
+
+.drawerBody {
+  background: var(--app-sidebar-bg);
+  padding: 0;
+}
+
+.drawerClose {
+  color: rgb(255 255 255 / 60%);
+}
+
+/* ── Sub-nav bar (admin-sub-nav-bar.tsx) ─────────────────────────────────── */
+
+.subNavBar {
+  height: 44px;
+  background: var(--app-subnav-bg);
+  border-bottom: 1px solid var(--app-subnav-border);
+  position: sticky;
+
+  /* Sticks immediately below the top nav bar (52px) */
+  top: 52px;
+  z-index: 100;
+  flex-shrink: 0;
+
+  /*
+   * Override nav-item CSS vars so they flip to dark text in light mode
+   * while keeping white text in dark mode. light-dark() resolves based
+   * on the Mantine-set color-scheme on the root element.
+   */
+  --app-nav-text: light-dark(rgb(27 35 50 / 70%), rgb(255 255 255 / 65%));
+  --app-nav-text-active: light-dark(#1b2332, #fff);
+  --app-nav-icon: light-dark(rgb(27 35 50 / 50%), rgb(255 255 255 / 45%));
+  --app-nav-icon-active: light-dark(#1b2332, #fff);
+  --app-nav-hover-bg: light-dark(rgb(27 35 50 / 7%), rgb(255 255 255 / 7%));
+  --app-nav-active-bg: light-dark(rgb(59 78 240 / 12%), rgb(59 78 240 / 75%));
+}
+
+.subNavBarItems {
+  overflow: auto hidden;
+}
+
+/* ── Brand mark (nav-brand-mark.tsx) ─────────────────────────────────────── */
+
+.brandMark {
+  cursor: default;
+}
+
+.brandLogoMark {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--mantine-radius-sm);
+  background: var(--mantine-color-blue-6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgb(59 78 240 / 45%);
+}
+
+.brandText {
+  line-height: 1;
+}
+
+.brandName {
+  color: #fff;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.brandTagline {
+  color: rgb(255 255 255 / 45%);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.625rem;
+  line-height: 1.4;
 }

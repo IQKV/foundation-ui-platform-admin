@@ -21,6 +21,7 @@
 import { Box } from "@mantine/core";
 import { AdminTopNavBar } from "./admin-top-nav-bar";
 import { AdminSubNavBar } from "./admin-sub-nav-bar";
+import classes from "./admin-layout.module.css";
 
 interface AdminLayoutTopNavProps {
   children: React.ReactNode;
@@ -28,10 +29,7 @@ interface AdminLayoutTopNavProps {
 
 export function AdminLayoutTopNav({ children }: AdminLayoutTopNavProps) {
   return (
-    <Box
-      style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}
-      data-testid="admin-layout-top-nav"
-    >
+    <Box className={classes.topNavLayout} data-testid="admin-layout-top-nav">
       {/* L1 — primary section tabs */}
       <AdminTopNavBar />
 
@@ -42,7 +40,7 @@ export function AdminLayoutTopNav({ children }: AdminLayoutTopNavProps) {
       <Box
         component="main"
         p="md"
-        style={{ flex: 1, background: "var(--app-shell-bg)" }}
+        className={classes.topNavContent}
         data-testid="admin-top-nav-main"
       >
         {children}

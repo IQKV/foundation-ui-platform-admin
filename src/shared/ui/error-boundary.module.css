@@ -1,0 +1,11 @@
+/*
+ * Error boundary fallback styles.
+ */
+
+.alert {
+  width: 100%;
+}
+
+.codeSmall {
+  font-size: 0.75rem;
+}

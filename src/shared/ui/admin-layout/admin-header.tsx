@@ -11,6 +11,7 @@ import { adminAccountApi } from "@/shared/api";
 import { useSessionStore } from "@/processes/session";
 import { avatarColor, initials, formatName } from "@/shared/lib/user-utils";
 import { TestSelectors } from "@/shared/lib/test-selectors";
+import classes from "./admin-layout.module.css";
 
 interface AdminHeaderProps {
   opened: boolean;
@@ -38,7 +39,7 @@ export function AdminHeaderUserMenu() {
     <Menu shadow="md" width={220} position="bottom-end">
       <Menu.Target>
         <UnstyledButton
-          style={{ cursor: "pointer", borderRadius: "50%", lineHeight: 0 }}
+          className={classes.userMenuTrigger}
           data-testid={TestSelectors.HEADER_USER_MENU_BUTTON}
           aria-label={displayName || t`User menu`}
         >
@@ -52,9 +53,7 @@ export function AdminHeaderUserMenu() {
         {displayName && (
           <>
             <Menu.Label>{displayName}</Menu.Label>
-            <Menu.Label style={{ fontSize: "var(--mantine-font-size-xs)", opacity: 0.7 }}>
-              {account?.email}
-            </Menu.Label>
+            <Menu.Label className={classes.accountEmailLabel}>{account?.email}</Menu.Label>
             <Menu.Divider />
           </>
         )}

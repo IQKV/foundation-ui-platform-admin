@@ -1,6 +1,7 @@
 import { Group, Title, Breadcrumbs, Anchor, Text, Stack } from "@mantine/core";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import classes from "./page-header.module.css";
 
 export interface BreadcrumbItem {
   label: ReactNode;
@@ -24,12 +25,10 @@ export function PageHeader({ title, breadcrumbs, toolbar, rightSection }: PageHe
         justify="space-between"
         align="center"
         py="sm"
-        style={{
-          borderBottom: toolbar ? "none" : "1px solid var(--mantine-color-gray-2)",
-        }}
+        className={toolbar ? undefined : classes.borderedRow}
       >
         <Group align="center" gap="sm">
-          <Title order={2} size="h4" fw={600} style={{ letterSpacing: "-0.02em" }}>
+          <Title order={2} size="h4" fw={600} className={classes.title}>
             {title}
           </Title>
           {rightSection}
@@ -39,12 +38,7 @@ export function PageHeader({ title, breadcrumbs, toolbar, rightSection }: PageHe
           <Breadcrumbs
             separator="/"
             separatorMargin={4}
-            styles={{
-              separator: {
-                color: "var(--mantine-color-gray-4)",
-                fontSize: "var(--mantine-font-size-xs)",
-              },
-            }}
+            classNames={{ separator: classes.breadcrumbSeparator }}
           >
             {breadcrumbs.map((crumb, i) =>
               crumb.to ? (
@@ -55,10 +49,8 @@ export function PageHeader({ title, breadcrumbs, toolbar, rightSection }: PageHe
                   size="xs"
                   c="dimmed"
                   fw={400}
-                  style={{ textDecoration: "none" }}
-                  styles={{
-                    root: { "&:hover": { color: "var(--mantine-color-blue-6)" } },
-                  }}
+                  underline="never"
+                  className={classes.crumbLink}
                 >
                   {crumb.label}
                 </Anchor>
@@ -73,7 +65,7 @@ export function PageHeader({ title, breadcrumbs, toolbar, rightSection }: PageHe
       </Group>
 
       {toolbar && (
-        <Group py="xs" style={{ borderBottom: "1px solid var(--mantine-color-gray-2)" }}>
+        <Group py="xs" className={classes.borderedRow}>
           {toolbar}
         </Group>
       )}
