@@ -129,8 +129,8 @@
   padding-inline: 10px;
 }
 
-.navItem:hover {
-  background: var(--app-nav-hover-bg);
+.navItem.navItem:hover:not([data-active]) {
+  background-color: var(--app-nav-hover-bg);
 }
 
 .navItem:hover .navItemLabel {
