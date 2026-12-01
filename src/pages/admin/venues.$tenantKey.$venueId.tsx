@@ -55,14 +55,13 @@ import { tenantVenueApi, uploadFileToPresignedUrl } from "@/shared/api";
 import type { TenantVenue, TenantVenueAsset, TenantVenuePhoto, VenueTextContent } from "@/entities";
 import { PageHeader } from "@/shared/ui";
 import {
-  ACCENT_GRADIENT,
-  ASSET_ROW_STYLES,
   DeleteTenantVenueModal,
   EditTenantVenueModal,
-  SECTION_CARD_STYLES,
   VenueMetadataSections,
 } from "@/features/tenant-venue-admin";
 import { TestSelectors } from "@/shared/lib/test-selectors";
+import classes from "./venues.$tenantKey.$venueId.module.css";
+import accentClasses from "@/features/tenant-venue-admin/ui/section-accent.module.css";
 
 export const Route = createFileRoute("/admin/venues/$tenantKey/$venueId")({
   component: TenantVenueDetailPage,
@@ -129,7 +128,13 @@ function InfoSectionCard({
 }: InfoSectionCardProps) {
   const allFilled = filled != null && total != null && filled === total && total > 0;
   return (
-    <Paper withBorder radius="md" p="lg" shadow="sm" styles={SECTION_CARD_STYLES}>
+    <Paper
+      withBorder
+      radius="md"
+      p="lg"
+      shadow="sm"
+      classNames={{ root: accentClasses.sectionCard }}
+    >
       <Group justify="space-between" align="flex-start" mb="sm">
         <Group gap={8}>
           <ThemeIcon size={28} radius="sm" variant="light" color="blue">
@@ -452,7 +457,13 @@ function AssetsTab({
           {assets.map((asset) => {
             const name = asset.label ?? asset.fileName ?? asset.id;
             return (
-              <Paper key={asset.id} withBorder p="sm" radius="md" styles={ASSET_ROW_STYLES}>
+              <Paper
+                key={asset.id}
+                withBorder
+                p="sm"
+                radius="md"
+                classNames={{ root: accentClasses.assetRow }}
+              >
                 <Group justify="space-between" wrap="nowrap">
                   <Group gap="sm" wrap="nowrap" style={{ minWidth: 0 }}>
                     <ThemeIcon
@@ -552,7 +563,12 @@ function AssetsTab({
         onClose={() => setPreview(null)}
         size="xl"
         centered
-        styles={PREVIEW_MODAL_STYLES}
+        classNames={{
+          content: classes.previewModalContent,
+          header: classes.previewModalHeader,
+          title: classes.previewModalTitle,
+          body: classes.previewModalBody,
+        }}
         title={
           preview && (
             <Stack gap={0}>
@@ -575,9 +591,9 @@ function AssetsTab({
               py={8}
               wrap="nowrap"
               justify="space-between"
-              style={{ borderBottom: `1px solid ${PREVIEW_TOKENS.borderSubtle}` }}
+              className={classes.previewMetaStrip}
             >
-              <Group gap="sm" wrap="nowrap" style={{ minWidth: 0 }}>
+              <Group gap="sm" wrap="nowrap" className={classes.previewMetaLeft}>
                 <Badge variant="light" color="blue" radius="sm" size="sm">
                   {preview.contentType?.split("/").pop()?.toUpperCase() ?? t`File`}
                 </Badge>
@@ -593,13 +609,7 @@ function AssetsTab({
                   target="_blank"
                   rel="noreferrer"
                   size="xs"
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 4,
-                    fontWeight: 600,
-                    flexShrink: 0,
-                  }}
+                  className={classes.previewOpenLink}
                 >
                   <IconExternalLink size={13} />
                   <Trans>Open</Trans>
@@ -609,10 +619,16 @@ function AssetsTab({
 
             {/* The sunken canvas that holds the rendered object. */}
             <Box p="md" style={{ background: PREVIEW_TOKENS.canvas }}>
-              <Box style={PREVIEW_SURFACE_STYLES}>
+              <Box className={classes.previewSurface}>
                 {!preview.url ? (
                   <Stack align="center" gap="sm" py="xl">
-                    <Box style={PREVIEW_ICON_TILE_STYLES}>
+                    <Box
+                      className={classes.previewIconTile}
+                      style={{
+                        background: PREVIEW_TOKENS.accentTile,
+                        color: PREVIEW_TOKENS.accentText,
+                      }}
+                    >
                       <IconPhoto size={26} />
                     </Box>
                     <Loader size="sm" />
@@ -624,19 +640,10 @@ function AssetsTab({
                   <iframe
                     src={preview.url}
                     title={preview.name}
-                    style={{ width: "100%", height: "72vh", border: 0, display: "block" }}
+                    className={classes.previewIframe}
                   />
                 ) : (
-                  <img
-                    src={preview.url}
-                    alt={preview.name}
-                    style={{
-                      maxWidth: "100%",
-                      maxHeight: "72vh",
-                      objectFit: "contain",
-                      display: "block",
-                    }}
-                  />
+                  <img src={preview.url} alt={preview.name} className={classes.previewImg} />
                 )}
               </Box>
             </Box>
@@ -685,7 +692,13 @@ function SourcesTab({ sources, isLoading }: { sources: VenueTextContent[]; isLoa
       ) : (
         <Stack gap={6}>
           {sources.map((source) => (
-            <Paper key={source.id} withBorder p="sm" radius="md" styles={ASSET_ROW_STYLES}>
+            <Paper
+              key={source.id}
+              withBorder
+              p="sm"
+              radius="md"
+              classNames={{ root: accentClasses.assetRow }}
+            >
               <Group justify="space-between" wrap="nowrap">
                 <Group gap="sm" wrap="nowrap" style={{ minWidth: 0 }}>
                   <ThemeIcon
@@ -728,7 +741,12 @@ function SourcesTab({ sources, isLoading }: { sources: VenueTextContent[]; isLoa
         onClose={() => setPreview(null)}
         size="xl"
         centered
-        styles={PREVIEW_MODAL_STYLES}
+        classNames={{
+          content: classes.previewModalContent,
+          header: classes.previewModalHeader,
+          title: classes.previewModalTitle,
+          body: classes.previewModalBody,
+        }}
         title={
           preview && (
             <Stack gap={0}>
@@ -751,9 +769,9 @@ function SourcesTab({ sources, isLoading }: { sources: VenueTextContent[]; isLoa
               py={8}
               wrap="nowrap"
               justify="space-between"
-              style={{ borderBottom: `1px solid ${PREVIEW_TOKENS.borderSubtle}` }}
+              className={classes.previewMetaStrip}
             >
-              <Group gap="sm" wrap="nowrap" style={{ minWidth: 0 }}>
+              <Group gap="sm" wrap="nowrap" className={classes.previewMetaLeft}>
                 <Badge variant="light" color="blue" radius="sm" size="sm">
                   <Trans>Text</Trans>
                 </Badge>
@@ -765,9 +783,9 @@ function SourcesTab({ sources, isLoading }: { sources: VenueTextContent[]; isLoa
 
             {/* The sunken canvas that holds the rendered chunk. */}
             <Box p="md" style={{ background: PREVIEW_TOKENS.canvas }}>
-              <Box style={PREVIEW_TEXT_SURFACE_STYLES}>
-                <ScrollArea.Autosize mah="72vh" style={{ width: "100%" }}>
-                  <Text size="sm" style={{ whiteSpace: "pre-wrap", wordBreak: "break-word" }}>
+              <Box className={classes.previewSurfaceText}>
+                <ScrollArea.Autosize mah="72vh" className={classes.previewTextScroll}>
+                  <Text size="sm" className={classes.previewTextContent}>
                     {preview.content}
                   </Text>
                 </ScrollArea.Autosize>
@@ -781,14 +799,6 @@ function SourcesTab({ sources, isLoading }: { sources: VenueTextContent[]; isLoa
 }
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
-
-const bigTabStyles = {
-  tab: {
-    fontSize: "var(--mantine-font-size-lg)",
-    fontWeight: 600,
-    padding: "var(--mantine-spacing-md) var(--mantine-spacing-xl)",
-  },
-};
 
 function TenantVenueDetailPage() {
   const { t } = useLingui();
@@ -1145,7 +1155,8 @@ function TenantVenueDetailPage() {
               inset: 0,
               borderRadius: "var(--mantine-radius-lg)",
               padding: 1,
-              background: ACCENT_GRADIENT,
+              background:
+                "linear-gradient(135deg, var(--mantine-color-blue-3) 0%, var(--mantine-color-cyan-3) 100%)",
               WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
               WebkitMaskComposite: "xor",
               maskComposite: "exclude",
@@ -1157,18 +1168,11 @@ function TenantVenueDetailPage() {
 
         {/* ── Tabs — mirrors VenueProfileWidget tab structure ─────────── */}
         <Tabs defaultValue="details" keepMounted={false}>
-          <Tabs.List
-            styles={{
-              list: {
-                gap: 8,
-                borderBottomWidth: 2,
-              },
-            }}
-          >
+          <Tabs.List classNames={{ list: classes.tabsList }}>
             <Tabs.Tab
               value="details"
               leftSection={<IconAdjustments size={20} />}
-              styles={bigTabStyles}
+              classNames={{ tab: classes.tab }}
             >
               <Trans>Details</Trans>
             </Tabs.Tab>
@@ -1176,7 +1180,7 @@ function TenantVenueDetailPage() {
               value="photos"
               data-testid={TestSelectors.TAB.TENANT_VENUE_PHOTOS}
               leftSection={<IconPhoto size={20} />}
-              styles={bigTabStyles}
+              classNames={{ tab: classes.tab }}
               rightSection={
                 !photosLoading && photos.length > 0 ? (
                   <Badge size="xl" variant="filled" color="blue" circle>
@@ -1191,7 +1195,7 @@ function TenantVenueDetailPage() {
               value="assets"
               data-testid={TestSelectors.TAB.TENANT_VENUE_ASSETS}
               leftSection={<IconPaperclip size={20} />}
-              styles={bigTabStyles}
+              classNames={{ tab: classes.tab }}
               rightSection={
                 !assetsLoading && assets.length > 0 ? (
                   <Badge size="xl" variant="filled" color="blue" circle>
@@ -1206,7 +1210,7 @@ function TenantVenueDetailPage() {
               value="sources"
               data-testid={TestSelectors.TAB.TENANT_VENUE_SOURCES}
               leftSection={<IconFileText size={20} />}
-              styles={bigTabStyles}
+              classNames={{ tab: classes.tab }}
               rightSection={
                 !sourcesLoading && sources.length > 0 ? (
                   <Badge size="xl" variant="filled" color="blue" circle>
@@ -1351,7 +1355,13 @@ function TenantVenueDetailPage() {
               />
 
               {/* Advanced: raw JSON document */}
-              <Paper withBorder radius="md" p="lg" shadow="sm" styles={SECTION_CARD_STYLES}>
+              <Paper
+                withBorder
+                radius="md"
+                p="lg"
+                shadow="sm"
+                classNames={{ root: accentClasses.sectionCard }}
+              >
                 <Group justify="space-between" align="flex-start" wrap="nowrap" gap="md">
                   <Group gap={8}>
                     <ThemeIcon size={28} radius="sm" variant="light" color="gray">

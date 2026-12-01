@@ -19,6 +19,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { resolveFieldValue } from "../model";
 import type { MetadataDocument, MetadataFieldDefinition } from "../model";
 import { useUpdateVenueMetadata } from "../model";
+import classes from "./section-fields-form.module.css";
 
 // ── Single-field input ────────────────────────────────────────────────────────
 
@@ -44,7 +45,7 @@ function FieldInput({
   if (type === "boolean") {
     return (
       <Group justify="space-between" py={4} wrap="nowrap">
-        <Stack gap={0} style={{ minWidth: 0, flex: 1 }}>
+        <Stack gap={0} className={classes.booleanStack}>
           <Text size="sm" fw={500}>
             {label}
           </Text>
@@ -210,8 +211,8 @@ export function SectionFieldsForm({
   }
 
   return (
-    <Stack gap="md" style={{ height: "100%", display: "flex", flexDirection: "column" }}>
-      <Stack gap="sm" style={{ flex: 1, overflowY: "auto" }}>
+    <Stack gap="md" className={classes.formRoot}>
+      <Stack gap="sm" className={classes.fieldList}>
         {fields.map((field, index) => {
           const previous = fields[index - 1];
           const showDivider = index > 0 && field.type === "boolean" && previous?.type !== "boolean";

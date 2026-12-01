@@ -1,0 +1,213 @@
+/* Accent gradient shared by card/row borders and sidebar strip */
+:root {
+  --venue-accent-gradient: linear-gradient(
+    135deg,
+    var(--mantine-color-blue-4) 0%,
+    var(--mantine-color-cyan-4) 100%
+  );
+}
+
+/* ── Venue card (grid) ───────────────────────────────────────────────────── */
+
+.card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    box-shadow 180ms ease,
+    transform 180ms ease,
+    border-color 180ms ease;
+}
+
+/* Gradient border ring — revealed on hover and while selected */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--venue-accent-gradient);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 180ms ease;
+  pointer-events: none;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px -16px rgba(34, 139, 230, 0.55);
+}
+
+.card:hover::after {
+  opacity: 1;
+}
+
+.card[data-selected] {
+  border-color: var(--mantine-color-blue-5);
+  box-shadow: 0 0 0 2px rgba(34, 139, 230, 0.3);
+}
+
+.card[data-selected]::after {
+  opacity: 1;
+}
+
+/* ── Venue row (list) ────────────────────────────────────────────────────── */
+
+.row {
+  position: relative;
+  overflow: hidden;
+  transition:
+    box-shadow 180ms ease,
+    transform 180ms ease,
+    border-color 180ms ease;
+}
+
+/* Gradient accent bar running down the leading edge */
+.row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  background: var(--venue-accent-gradient);
+  opacity: 0.55;
+  transition: opacity 180ms ease;
+  pointer-events: none;
+}
+
+.row:hover {
+  transform: translateX(2px);
+  border-color: var(--mantine-color-blue-3);
+  box-shadow: 0 12px 28px -18px rgba(34, 139, 230, 0.6);
+}
+
+.row:hover::before {
+  opacity: 1;
+}
+
+.row[data-selected] {
+  border-color: var(--mantine-color-blue-5);
+  box-shadow: 0 0 0 2px rgba(34, 139, 230, 0.3);
+}
+
+.row[data-selected]::before {
+  opacity: 1;
+}
+
+/* ── Venue row layout elements ───────────────────────────────────────────── */
+
+.rowPhoto {
+  flex-shrink: 0;
+  width: 140px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.rowBody {
+  flex: 1;
+  min-width: 0;
+  padding: var(--mantine-spacing-md) var(--mantine-spacing-lg);
+}
+
+.rowBodyInner {
+  flex: 1;
+  min-width: 0;
+}
+
+.rowMasterLink {
+  flex-shrink: 0;
+  min-width: 132px;
+}
+
+.rowTiming {
+  flex-shrink: 0;
+}
+
+.rowActions {
+  flex-shrink: 0;
+  border-left: 1px solid var(--mantine-color-default-border);
+}
+
+/* ── Venue thumbnail placeholder ─────────────────────────────────────────── */
+
+.thumbnailPlaceholder {
+  background: var(--mantine-color-gray-1);
+}
+
+/* ── Card name link ──────────────────────────────────────────────────────── */
+
+.nameLink {
+  cursor: pointer;
+}
+
+.nameLink:hover {
+  color: var(--mantine-color-blue-6);
+}
+
+/* ── Filter sidebar ──────────────────────────────────────────────────────── */
+
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 16px;
+  align-self: flex-start;
+  overflow: hidden;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+/* Gradient strip along the top edge */
+.sidebar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--venue-accent-gradient);
+  pointer-events: none;
+}
+
+.sidebar:focus-within {
+  border-color: var(--mantine-color-blue-4);
+  box-shadow: 0 10px 26px -20px rgba(34, 139, 230, 0.65);
+}
+
+/* ── Misc layout helpers ─────────────────────────────────────────────────── */
+
+.filtersLabel {
+  letter-spacing: 0.06em;
+}
+
+.resultsStack {
+  flex: 1;
+  min-width: 0;
+}
+
+.paginationCenter {
+  flex: 1;
+  justify-content: center;
+}
+
+.toolbarRight {
+  margin-left: auto;
+}
+
+/* ── Split button ────────────────────────────────────────────────────────── */
+
+.splitButtonLeft {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.splitButtonRight {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.25);
+}

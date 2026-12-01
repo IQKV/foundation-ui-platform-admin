@@ -1,46 +1,15 @@
 /**
- * Shared surface accents for master-venue detail screens.
- * Deliberately quieter than the catalog list accents: lighter tones, no motion.
+ * Re-exports the accent CSS module so callers can apply it via `classNames`.
+ *
+ * Usage:
+ *   import accentClasses from "./section-accent.module.css";
+ *   <Paper classNames={{ root: accentClasses.sectionCard }} />
+ *   <Paper classNames={{ root: accentClasses.assetRow }} />
+ *
+ * The gradient value is still exported for inline use in Framer Motion / hero
+ * elements that cannot be expressed in CSS modules (e.g. dynamic backgrounds).
  */
 
 /** Blue→cyan accent shared by the card, row and hero rims. */
 export const ACCENT_GRADIENT =
   "linear-gradient(135deg, var(--mantine-color-blue-3) 0%, var(--mantine-color-cyan-3) 100%)";
-
-/** Hairline gradient strip along the top edge of a section card. */
-export const SECTION_CARD_STYLES = {
-  root: {
-    position: "relative",
-    overflow: "hidden",
-    "&::before": {
-      content: '""',
-      position: "absolute",
-      top: 0,
-      left: 0,
-      right: 0,
-      height: 2,
-      background: ACCENT_GRADIENT,
-      opacity: 0.7,
-      pointerEvents: "none",
-    },
-  },
-} as const;
-
-/** Hairline gradient bar along the leading edge of a list row. */
-export const ASSET_ROW_STYLES = {
-  root: {
-    position: "relative",
-    overflow: "hidden",
-    "&::before": {
-      content: '""',
-      position: "absolute",
-      top: 0,
-      bottom: 0,
-      left: 0,
-      width: 3,
-      background: ACCENT_GRADIENT,
-      opacity: 0.65,
-      pointerEvents: "none",
-    },
-  },
-} as const;

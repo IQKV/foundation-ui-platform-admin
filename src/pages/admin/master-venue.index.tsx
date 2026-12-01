@@ -22,7 +22,6 @@ import {
   Pagination,
   SegmentedControl,
   Center,
-  Image,
   ThemeIcon,
   Divider,
   Menu,
@@ -67,16 +66,13 @@ import {
   SemanticSearchFiltersSummary,
 } from "@/features/master-venue-semantic-search";
 import { TestSelectors } from "@/shared/lib/test-selectors";
+import classes from "./master-venue.index.module.css";
 
 export const Route = createFileRoute("/admin/master-venue/")({
   component: AdminMasterCatalogPage,
 });
 
 const PAGE_SIZE = 20;
-
-/** Blue→cyan accent shared by the card, row and sidebar borders. */
-const ACCENT_GRADIENT =
-  "linear-gradient(135deg, var(--mantine-color-blue-4) 0%, var(--mantine-color-cyan-4) 100%)";
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -168,7 +164,8 @@ function VenueThumbnail({
     <Group
       justify="center"
       align="center"
-      style={{ height, background: "var(--mantine-color-gray-1)" }}
+      className={classes.thumbnailPlaceholder}
+      style={{ height }}
     >
       <ThemeIcon size={40} radius="xl" variant="light" color="gray">
         <IconBuildingStore size={22} />
@@ -196,38 +193,7 @@ function VenueCard({ venue, selected, onToggleSelect, onView, onEdit, onDelete }
       radius="md"
       withBorder
       data-selected={selected || undefined}
-      style={{ position: "relative" }}
-      styles={{
-        root: {
-          overflow: "hidden",
-          transition: "box-shadow 180ms ease, transform 180ms ease, border-color 180ms ease",
-          // Gradient border ring — revealed on hover and while selected.
-          "&::after": {
-            content: '""',
-            position: "absolute",
-            inset: 0,
-            borderRadius: "inherit",
-            padding: 1,
-            background: ACCENT_GRADIENT,
-            WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
-            WebkitMaskComposite: "xor",
-            maskComposite: "exclude",
-            opacity: 0,
-            transition: "opacity 180ms ease",
-            pointerEvents: "none",
-          },
-          "&:hover": {
-            transform: "translateY(-4px)",
-            boxShadow: "0 16px 32px -16px rgba(34,139,230,0.55)",
-          },
-          "&:hover::after": { opacity: 1 },
-          "&[data-selected]": {
-            borderColor: "var(--mantine-color-blue-5)",
-            boxShadow: "0 0 0 2px rgba(34,139,230,0.3)",
-          },
-          "&[data-selected]::after": { opacity: 1 },
-        },
-      }}
+      classNames={{ root: classes.card }}
     >
       {/* photo strip */}
       <Card.Section onClick={onView} style={{ cursor: "pointer" }}>
@@ -236,12 +202,7 @@ function VenueCard({ venue, selected, onToggleSelect, onView, onEdit, onDelete }
 
       {/* selection + confidence accent — mirrors stage badge overlay */}
       <Box
-        style={{
-          position: "absolute",
-          top: 8,
-          left: 8,
-          zIndex: 1,
-        }}
+        style={{ position: "absolute", top: 8, left: 8, zIndex: 1 }}
         onClick={(e) => e.stopPropagation()}
       >
         <Group gap={6} wrap="nowrap">
@@ -309,9 +270,7 @@ function VenueCard({ venue, selected, onToggleSelect, onView, onEdit, onDelete }
           lineClamp={2}
           lh={1.3}
           onClick={onView}
-          styles={{
-            root: { cursor: "pointer", "&:hover": { color: "var(--mantine-color-blue-6)" } },
-          }}
+          className={classes.nameLink}
         >
           {venue.name}
         </Text>
@@ -357,76 +316,19 @@ function VenueRow({ venue, selected, onToggleSelect, onView, onEdit, onDelete }:
       radius="md"
       withBorder
       data-selected={selected || undefined}
-      style={{
-        display: "flex",
-        flexDirection: "row",
-      }}
-      styles={{
-        root: {
-          overflow: "hidden",
-          position: "relative",
-          transition: "box-shadow 180ms ease, transform 180ms ease, border-color 180ms ease",
-          // Gradient accent bar running down the leading edge.
-          "&::before": {
-            content: '""',
-            position: "absolute",
-            top: 0,
-            bottom: 0,
-            left: 0,
-            width: 4,
-            background: ACCENT_GRADIENT,
-            opacity: 0.55,
-            transition: "opacity 180ms ease",
-            pointerEvents: "none",
-          },
-          "&:hover": {
-            transform: "translateX(2px)",
-            borderColor: "var(--mantine-color-blue-3)",
-            boxShadow: "0 12px 28px -18px rgba(34,139,230,0.6)",
-          },
-          "&:hover::before": { opacity: 1 },
-          "&[data-selected]": {
-            borderColor: "var(--mantine-color-blue-5)",
-            boxShadow: "0 0 0 2px rgba(34,139,230,0.3)",
-          },
-          "&[data-selected]::before": { opacity: 1 },
-        },
-      }}
+      style={{ display: "flex", flexDirection: "row" }}
+      classNames={{ root: classes.row }}
     >
       {/* photo strip — 140px, mirrors VenueRow */}
-      <Box
-        onClick={onView}
-        style={{
-          flexShrink: 0,
-          width: 140,
-          overflow: "hidden",
-          cursor: "pointer",
-        }}
-      >
+      <Box className={classes.rowPhoto} onClick={onView}>
         <VenueThumbnail url={venue.primaryPhotoUrl} name={venue.name} height={110} />
       </Box>
 
       {/* identity — name, real address, ingestion identifiers */}
-      <Group
-        gap="md"
-        align="center"
-        style={{
-          flex: 1,
-          minWidth: 0,
-          padding: "var(--mantine-spacing-md) var(--mantine-spacing-lg)",
-        }}
-      >
-        <Stack gap={5} style={{ flex: 1, minWidth: 0 }}>
+      <Group gap="md" align="center" className={classes.rowBody}>
+        <Stack gap={5} className={classes.rowBodyInner}>
           <Group gap="xs" wrap="nowrap">
-            <Text
-              fw={700}
-              size="md"
-              lineClamp={1}
-              onClick={onView}
-              styles={{
-                root: { cursor: "pointer", "&:hover": { color: "var(--mantine-color-blue-6)" } },
-              }}
-            >
+            <Text fw={700} size="md" lineClamp={1} onClick={onView} className={classes.nameLink}>
               {venue.name}
             </Text>
             <Badge
@@ -494,7 +396,7 @@ function VenueRow({ venue, selected, onToggleSelect, onView, onEdit, onDelete }:
 
         {/* quality — exact confidence score and ingestion metadata presence */}
         <Divider orientation="vertical" />
-        <Stack gap={6} style={{ flexShrink: 0, minWidth: 132 }}>
+        <Stack gap={6} className={classes.rowMasterLink}>
           <Text size="xs" c="dimmed">
             <Trans>Confidence</Trans>
           </Text>
@@ -517,7 +419,7 @@ function VenueRow({ venue, selected, onToggleSelect, onView, onEdit, onDelete }:
 
         {/* timing */}
         <Divider orientation="vertical" />
-        <Stack gap={8} style={{ flexShrink: 0 }}>
+        <Stack gap={8} className={classes.rowTiming}>
           <Group gap={8} wrap="nowrap">
             <Text size="xs" c="dimmed" w={56}>
               <Trans>Updated</Trans>
@@ -543,10 +445,7 @@ function VenueRow({ venue, selected, onToggleSelect, onView, onEdit, onDelete }:
         align="center"
         py="sm"
         px="xs"
-        style={{
-          flexShrink: 0,
-          borderLeft: "1px solid var(--mantine-color-default-border)",
-        }}
+        className={classes.rowActions}
         onClick={(e) => e.stopPropagation()}
       >
         <Checkbox
@@ -669,42 +568,10 @@ function FilterSidebar({
 }: FilterSidebarProps) {
   const { t } = useLingui();
   return (
-    <Paper
-      withBorder
-      radius="md"
-      p="md"
-      style={{
-        width: 220,
-        flexShrink: 0,
-        position: "sticky",
-        top: 16,
-        alignSelf: "flex-start",
-      }}
-      styles={{
-        root: {
-          overflow: "hidden",
-          transition: "border-color 180ms ease, box-shadow 180ms ease",
-          // Gradient strip along the top edge of the panel.
-          "&::before": {
-            content: '""',
-            position: "absolute",
-            top: 0,
-            left: 0,
-            right: 0,
-            height: 3,
-            background: ACCENT_GRADIENT,
-            pointerEvents: "none",
-          },
-          "&:focus-within": {
-            borderColor: "var(--mantine-color-blue-4)",
-            boxShadow: "0 10px 26px -20px rgba(34,139,230,0.65)",
-          },
-        },
-      }}
-    >
+    <Paper withBorder radius="md" p="md" className={classes.sidebar}>
       <Stack gap="xs">
         <Group justify="space-between" mb={2}>
-          <Text size="xs" fw={700} tt="uppercase" c="dimmed" style={{ letterSpacing: "0.06em" }}>
+          <Text size="xs" fw={700} tt="uppercase" c="dimmed" className={classes.filtersLabel}>
             <Trans>Filters</Trans>
           </Text>
           {hasActiveFilters && (
@@ -938,7 +805,7 @@ function AdminMasterCatalogPage() {
                 size="sm"
                 data-testid={TestSelectors.BUTTON.MASTER_VENUE_CREATE}
                 onClick={openCreate}
-                style={{ borderTopRightRadius: 0, borderBottomRightRadius: 0 }}
+                className={classes.splitButtonLeft}
               >
                 <Trans>New venue</Trans>
               </Button>
@@ -947,11 +814,7 @@ function AdminMasterCatalogPage() {
                   size="sm"
                   px="xs"
                   aria-label={t`More options`}
-                  style={{
-                    borderTopLeftRadius: 0,
-                    borderBottomLeftRadius: 0,
-                    borderLeft: "1px solid rgba(255,255,255,0.25)",
-                  }}
+                  className={classes.splitButtonRight}
                 >
                   <IconChevronDown size={14} />
                 </Button>
@@ -1020,7 +883,7 @@ function AdminMasterCatalogPage() {
         />
 
         {/* right: toolbar + results */}
-        <Stack gap="md" style={{ flex: 1, minWidth: 0 }}>
+        <Stack gap="md" className={classes.resultsStack}>
           {/* toolbar */}
           <Group justify="space-between" wrap="wrap" gap="sm">
             <Group gap="sm" wrap="nowrap">
@@ -1053,7 +916,7 @@ function AdminMasterCatalogPage() {
             </Group>
 
             {totalPages > 1 && items.length > 10 && (
-              <Group gap={4} align="center" style={{ flex: 1, justifyContent: "center" }}>
+              <Group gap={4} align="center" className={classes.paginationCenter}>
                 {!isLoading && totalElements > 0 && (
                   <Text size="xs" c="dimmed" lh={1}>
                     <Trans>
@@ -1071,7 +934,7 @@ function AdminMasterCatalogPage() {
               </Group>
             )}
 
-            <Group gap="xs" style={{ marginLeft: "auto" }}>
+            <Group gap="xs" className={classes.toolbarRight}>
               {selectedCount > 0 && (
                 <>
                   <Text size="xs" c="dimmed">

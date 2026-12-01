@@ -23,8 +23,9 @@ import type {
   MetadataFieldDefinition,
   MetadataSectionDefinition,
 } from "../model";
-import { SECTION_CARD_STYLES } from "./section-accent";
 import { SectionFieldsForm } from "./section-fields-form";
+import classes from "./venue-metadata-sections.module.css";
+import accentClasses from "./section-accent.module.css";
 
 // ── Field chips ───────────────────────────────────────────────────────────────
 
@@ -75,8 +76,8 @@ function formatFieldValue(definition: MetadataFieldDefinition, value: unknown): 
 function ValueChip({ definition, value }: { definition: MetadataFieldDefinition; value: unknown }) {
   const text = formatFieldValue(definition, value);
   return (
-    <Group gap={4} wrap="nowrap" style={{ minWidth: 0 }}>
-      <Text size="sm" c="dimmed" style={{ flexShrink: 0 }}>
+    <Group gap={4} wrap="nowrap" className={classes.chipGroup}>
+      <Text size="sm" c="dimmed" className={classes.chipLabel}>
         {definition.label}:
       </Text>
       {text === null ? (
@@ -84,7 +85,7 @@ function ValueChip({ definition, value }: { definition: MetadataFieldDefinition;
           —
         </Text>
       ) : (
-        <Text size="sm" style={{ wordBreak: "break-word" }}>
+        <Text size="sm" className={classes.chipValue}>
           {text}
         </Text>
       )}
@@ -139,9 +140,15 @@ function MetadataSectionCard({
 
   return (
     <>
-      <Paper withBorder radius="md" p="lg" shadow="sm" styles={SECTION_CARD_STYLES}>
+      <Paper
+        withBorder
+        radius="md"
+        p="lg"
+        shadow="sm"
+        classNames={{ root: accentClasses.sectionCard }}
+      >
         <Group justify="space-between" align="flex-start" wrap="nowrap" gap="md">
-          <Stack gap={6} style={{ flex: 1, minWidth: 0 }}>
+          <Stack gap={6} className={classes.cardBody}>
             <Group gap={8} align="center">
               <Text size="md" fw={700}>
                 {section.label}
@@ -217,7 +224,7 @@ function MetadataSectionCard({
                 variant="subtle"
                 color="gray"
                 size="sm"
-                style={{ flexShrink: 0 }}
+                className={classes.editButton}
                 onClick={() => setOpened(true)}
               >
                 <IconPencil size={14} />
@@ -238,14 +245,7 @@ function MetadataSectionCard({
           </Text>
         }
         padding="lg"
-        styles={{
-          body: {
-            display: "flex",
-            flexDirection: "column",
-            height: "calc(100% - 60px)",
-            overflow: "hidden",
-          },
-        }}
+        classNames={{ body: classes.drawerBody }}
       >
         <SectionFieldsForm
           venueId={venueId}
@@ -310,13 +310,7 @@ export function VenueMetadataSections({
           <Stack key={tab.key} gap="sm">
             <Divider
               label={
-                <Text
-                  size="xs"
-                  fw={700}
-                  tt="uppercase"
-                  c="dimmed"
-                  style={{ letterSpacing: "0.07em" }}
-                >
+                <Text size="xs" fw={700} tt="uppercase" c="dimmed" className={classes.sectionLabel}>
                   {tab.label}
                 </Text>
               }

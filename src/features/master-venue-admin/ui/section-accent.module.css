@@ -1,0 +1,48 @@
+/*
+ * Shared surface accents for master-venue detail screens.
+ * Deliberately quieter than the catalog list accents: lighter tones, no motion.
+ */
+
+/** Blue→cyan accent strip along the top edge of a section card. */
+.sectionCard {
+  position: relative;
+  overflow: hidden;
+}
+
+.sectionCard::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    135deg,
+    var(--mantine-color-blue-3) 0%,
+    var(--mantine-color-cyan-3) 100%
+  );
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/** Blue→cyan accent bar along the leading edge of a list row. */
+.assetRow {
+  position: relative;
+  overflow: hidden;
+}
+
+.assetRow::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: linear-gradient(
+    135deg,
+    var(--mantine-color-blue-3) 0%,
+    var(--mantine-color-cyan-3) 100%
+  );
+  opacity: 0.65;
+  pointer-events: none;
+}

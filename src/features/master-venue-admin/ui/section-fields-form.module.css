@@ -1,0 +1,24 @@
+.formRoot {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.fieldList {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.booleanStack {
+  min-width: 0;
+  flex: 1;
+}
+
+.flexInput {
+  flex: 1;
+  min-width: 0;
+}
+
+.addButton {
+  align-self: flex-start;
+}

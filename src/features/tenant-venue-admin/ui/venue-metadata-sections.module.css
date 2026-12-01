@@ -1,0 +1,31 @@
+.chipGroup {
+  min-width: 0;
+}
+
+.chipLabel {
+  flex-shrink: 0;
+}
+
+.chipValue {
+  word-break: break-word;
+}
+
+.cardBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.editButton {
+  flex-shrink: 0;
+}
+
+.drawerBody {
+  display: flex;
+  flex-direction: column;
+  height: calc(100% - 60px);
+  overflow: hidden;
+}
+
+.sectionLabel {
+  letter-spacing: 0.07em;
+}

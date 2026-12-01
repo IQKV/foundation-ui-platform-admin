@@ -1,0 +1,210 @@
+/* ── Hero card ───────────────────────────────────────────────────────────── */
+
+.heroCard {
+  position: relative;
+  border-radius: var(--mantine-radius-lg);
+  overflow: hidden;
+}
+
+.heroBanner {
+  height: 300px;
+  position: relative;
+}
+
+.heroBannerPlaceholder {
+  background: linear-gradient(
+    135deg,
+    var(--mantine-color-gray-2) 0%,
+    var(--mantine-color-gray-4) 100%
+  );
+}
+
+.heroPlaceholderIcon {
+  height: 100%;
+  opacity: 0.2;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+}
+
+.heroTitleBlock {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--mantine-spacing-xl) var(--mantine-spacing-xl) var(--mantine-spacing-lg);
+}
+
+/* Badge with photo backdrop */
+.heroBadgePhoto {
+  letter-spacing: 0.05em;
+  background: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+/* Badge without photo */
+.heroBadgePlain {
+  letter-spacing: 0.05em;
+}
+
+.heroName {
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+}
+
+.heroNamePhoto {
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+.heroNamePlain {
+  color: var(--mantine-color-dark-9);
+}
+
+.heroAddress {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.heroAddressPlain {
+  color: var(--mantine-color-gray-7);
+}
+
+/* Confidence chip */
+.confidenceChipPhoto {
+  background: rgba(255, 255, 255, 0.15);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  flex-shrink: 0;
+}
+
+.confidenceChipPlain {
+  background: var(--mantine-color-gray-0);
+  border: 1px solid var(--mantine-color-default-border);
+  flex-shrink: 0;
+}
+
+.confidenceLabelPhoto {
+  color: #ffffff;
+}
+
+.confidenceValuePhoto {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* Gradient rim overlay */
+.heroRim {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--mantine-radius-lg);
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    var(--mantine-color-blue-3) 0%,
+    var(--mantine-color-cyan-3) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+/* ── Tabs ────────────────────────────────────────────────────────────────── */
+
+.tabsList {
+  gap: 8px;
+  border-bottom-width: 2px;
+}
+
+.tab {
+  font-size: var(--mantine-font-size-lg);
+  font-weight: 600;
+  padding: var(--mantine-spacing-md) var(--mantine-spacing-xl);
+}
+
+/* ── Section divider label ───────────────────────────────────────────────── */
+
+.sectionLabel {
+  letter-spacing: 0.07em;
+}
+
+/* ── Field chip ──────────────────────────────────────────────────────────── */
+
+.fieldChip {
+  min-width: 0;
+}
+
+.fieldChipLabel {
+  flex-shrink: 0;
+}
+
+.fieldChipValue {
+  word-break: break-word;
+}
+
+/* ── Metadata viewer (pre block) ─────────────────────────────────────────── */
+
+.metadataPre {
+  margin: 0;
+  padding: var(--mantine-spacing-sm);
+  background: var(--mantine-color-gray-0);
+  border-radius: var(--mantine-radius-sm);
+  border: 1px solid var(--mantine-color-gray-2);
+  font-family: var(--mantine-font-family-monospace);
+  font-size: var(--mantine-font-size-xs);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ── Photos tab ──────────────────────────────────────────────────────────── */
+
+.emptyPhotos {
+  text-align: center;
+  background: var(--mantine-color-gray-0);
+}
+
+.photoItem {
+  position: relative;
+}
+
+.photoBadge {
+  opacity: 0.75;
+}
+
+.photoPlaceholder {
+  background: var(--mantine-color-gray-1);
+  border-radius: var(--mantine-radius-sm);
+}
+
+/* ── Assets tab ──────────────────────────────────────────────────────────── */
+
+.emptyAssets {
+  text-align: center;
+  background: var(--mantine-color-gray-0);
+}
+
+.assetIcon {
+  flex-shrink: 0;
+}
+
+.assetInfo {
+  min-width: 0;
+}
+
+.assetBadge {
+  flex-shrink: 0;
+}
+
+/* ── Raw JSON toggle ─────────────────────────────────────────────────────── */
+
+.rawJsonToggle {
+  flex-shrink: 0;
+}

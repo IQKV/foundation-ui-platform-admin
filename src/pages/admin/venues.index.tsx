@@ -64,16 +64,13 @@ import {
   SemanticSearchFiltersSummary,
 } from "@/features/tenant-venue-semantic-search";
 import { TestSelectors } from "@/shared/lib/test-selectors";
+import classes from "./venues.index.module.css";
 
 export const Route = createFileRoute("/admin/venues/")({
   component: AdminTenantVenuesPage,
 });
 
 const PAGE_SIZE = 20;
-
-/** Blue→cyan accent shared by the card, row and sidebar borders. */
-const ACCENT_GRADIENT =
-  "linear-gradient(135deg, var(--mantine-color-blue-4) 0%, var(--mantine-color-cyan-4) 100%)";
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -119,7 +116,8 @@ function VenueThumbnail({
     <Group
       justify="center"
       align="center"
-      style={{ height, background: "var(--mantine-color-gray-1)" }}
+      className={classes.thumbnailPlaceholder}
+      style={{ height }}
     >
       <ThemeIcon size={40} radius="xl" variant="light" color="gray">
         <IconBuildingStore size={22} />
@@ -140,38 +138,7 @@ interface VenueCardProps {
 function VenueCard({ venue, onView, onEdit, onDelete }: VenueCardProps) {
   const { t } = useLingui();
   return (
-    <Card
-      padding="sm"
-      radius="md"
-      withBorder
-      style={{ position: "relative" }}
-      styles={{
-        root: {
-          overflow: "hidden",
-          transition: "box-shadow 180ms ease, transform 180ms ease, border-color 180ms ease",
-          // Gradient border ring — revealed on hover.
-          "&::after": {
-            content: '""',
-            position: "absolute",
-            inset: 0,
-            borderRadius: "inherit",
-            padding: 1,
-            background: ACCENT_GRADIENT,
-            WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
-            WebkitMaskComposite: "xor",
-            maskComposite: "exclude",
-            opacity: 0,
-            transition: "opacity 180ms ease",
-            pointerEvents: "none",
-          },
-          "&:hover": {
-            transform: "translateY(-4px)",
-            boxShadow: "0 16px 32px -16px rgba(34,139,230,0.55)",
-          },
-          "&:hover::after": { opacity: 1 },
-        },
-      }}
-    >
+    <Card padding="sm" radius="md" withBorder classNames={{ root: classes.card }}>
       {/* photo strip */}
       <Card.Section onClick={onView} style={{ cursor: "pointer" }}>
         <VenueThumbnail url={venue.primaryPhotoUrl} name={venue.name} height={148} />
@@ -236,9 +203,7 @@ function VenueCard({ venue, onView, onEdit, onDelete }: VenueCardProps) {
           lineClamp={2}
           lh={1.3}
           onClick={onView}
-          styles={{
-            root: { cursor: "pointer", "&:hover": { color: "var(--mantine-color-blue-6)" } },
-          }}
+          className={classes.nameLink}
         >
           {venue.name}
         </Text>
@@ -279,71 +244,19 @@ function VenueRow({ venue, onView, onEdit, onDelete }: VenueCardProps) {
       padding={0}
       radius="md"
       withBorder
-      style={{
-        display: "flex",
-        flexDirection: "row",
-      }}
-      styles={{
-        root: {
-          overflow: "hidden",
-          position: "relative",
-          transition: "box-shadow 180ms ease, transform 180ms ease, border-color 180ms ease",
-          // Gradient accent bar running down the leading edge.
-          "&::before": {
-            content: '""',
-            position: "absolute",
-            top: 0,
-            bottom: 0,
-            left: 0,
-            width: 4,
-            background: ACCENT_GRADIENT,
-            opacity: 0.55,
-            transition: "opacity 180ms ease",
-            pointerEvents: "none",
-          },
-          "&:hover": {
-            transform: "translateX(2px)",
-            borderColor: "var(--mantine-color-blue-3)",
-            boxShadow: "0 12px 28px -18px rgba(34,139,230,0.6)",
-          },
-          "&:hover::before": { opacity: 1 },
-        },
-      }}
+      style={{ display: "flex", flexDirection: "row" }}
+      classNames={{ root: classes.row }}
     >
       {/* photo strip — 140px, mirrors VenueRow */}
-      <Box
-        onClick={onView}
-        style={{
-          flexShrink: 0,
-          width: 140,
-          overflow: "hidden",
-          cursor: "pointer",
-        }}
-      >
+      <Box className={classes.rowPhoto} onClick={onView}>
         <VenueThumbnail url={venue.primaryPhotoUrl} name={venue.name} height={110} />
       </Box>
 
       {/* identity — name, city, ingestion identifiers */}
-      <Group
-        gap="md"
-        align="center"
-        style={{
-          flex: 1,
-          minWidth: 0,
-          padding: "var(--mantine-spacing-md) var(--mantine-spacing-lg)",
-        }}
-      >
-        <Stack gap={5} style={{ flex: 1, minWidth: 0 }}>
+      <Group gap="md" align="center" className={classes.rowBody}>
+        <Stack gap={5} className={classes.rowBodyInner}>
           <Group gap="xs" wrap="nowrap">
-            <Text
-              fw={700}
-              size="md"
-              lineClamp={1}
-              onClick={onView}
-              styles={{
-                root: { cursor: "pointer", "&:hover": { color: "var(--mantine-color-blue-6)" } },
-              }}
-            >
+            <Text fw={700} size="md" lineClamp={1} onClick={onView} className={classes.nameLink}>
               {venue.name}
             </Text>
             <SimilarityBadge value={venue.similarity} />
@@ -401,7 +314,7 @@ function VenueRow({ venue, onView, onEdit, onDelete }: VenueCardProps) {
 
         {/* master link */}
         <Divider orientation="vertical" />
-        <Stack gap={6} style={{ flexShrink: 0, minWidth: 132 }}>
+        <Stack gap={6} className={classes.rowMasterLink}>
           <Text size="xs" c="dimmed">
             <Trans>Master venue</Trans>
           </Text>
@@ -418,7 +331,7 @@ function VenueRow({ venue, onView, onEdit, onDelete }: VenueCardProps) {
 
         {/* timing */}
         <Divider orientation="vertical" />
-        <Stack gap={8} style={{ flexShrink: 0 }}>
+        <Stack gap={8} className={classes.rowTiming}>
           <Group gap={8} wrap="nowrap">
             <Text size="xs" c="dimmed" w={56}>
               <Trans>Updated</Trans>
@@ -444,10 +357,7 @@ function VenueRow({ venue, onView, onEdit, onDelete }: VenueCardProps) {
         align="center"
         py="sm"
         px="xs"
-        style={{
-          flexShrink: 0,
-          borderLeft: "1px solid var(--mantine-color-default-border)",
-        }}
+        className={classes.rowActions}
         onClick={(e) => e.stopPropagation()}
       >
         <Menu shadow="md" width={160} position="bottom-end">
@@ -562,42 +472,10 @@ function FilterSidebar({
 }: FilterSidebarProps) {
   const { t } = useLingui();
   return (
-    <Paper
-      withBorder
-      radius="md"
-      p="md"
-      style={{
-        width: 220,
-        flexShrink: 0,
-        position: "sticky",
-        top: 16,
-        alignSelf: "flex-start",
-      }}
-      styles={{
-        root: {
-          overflow: "hidden",
-          transition: "border-color 180ms ease, box-shadow 180ms ease",
-          // Gradient strip along the top edge of the panel.
-          "&::before": {
-            content: '""',
-            position: "absolute",
-            top: 0,
-            left: 0,
-            right: 0,
-            height: 3,
-            background: ACCENT_GRADIENT,
-            pointerEvents: "none",
-          },
-          "&:focus-within": {
-            borderColor: "var(--mantine-color-blue-4)",
-            boxShadow: "0 10px 26px -20px rgba(34,139,230,0.65)",
-          },
-        },
-      }}
-    >
+    <Paper withBorder radius="md" p="md" className={classes.sidebar}>
       <Stack gap="xs">
         <Group justify="space-between" mb={2}>
-          <Text size="xs" fw={700} tt="uppercase" c="dimmed" style={{ letterSpacing: "0.06em" }}>
+          <Text size="xs" fw={700} tt="uppercase" c="dimmed" className={classes.filtersLabel}>
             <Trans>Filters</Trans>
           </Text>
           {hasActiveFilters && (
@@ -830,7 +708,7 @@ function AdminTenantVenuesPage() {
                 disabled={!tenantKey}
                 data-testid={TestSelectors.BUTTON.TENANT_VENUES_CREATE}
                 onClick={openCreate}
-                style={{ borderTopRightRadius: 0, borderBottomRightRadius: 0 }}
+                className={classes.splitButtonLeft}
               >
                 <Trans>New venue</Trans>
               </Button>
@@ -840,11 +718,7 @@ function AdminTenantVenuesPage() {
                   px="xs"
                   disabled={!tenantKey}
                   aria-label={t`More options`}
-                  style={{
-                    borderTopLeftRadius: 0,
-                    borderBottomLeftRadius: 0,
-                    borderLeft: "1px solid rgba(255,255,255,0.25)",
-                  }}
+                  className={classes.splitButtonRight}
                 >
                   <IconChevronDown size={14} />
                 </Button>
@@ -956,7 +830,7 @@ function AdminTenantVenuesPage() {
               />
 
               {/* right: toolbar + results */}
-              <Stack gap="md" style={{ flex: 1, minWidth: 0 }}>
+              <Stack gap="md" className={classes.resultsStack}>
                 {/* toolbar */}
                 <Group justify="space-between" wrap="wrap" gap="sm">
                   <Group gap="sm" wrap="nowrap">
@@ -979,7 +853,7 @@ function AdminTenantVenuesPage() {
                   </Group>
 
                   {totalPages > 1 && items.length > 10 && (
-                    <Group gap={4} align="center" style={{ flex: 1, justifyContent: "center" }}>
+                    <Group gap={4} align="center" className={classes.paginationCenter}>
                       {!isLoading && totalElements > 0 && (
                         <Text size="xs" c="dimmed" lh={1}>
                           <Trans>
@@ -997,7 +871,7 @@ function AdminTenantVenuesPage() {
                     </Group>
                   )}
 
-                  <Group gap="xs" style={{ marginLeft: "auto" }}>
+                  <Group gap="xs" className={classes.toolbarRight}>
                     <Tooltip label={t`Refresh`} withArrow>
                       <ActionIcon
                         data-testid={TestSelectors.BUTTON.TENANT_VENUES_REFRESH}

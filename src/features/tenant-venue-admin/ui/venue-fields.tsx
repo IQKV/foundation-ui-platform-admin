@@ -13,7 +13,8 @@ import { useLingui } from "@lingui/react/macro";
 import { IconBuildingStore, IconMapPin, IconAdjustments } from "@tabler/icons-react";
 import { TestSelectors } from "@/shared/lib/test-selectors";
 import type { TenantVenueFormValues } from "../model";
-import { SECTION_CARD_STYLES } from "./section-accent";
+import accentClasses from "./section-accent.module.css";
+import classes from "./venue-fields.module.css";
 
 interface VenueFieldsProps {
   form: UseFormReturnType<TenantVenueFormValues>;
@@ -28,23 +29,16 @@ interface SectionCardProps {
 
 function SectionCard({ icon, title, hint, children }: SectionCardProps) {
   return (
-    <Paper shadow="sm" radius="md" p="lg" withBorder styles={SECTION_CARD_STYLES}>
+    <Paper
+      shadow="sm"
+      radius="md"
+      p="lg"
+      withBorder
+      classNames={{ root: accentClasses.sectionCard }}
+    >
       <Stack gap="lg">
         <Group gap="sm" align="flex-start">
-          <div
-            style={{
-              width: 34,
-              height: 34,
-              borderRadius: "var(--mantine-radius-sm)",
-              background: "var(--mantine-color-blue-0)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              flexShrink: 0,
-            }}
-          >
-            {icon}
-          </div>
+          <div className={classes.iconTile}>{icon}</div>
           <Stack gap={2}>
             <Text size="md" fw={700} lh={1.2}>
               {title}
@@ -150,7 +144,7 @@ export function VenueFields({ form }: VenueFieldsProps) {
           minRows={4}
           maxRows={10}
           data-testid={TestSelectors.INPUT.TENANT_VENUE_METADATA}
-          styles={{ input: { fontFamily: "var(--mantine-font-family-monospace)" } }}
+          classNames={{ input: classes.monoInput }}
           {...form.getInputProps("metadata")}
         />
       </SectionCard>

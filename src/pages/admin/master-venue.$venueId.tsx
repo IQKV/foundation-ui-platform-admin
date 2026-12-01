@@ -48,14 +48,13 @@ import { catalogApi } from "@/shared/api";
 import type { MasterVenue, MasterVenueAsset } from "@/entities";
 import { PageHeader } from "@/shared/ui";
 import {
-  ACCENT_GRADIENT,
-  ASSET_ROW_STYLES,
   DeleteMasterVenueModal,
   EditMasterVenueModal,
-  SECTION_CARD_STYLES,
   VenueMetadataSections,
 } from "@/features/master-venue-admin";
 import { TestSelectors } from "@/shared/lib/test-selectors";
+import classes from "./master-venue.$venueId.module.css";
+import accentClasses from "@/features/master-venue-admin/ui/section-accent.module.css";
 
 export const Route = createFileRoute("/admin/master-venue/$venueId")({
   component: MasterVenueDetailPage,
@@ -122,7 +121,13 @@ function InfoSectionCard({
 }: InfoSectionCardProps) {
   const allFilled = filled != null && total != null && filled === total && total > 0;
   return (
-    <Paper withBorder radius="md" p="lg" shadow="sm" styles={SECTION_CARD_STYLES}>
+    <Paper
+      withBorder
+      radius="md"
+      p="lg"
+      shadow="sm"
+      classNames={{ root: accentClasses.sectionCard }}
+    >
       <Group justify="space-between" align="flex-start" mb="sm">
         <Group gap={8}>
           <ThemeIcon size={28} radius="sm" variant="light" color="blue">
@@ -168,8 +173,8 @@ function InfoSectionCard({
 function FieldChip({ label, value }: { label: React.ReactNode; value: React.ReactNode }) {
   const empty = value == null || value === "";
   return (
-    <Group gap={4} wrap="nowrap" style={{ minWidth: 0 }}>
-      <Text size="sm" c="dimmed" style={{ flexShrink: 0 }}>
+    <Group gap={4} wrap="nowrap" className={classes.fieldChip}>
+      <Text size="sm" c="dimmed" className={classes.fieldChipLabel}>
         {label}:
       </Text>
       {empty ? (
@@ -177,7 +182,7 @@ function FieldChip({ label, value }: { label: React.ReactNode; value: React.Reac
           —
         </Text>
       ) : (
-        <Text size="sm" style={{ wordBreak: "break-word" }}>
+        <Text size="sm" className={classes.fieldChipValue}>
           {value}
         </Text>
       )}
@@ -203,21 +208,7 @@ function MetadataViewer({ raw }: { raw: string | null }) {
   }
   return (
     <ScrollArea.Autosize mah={340}>
-      <Box
-        component="pre"
-        style={{
-          margin: 0,
-          padding: "var(--mantine-spacing-sm)",
-          background: "var(--mantine-color-gray-0)",
-          borderRadius: "var(--mantine-radius-sm)",
-          border: "1px solid var(--mantine-color-gray-2)",
-          fontFamily: "var(--mantine-font-family-monospace)",
-          fontSize: "var(--mantine-font-size-xs)",
-          lineHeight: 1.6,
-          whiteSpace: "pre-wrap",
-          wordBreak: "break-word",
-        }}
-      >
+      <Box component="pre" className={classes.metadataPre}>
         {formatted}
       </Box>
     </ScrollArea.Autosize>
@@ -238,12 +229,7 @@ function PhotosTab({ photos, isLoading }: { photos: MasterVenueAsset[]; isLoadin
   }
   if (photos.length === 0) {
     return (
-      <Paper
-        withBorder
-        p="xl"
-        radius="md"
-        style={{ textAlign: "center", background: "var(--mantine-color-gray-0)" }}
-      >
+      <Paper withBorder p="xl" radius="md" className={classes.emptyPhotos}>
         <Stack align="center" gap="sm">
           <IconPhoto size={40} color="var(--mantine-color-gray-4)" />
           <Text size="sm" c="dimmed">
@@ -256,7 +242,7 @@ function PhotosTab({ photos, isLoading }: { photos: MasterVenueAsset[]; isLoadin
   return (
     <SimpleGrid cols={{ base: 2, sm: 3, md: 4, lg: 5 }} spacing="sm">
       {photos.map((photo, i) => (
-        <Box key={photo.id} style={{ position: "relative" }}>
+        <Box key={photo.id} className={classes.photoItem}>
           {photo.sourceUrl ? (
             <Image
               src={photo.sourceUrl}
@@ -273,18 +259,21 @@ function PhotosTab({ photos, isLoading }: { photos: MasterVenueAsset[]; isLoadin
             <Group
               justify="center"
               align="center"
-              style={{
-                height: 130,
-                background: "var(--mantine-color-gray-1)",
-                borderRadius: "var(--mantine-radius-sm)",
-              }}
+              className={classes.photoPlaceholder}
+              style={{ height: 130 }}
             >
               <IconPhoto size={24} color="var(--mantine-color-gray-4)" />
             </Group>
           )}
           {/* display order overlay — mirrors ExtractionStatusDot position */}
           <Box style={{ position: "absolute", top: 6, right: 6 }}>
-            <Badge variant="filled" color="dark" size="xs" radius="sm" style={{ opacity: 0.75 }}>
+            <Badge
+              variant="filled"
+              color="dark"
+              size="xs"
+              radius="sm"
+              className={classes.photoBadge}
+            >
               #{i + 1}
             </Badge>
           </Box>
@@ -306,12 +295,7 @@ function AssetsTab({ assets, isLoading }: { assets: MasterVenueAsset[]; isLoadin
   if (isLoading) return <Skeleton height={200} radius="md" />;
   if (assets.length === 0) {
     return (
-      <Paper
-        withBorder
-        p="xl"
-        radius="md"
-        style={{ textAlign: "center", background: "var(--mantine-color-gray-0)" }}
-      >
+      <Paper withBorder p="xl" radius="md" className={classes.emptyAssets}>
         <Stack align="center" gap="sm">
           <IconPaperclip size={40} color="var(--mantine-color-gray-4)" />
           <Text size="sm" c="dimmed">{t`No assets for this venue.`}</Text>
@@ -322,15 +306,21 @@ function AssetsTab({ assets, isLoading }: { assets: MasterVenueAsset[]; isLoadin
   return (
     <Stack gap={6}>
       {assets.map((asset) => (
-        <Paper key={asset.id} withBorder p="sm" radius="md" styles={ASSET_ROW_STYLES}>
+        <Paper
+          key={asset.id}
+          withBorder
+          p="sm"
+          radius="md"
+          classNames={{ root: accentClasses.assetRow }}
+        >
           <Group justify="space-between" wrap="nowrap">
-            <Group gap="sm" wrap="nowrap" style={{ minWidth: 0 }}>
+            <Group gap="sm" wrap="nowrap" className={classes.assetInfo}>
               <ThemeIcon
                 size={32}
                 radius="sm"
                 variant="light"
                 color="gray"
-                style={{ flexShrink: 0 }}
+                className={classes.assetIcon}
               >
                 <IconPaperclip size={16} />
               </ThemeIcon>
@@ -346,7 +336,7 @@ function AssetsTab({ assets, isLoading }: { assets: MasterVenueAsset[]; isLoadin
               </Stack>
             </Group>
             {asset.provider && (
-              <Badge variant="dot" color="gray" size="xs" style={{ flexShrink: 0 }}>
+              <Badge variant="dot" color="gray" size="xs" className={classes.assetBadge}>
                 {asset.provider}
               </Badge>
             )}
@@ -359,15 +349,6 @@ function AssetsTab({ assets, isLoading }: { assets: MasterVenueAsset[]; isLoadin
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
-const bigTabStyles = {
-  tab: {
-    fontSize: "var(--mantine-font-size-lg)",
-    fontWeight: 600,
-    padding: "var(--mantine-spacing-md) var(--mantine-spacing-xl)",
-  },
-};
-
-// Temporarily hidden while the assets pipeline is being reworked — flip back to `true` to restore.
 const SHOW_ASSETS_TAB = false;
 
 function MasterVenueDetailPage() {
@@ -525,28 +506,20 @@ function MasterVenueDetailPage() {
 
       <Stack gap="md">
         {/* ── Hero — mirrors VenueProfileHeader ───────────────────────── */}
-        <Box
-          style={{
-            position: "relative",
-            borderRadius: "var(--mantine-radius-lg)",
-            overflow: "hidden",
-          }}
-          data-testid={TestSelectors.MASTER_VENUE_DETAIL_HERO_CARD}
-        >
+        <Box className={classes.heroCard} data-testid={TestSelectors.MASTER_VENUE_DETAIL_HERO_CARD}>
           {/* photo / placeholder — 300px, mirrors the mockup exactly */}
           <Box
-            style={{
-              height: 300,
-              background: hasPhoto
-                ? `url(${venue!.primaryPhotoUrl}) center/cover no-repeat`
-                : "linear-gradient(135deg, var(--mantine-color-gray-2) 0%, var(--mantine-color-gray-4) 100%)",
-              position: "relative",
-            }}
+            className={`${classes.heroBanner} ${!hasPhoto ? classes.heroBannerPlaceholder : ""}`}
+            style={
+              hasPhoto
+                ? { background: `url(${venue!.primaryPhotoUrl}) center/cover no-repeat` }
+                : undefined
+            }
           >
             {isLoading && <Skeleton height={300} radius={0} />}
 
             {!isLoading && !hasPhoto && (
-              <Group justify="center" align="center" style={{ height: "100%", opacity: 0.2 }}>
+              <Group justify="center" align="center" className={classes.heroPlaceholderIcon}>
                 <IconBuildingStore size={96} color="var(--mantine-color-gray-7)" />
               </Group>
             )}
@@ -554,9 +527,8 @@ function MasterVenueDetailPage() {
             {/* gradient overlay — mirrors the mockup gradient */}
             {!isLoading && (
               <Box
+                className={classes.heroOverlay}
                 style={{
-                  position: "absolute",
-                  inset: 0,
                   background: hasPhoto
                     ? "linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.28) 50%, transparent 100%)"
                     : "linear-gradient(to top, rgba(0,0,0,0.08) 0%, transparent 60%)",
@@ -566,16 +538,7 @@ function MasterVenueDetailPage() {
 
             {/* title block pinned bottom-left — mirrors mockup */}
             {!isLoading && (
-              <Box
-                style={{
-                  position: "absolute",
-                  bottom: 0,
-                  left: 0,
-                  right: 0,
-                  padding:
-                    "var(--mantine-spacing-xl) var(--mantine-spacing-xl) var(--mantine-spacing-lg)",
-                }}
-              >
+              <Box className={classes.heroTitleBlock}>
                 <Group justify="space-between" align="flex-end" wrap="wrap" gap="md">
                   <Stack gap={6}>
                     {/* source badge — mirrors VenueStageBadge position */}
@@ -585,11 +548,7 @@ function MasterVenueDetailPage() {
                         color="dark"
                         size="sm"
                         tt="uppercase"
-                        style={{
-                          letterSpacing: "0.05em",
-                          background: hasPhoto ? "rgba(255,255,255,0.2)" : undefined,
-                          backdropFilter: "blur(4px)",
-                        }}
+                        className={hasPhoto ? classes.heroBadgePhoto : classes.heroBadgePlain}
                         data-testid={TestSelectors.MASTER_VENUE_DETAIL_SOURCE}
                       >
                         {venue?.source ?? "—"}
@@ -598,13 +557,7 @@ function MasterVenueDetailPage() {
 
                     <Text
                       fw={800}
-                      style={{
-                        color: hasPhoto ? "#ffffff" : "var(--mantine-color-dark-9)",
-                        lineHeight: 1.15,
-                        letterSpacing: "-0.02em",
-                        textShadow: hasPhoto ? "0 1px 4px rgba(0,0,0,0.4)" : "none",
-                        fontSize: "clamp(1.4rem, 2.5vw, 2rem)",
-                      }}
+                      className={`${classes.heroName} ${hasPhoto ? classes.heroNamePhoto : classes.heroNamePlain}`}
                       data-testid={TestSelectors.MASTER_VENUE_DETAIL_NAME}
                     >
                       {venue?.name}
@@ -620,11 +573,7 @@ function MasterVenueDetailPage() {
                         />
                         <Text
                           size="sm"
-                          style={{
-                            color: hasPhoto
-                              ? "rgba(255,255,255,0.85)"
-                              : "var(--mantine-color-gray-7)",
-                          }}
+                          className={hasPhoto ? classes.heroAddress : classes.heroAddressPlain}
                           data-testid={TestSelectors.MASTER_VENUE_DETAIL_CITY}
                         >
                           {[venue.address, venue.city].filter(Boolean).join(", ")}
@@ -639,16 +588,9 @@ function MasterVenueDetailPage() {
                       px="sm"
                       py={6}
                       radius="md"
-                      style={{
-                        background: hasPhoto
-                          ? "rgba(255,255,255,0.15)"
-                          : "var(--mantine-color-gray-0)",
-                        backdropFilter: "blur(6px)",
-                        border: hasPhoto
-                          ? "1px solid rgba(255,255,255,0.25)"
-                          : "1px solid var(--mantine-color-default-border)",
-                        flexShrink: 0,
-                      }}
+                      className={
+                        hasPhoto ? classes.confidenceChipPhoto : classes.confidenceChipPlain
+                      }
                     >
                       <Group gap={8} wrap="nowrap">
                         <ConfidenceRing
@@ -657,16 +599,17 @@ function MasterVenueDetailPage() {
                           data-testid={TestSelectors.MASTER_VENUE_DETAIL_CONFIDENCE}
                         />
                         <Stack gap={0}>
-                          <Text size="xs" fw={600} style={{ color: hasPhoto ? "#fff" : "inherit" }}>
+                          <Text
+                            size="xs"
+                            fw={600}
+                            className={hasPhoto ? classes.confidenceLabelPhoto : undefined}
+                          >
                             <Trans>Confidence</Trans>
                           </Text>
                           <Text
                             size="xs"
-                            style={{
-                              color: hasPhoto
-                                ? "rgba(255,255,255,0.65)"
-                                : "var(--mantine-color-dimmed)",
-                            }}
+                            className={hasPhoto ? classes.confidenceValuePhoto : undefined}
+                            c={hasPhoto ? undefined : "dimmed"}
                           >
                             {venue.confidence.toFixed(4)}
                           </Text>
@@ -680,45 +623,24 @@ function MasterVenueDetailPage() {
           </Box>
 
           {/* soft gradient rim — replaces the hard border on the hero edge */}
-          <Box
-            aria-hidden
-            style={{
-              position: "absolute",
-              inset: 0,
-              borderRadius: "var(--mantine-radius-lg)",
-              padding: 1,
-              background: ACCENT_GRADIENT,
-              WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
-              WebkitMaskComposite: "xor",
-              maskComposite: "exclude",
-              opacity: 0.75,
-              pointerEvents: "none",
-            }}
-          />
+          <Box aria-hidden className={classes.heroRim} />
         </Box>
 
         {/* ── Tabs — mirrors VenueProfileWidget tab structure ─────────── */}
         <Tabs defaultValue="details" keepMounted={false}>
-          <Tabs.List
-            styles={{
-              list: {
-                gap: 8,
-                borderBottomWidth: 2,
-              },
-            }}
-          >
+          <Tabs.List classNames={{ list: classes.tabsList }}>
             <Tabs.Tab
               value="details"
               leftSection={<IconAdjustments size={20} />}
-              styles={bigTabStyles}
+              classNames={{ tab: classes.tab }}
             >
-              <Trans>Details</Trans>
+              <Trans>Details</Trans>{" "}
             </Tabs.Tab>
             <Tabs.Tab
               value="photos"
               data-testid={TestSelectors.TAB.MASTER_VENUE_PHOTOS}
               leftSection={<IconPhoto size={20} />}
-              styles={bigTabStyles}
+              classNames={{ tab: classes.tab }}
               rightSection={
                 !photosLoading && photos.length > 0 ? (
                   <Badge size="xl" variant="filled" color="blue" circle>
@@ -734,7 +656,7 @@ function MasterVenueDetailPage() {
                 value="assets"
                 data-testid={TestSelectors.TAB.MASTER_VENUE_ASSETS}
                 leftSection={<IconPaperclip size={20} />}
-                styles={bigTabStyles}
+                classNames={{ tab: classes.tab }}
                 rightSection={
                   !assetsLoading && assets.length > 0 ? (
                     <Badge size="xl" variant="filled" color="blue" circle>
@@ -878,7 +800,13 @@ function MasterVenueDetailPage() {
               />
 
               {/* Advanced: raw JSON document */}
-              <Paper withBorder radius="md" p="lg" shadow="sm" styles={SECTION_CARD_STYLES}>
+              <Paper
+                withBorder
+                radius="md"
+                p="lg"
+                shadow="sm"
+                classNames={{ root: accentClasses.sectionCard }}
+              >
                 <Group justify="space-between" align="flex-start" wrap="nowrap" gap="md">
                   <Group gap={8}>
                     <ThemeIcon size={28} radius="sm" variant="light" color="gray">
