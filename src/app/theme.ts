@@ -129,7 +129,7 @@ export const theme = createTheme({
           fontWeight: 600,
           textTransform: "uppercase",
           letterSpacing: "0.05em",
-          color: "var(--mantine-color-gray-5)",
+          color: "var(--mantine-color-dimmed)",
           paddingBlock: "6px",
         },
         divider: { marginBlock: "4px" },
@@ -183,7 +183,7 @@ export const theme = createTheme({
           fontWeight: 600,
           textTransform: "uppercase",
           letterSpacing: "0.05em",
-          color: "var(--mantine-color-gray-5)",
+          color: "var(--mantine-color-dimmed)",
           padding: "8px 12px",
         },
         td: { padding: "8px 12px", fontSize: "var(--mantine-font-size-sm)" },
@@ -222,7 +222,8 @@ export const theme = createTheme({
     // ── Misc ─────────────────────────────────────────────────────────────────
     Divider: {
       styles: {
-        root: { borderColor: "var(--mantine-color-gray-2)" },
+        // Scheme-aware hairline — gray-2 is near-white and disappears in dark mode.
+        root: { borderColor: "var(--mantine-color-default-border)" },
       },
     },
     Anchor: {

@@ -376,7 +376,7 @@ function SubscriptionDetailPage() {
         </Paper>
 
         {subscription && (
-          <Paper p="md" bg="var(--mantine-color-gray-0)">
+          <Paper p="md" bg="var(--mantine-color-default-hover)">
             <Stack gap="xs">
               <Text size="xs" fw={700} c="dimmed" tt="uppercase">
                 <Trans>Metadata</Trans>

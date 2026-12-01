@@ -95,11 +95,11 @@
 }
 
 .metaHeader {
-  border-bottom: 1px solid var(--mantine-color-gray-2);
+  border-bottom: 1px solid var(--app-card-border);
 }
 
 .footer {
-  border-top: 1px solid var(--mantine-color-gray-2);
+  border-top: 1px solid var(--app-card-border);
 }
 
 .userLink {

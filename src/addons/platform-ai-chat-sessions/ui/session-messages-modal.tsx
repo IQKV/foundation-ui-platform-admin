@@ -74,10 +74,21 @@ function MessageBubble({ message }: { message: ChatMessage }) {
   // ASSISTANT — full markdown
   return (
     <Group justify="flex-start" align="flex-start">
-      <Paper bg="gray.0" p="xs" radius="xl" className={classes.assistantAvatar}>
+      <Paper
+        bg="var(--mantine-color-default-hover)"
+        p="xs"
+        radius="xl"
+        className={classes.assistantAvatar}
+      >
         <IconRobot size={16} />
       </Paper>
-      <Paper bg="gray.1" p="md" radius="md" maw="75%" className={classes.assistantBubble}>
+      <Paper
+        bg="var(--mantine-color-default-hover)"
+        p="md"
+        radius="md"
+        maw="75%"
+        className={classes.assistantBubble}
+      >
         <MarkdownContent content={message.content} />
         <Text size="xs" c="dimmed" mt={6}>
           {timeStr}
