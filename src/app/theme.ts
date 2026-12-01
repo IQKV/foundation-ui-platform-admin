@@ -55,15 +55,9 @@ export const theme = createTheme({
     xl: "1.8",
   },
 
-  // ── Radii — tighter for a structured, professional feel ───────────────────
-  radius: {
-    xs: "2px",
-    sm: "4px",
-    md: "6px",
-    lg: "8px",
-    xl: "12px",
-  },
-  defaultRadius: "sm", // 4px everywhere unless overridden
+  // ── Radii — tailwind-like scale (from design tokens) ─────────────────────
+  radius,
+  defaultRadius: "sm",
 
   // ── Spacing — slightly tighter than Mantine defaults ──────────────────────
   spacing: {
@@ -74,14 +68,8 @@ export const theme = createTheme({
     xl: "2rem", // 32px
   },
 
-  // ── Shadows — subtle, enterprise-style (no heavy drop-shadows) ───────────
-  shadows: {
-    xs: "0 1px 2px rgba(17, 28, 43, 0.06)",
-    sm: "0 1px 4px rgba(17, 28, 43, 0.08), 0 1px 2px rgba(17, 28, 43, 0.04)",
-    md: "0 4px 8px rgba(17, 28, 43, 0.08), 0 2px 4px rgba(17, 28, 43, 0.04)",
-    lg: "0 8px 24px rgba(17, 28, 43, 0.10), 0 2px 8px rgba(17, 28, 43, 0.06)",
-    xl: "0 16px 40px rgba(17, 28, 43, 0.12), 0 4px 12px rgba(17, 28, 43, 0.06)",
-  },
+  // ── Shadows — soft, layered (tailwind-style, from design tokens) ─────────
+  shadows,
 
   // ── Global component defaults ─────────────────────────────────────────────
   // Setting defaults here means pages don't need to repeat size="sm" on
@@ -123,7 +111,7 @@ export const theme = createTheme({
 
     // ── Overlays ─────────────────────────────────────────────────────────────
     Modal: {
-      defaultProps: { radius: "md", shadow: "lg" },
+      defaultProps: { radius: "lg", shadow: "lg" },
       styles: {
         header: { fontWeight: 600 },
       },
@@ -168,7 +156,7 @@ export const theme = createTheme({
       defaultProps: { radius: "sm" },
     },
     Paper: {
-      defaultProps: { radius: "md" },
+      defaultProps: { radius: "lg" },
       styles: {
         root: {
           boxShadow: "var(--mantine-shadow-xs)",
@@ -179,11 +167,12 @@ export const theme = createTheme({
       },
     },
     Card: {
-      defaultProps: { radius: "md" },
+      defaultProps: { radius: "lg" },
       styles: {
         root: {
-          boxShadow: "var(--mantine-shadow-xs)",
+          boxShadow: "var(--mantine-shadow-sm)",
           backgroundColor: "var(--app-surface-bg)",
+          border: "1px solid var(--app-card-border)",
         },
       },
     },
@@ -303,6 +292,8 @@ export const cssVariablesResolver: CSSVariablesResolver = () => ({
     "--app-header-bg": "#ffffff",
     // Surface: white cards on a gray canvas — depth without borders
     "--app-surface-bg": "#ffffff",
+    // Hairline card border — pairs with the soft shadow for a tailwind-like card
+    "--app-card-border": "#e4e8ef",
     // Shadows use the darkest slate tone with low opacity
     "--app-header-shadow": "0 1px 0 #e4e8ef, 0 2px 8px rgba(17,28,43,0.06)",
     // Subnav — light gray bar (inverse of dark topbar)
@@ -316,6 +307,8 @@ export const cssVariablesResolver: CSSVariablesResolver = () => ({
     "--app-header-bg": "#151d2b",
     // Surface: slightly lighter than canvas so cards read as elevated
     "--app-surface-bg": "#1a2436",
+    // Hairline card border — the primary card edge in dark mode
+    "--app-card-border": "rgba(255,255,255,0.08)",
     // Shadows are nearly invisible in dark mode; border does the work instead
     "--app-header-shadow": "0 1px 0 rgba(255,255,255,0.06), 0 2px 8px rgba(0,0,0,0.3)",
     // Subnav — dark tone slightly lighter than topbar

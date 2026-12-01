@@ -13,7 +13,21 @@ interface SuspendedTenantsWidgetProps {
 
 export function SuspendedTenantsWidget({ data }: SuspendedTenantsWidgetProps) {
   return (
-    <CardGroup title={<Trans>Suspended Organizations</Trans>}>
+    <CardGroup
+      title={<Trans>Suspended Organizations</Trans>}
+      footer={
+        <Button
+          component={Link}
+          to="/admin/organizations"
+          variant="subtle"
+          size="xs"
+          px={0}
+          rightSection={<IconArrowRight size={14} />}
+        >
+          <Trans>All organizations</Trans>
+        </Button>
+      }
+    >
       <SubCard>
         {data.isLoading && (
           <Stack gap="xs">
@@ -76,18 +90,6 @@ export function SuspendedTenantsWidget({ data }: SuspendedTenantsWidgetProps) {
             )}
           </>
         )}
-
-        <Button
-          component={Link}
-          to="/admin/organizations"
-          variant="subtle"
-          size="xs"
-          mt="md"
-          px={0}
-          rightSection={<IconArrowRight size={14} />}
-        >
-          <Trans>All organizations</Trans>
-        </Button>
       </SubCard>
     </CardGroup>
   );

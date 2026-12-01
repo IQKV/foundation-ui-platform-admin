@@ -14,7 +14,21 @@ interface SubscriptionBreakdownWidgetProps {
 
 export function SubscriptionBreakdownWidget({ data }: SubscriptionBreakdownWidgetProps) {
   return (
-    <CardGroup title={<Trans>Subscription Breakdown</Trans>}>
+    <CardGroup
+      title={<Trans>Subscription Breakdown</Trans>}
+      footer={
+        <Button
+          component={Link}
+          to="/admin/subscriptions"
+          variant="subtle"
+          size="xs"
+          px={0}
+          rightSection={<IconArrowRight size={14} />}
+        >
+          <Trans>All subscriptions</Trans>
+        </Button>
+      }
+    >
       <SubCard>
         {data.isLoading && (
           <Stack gap="xs" align="center" py="xl">
@@ -72,18 +86,6 @@ export function SubscriptionBreakdownWidget({ data }: SubscriptionBreakdownWidge
             )}
           </>
         )}
-
-        <Button
-          component={Link}
-          to="/admin/subscriptions"
-          variant="subtle"
-          size="xs"
-          mt="md"
-          px={0}
-          rightSection={<IconArrowRight size={14} />}
-        >
-          <Trans>All subscriptions</Trans>
-        </Button>
       </SubCard>
     </CardGroup>
   );
