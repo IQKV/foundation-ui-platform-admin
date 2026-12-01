@@ -15,7 +15,21 @@ interface RecentRefundsWidgetProps {
 
 export function RecentRefundsWidget({ data }: RecentRefundsWidgetProps) {
   return (
-    <CardGroup title={<Trans>Recent Refunds</Trans>}>
+    <CardGroup
+      title={<Trans>Recent Refunds</Trans>}
+      footer={
+        <Button
+          component={Link}
+          to="/admin/refunds"
+          variant="subtle"
+          size="xs"
+          px={0}
+          rightSection={<IconArrowRight size={14} />}
+        >
+          <Trans>All refunds</Trans>
+        </Button>
+      }
+    >
       <SubCard>
         {data.isLoading && (
           <Stack gap="xs">
@@ -74,18 +88,6 @@ export function RecentRefundsWidget({ data }: RecentRefundsWidgetProps) {
             )}
           </>
         )}
-
-        <Button
-          component={Link}
-          to="/admin/refunds"
-          variant="subtle"
-          size="xs"
-          mt="md"
-          px={0}
-          rightSection={<IconArrowRight size={14} />}
-        >
-          <Trans>All refunds</Trans>
-        </Button>
       </SubCard>
     </CardGroup>
   );

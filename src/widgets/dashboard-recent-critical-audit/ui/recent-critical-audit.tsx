@@ -15,7 +15,21 @@ interface RecentCriticalAuditWidgetProps {
 
 export function RecentCriticalAuditWidget({ data }: RecentCriticalAuditWidgetProps) {
   return (
-    <CardGroup title={<Trans>Recent Critical Events</Trans>}>
+    <CardGroup
+      title={<Trans>Recent Critical Events</Trans>}
+      footer={
+        <Button
+          component={Link}
+          to="/admin/audit-logs"
+          variant="subtle"
+          size="xs"
+          px={0}
+          rightSection={<IconArrowRight size={14} />}
+        >
+          <Trans>View all audit logs</Trans>
+        </Button>
+      }
+    >
       <SubCard>
         {data.isLoading && (
           <Stack gap="xs">
@@ -87,18 +101,6 @@ export function RecentCriticalAuditWidget({ data }: RecentCriticalAuditWidgetPro
             )}
           </>
         )}
-
-        <Button
-          component={Link}
-          to="/admin/audit-logs"
-          variant="subtle"
-          size="xs"
-          mt="md"
-          px={0}
-          rightSection={<IconArrowRight size={14} />}
-        >
-          <Trans>View all audit logs</Trans>
-        </Button>
       </SubCard>
     </CardGroup>
   );

@@ -67,7 +67,21 @@ export function TenantSignupChartCard() {
   const isLoadingChart = statsLoading || isFetching;
 
   return (
-    <CardGroup title={<Trans>Member Signup Trend</Trans>}>
+    <CardGroup
+      title={<Trans>Member Signup Trend</Trans>}
+      footer={
+        <Button
+          component={Link}
+          to="/admin/organizations"
+          variant="subtle"
+          size="xs"
+          px={0}
+          rightSection={<IconArrowRight size={14} />}
+        >
+          <Trans>All organizations</Trans>
+        </Button>
+      }
+    >
       <SubCard>
         <Group justify="space-between" mb="md" wrap="wrap" gap="sm">
           <Select
@@ -181,18 +195,6 @@ export function TenantSignupChartCard() {
             </Group>
           </>
         )}
-
-        <Button
-          component={Link}
-          to="/admin/organizations"
-          variant="subtle"
-          size="xs"
-          mt="md"
-          px={0}
-          rightSection={<IconArrowRight size={14} />}
-        >
-          <Trans>All organizations</Trans>
-        </Button>
       </SubCard>
     </CardGroup>
   );
