@@ -3,7 +3,7 @@
 }
 
 .cardHeader {
-  border-bottom: 1px solid var(--mantine-color-gray-1);
+  border-bottom: 1px solid var(--app-card-border);
 }
 
 .linkButton {
@@ -20,7 +20,7 @@
 }
 
 .tabsList {
-  border-bottom: 1px solid var(--mantine-color-gray-1);
+  border-bottom: 1px solid var(--app-card-border);
 }
 
 .orgIcon {

@@ -55,7 +55,7 @@ export function PageHeader({ title, breadcrumbs, toolbar, rightSection }: PageHe
                   {crumb.label}
                 </Anchor>
               ) : (
-                <Text key={i} size="xs" c="dark" fw={500}>
+                <Text key={i} size="xs" fw={500}>
                   {crumb.label}
                 </Text>
               ),

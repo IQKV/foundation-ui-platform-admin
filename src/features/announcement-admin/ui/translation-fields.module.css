@@ -1,5 +1,5 @@
 .translationCard {
-  border: 1px solid var(--mantine-color-gray-2);
+  border: 1px solid var(--app-card-border);
   border-radius: var(--mantine-radius-sm);
 }
 

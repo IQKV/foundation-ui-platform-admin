@@ -611,7 +611,7 @@ function AdminAuditLogsPage() {
       >
         {selectedRecord && (
           <Stack gap="md">
-            <Paper p="md" bg="var(--mantine-color-gray-0)">
+            <Paper p="md" bg="var(--mantine-color-default-hover)">
               <Grid gap="md">
                 <Grid.Col span={6}>
                   <Text size="xs" c="dimmed" tt="uppercase" fw={700}>
