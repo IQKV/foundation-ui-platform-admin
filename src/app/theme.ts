@@ -197,6 +197,12 @@ export const theme = createTheme({
           borderRadius: "var(--mantine-radius-xs)",
           padding: "6px 10px",
           fontSize: "var(--mantine-font-size-sm)",
+          "&[data-active]": {
+            backgroundColor: "var(--app-nav-active-bg)",
+            "&:hover": {
+              backgroundColor: "var(--app-nav-active-bg)",
+            },
+          },
         },
         label: { fontWeight: 500 },
       },
