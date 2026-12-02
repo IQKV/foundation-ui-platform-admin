@@ -1,7 +1,6 @@
 .card {
   background: var(--app-surface-bg);
   box-shadow: var(--mantine-shadow-sm);
-  overflow: hidden;
 }
 
 .header {
