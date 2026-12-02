@@ -143,6 +143,8 @@
 
 .navItem.navItemActive[data-active],
 .navItem.navItemActive[data-active]:hover {
+  --nl-bg: var(--app-nav-active-bg);
+  --nl-hover: var(--app-nav-active-bg);
   background: var(--app-nav-active-bg);
 }
 
