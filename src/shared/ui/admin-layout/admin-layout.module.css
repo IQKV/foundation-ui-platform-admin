@@ -171,13 +171,37 @@
 
 .userMenuTrigger {
   cursor: pointer;
-  border-radius: 50%;
+  border-radius: var(--mantine-radius-sm);
   line-height: 0;
+  padding: 4px 6px;
+  transition: background 120ms ease;
+}
+
+.userMenuTrigger:hover {
+  background: var(--mantine-color-default-hover);
 }
 
 .accountEmailLabel {
   font-size: var(--mantine-font-size-xs);
   opacity: 0.7;
+}
+
+.userMenuName {
+  color: var(--app-user-menu-name, var(--mantine-color-text));
+}
+
+.userMenuRole {
+  color: var(--app-user-menu-role, var(--mantine-color-dimmed));
+}
+
+.userMenuChevron {
+  color: var(--app-user-menu-chevron, var(--mantine-color-dimmed));
+  flex-shrink: 0;
+}
+
+/* Top-nav trigger hover — overrides the default-hover bg with the dark bar hover */
+:is(.utilityStrip) .userMenuTrigger:hover {
+  background: var(--app-user-menu-trigger-hover, var(--mantine-color-default-hover));
 }
 
 /* ── Top-nav layout (admin-layout-top-nav.tsx) ───────────────────────────── */
@@ -248,6 +272,12 @@
   --ai-color: rgb(255 255 255 / 75%);
   --ai-hover: rgb(255 255 255 / 8%);
   --ai-color-hover: #fff;
+
+  /* Force light-on-dark text for the inline user menu trigger */
+  --app-user-menu-name: #fff;
+  --app-user-menu-role: rgb(255 255 255 / 55%);
+  --app-user-menu-chevron: rgb(255 255 255 / 55%);
+  --app-user-menu-trigger-hover: rgb(255 255 255 / 8%);
 }
 
 .drawerHeader {
