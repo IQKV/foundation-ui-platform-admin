@@ -701,14 +701,13 @@ function AdminTenantVenuesPage() {
         toolbar={
           /* Split button mirrors the Quick add / Full form menu in the mockup */
           <Menu shadow="md" width={220} position="bottom-end">
-            <Group gap={0}>
+            <Button.Group>
               <Button
                 leftSection={<IconPlus size={14} />}
                 size="sm"
                 disabled={!tenantKey}
                 data-testid={TestSelectors.BUTTON.TENANT_VENUES_CREATE}
                 onClick={openCreate}
-                className={classes.splitButtonLeft}
               >
                 <Trans>New venue</Trans>
               </Button>
@@ -718,12 +717,11 @@ function AdminTenantVenuesPage() {
                   px="xs"
                   disabled={!tenantKey}
                   aria-label={t`More options`}
-                  className={classes.splitButtonRight}
                 >
                   <IconChevronDown size={14} />
                 </Button>
               </Menu.Target>
-            </Group>
+            </Button.Group>
             <Menu.Dropdown>
               <Menu.Label>
                 <Trans>Add venue</Trans>
