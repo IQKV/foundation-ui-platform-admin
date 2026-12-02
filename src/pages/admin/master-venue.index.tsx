@@ -799,13 +799,12 @@ function AdminMasterCatalogPage() {
         toolbar={
           /* Split button mirrors the Quick add / Full form menu in the mockup */
           <Menu shadow="md" width={220} position="bottom-end">
-            <Group gap={0}>
+            <Button.Group>
               <Button
                 leftSection={<IconPlus size={14} />}
                 size="sm"
                 data-testid={TestSelectors.BUTTON.MASTER_VENUE_CREATE}
                 onClick={openCreate}
-                className={classes.splitButtonLeft}
               >
                 <Trans>New venue</Trans>
               </Button>
@@ -814,12 +813,11 @@ function AdminMasterCatalogPage() {
                   size="sm"
                   px="xs"
                   aria-label={t`More options`}
-                  className={classes.splitButtonRight}
                 >
                   <IconChevronDown size={14} />
                 </Button>
               </Menu.Target>
-            </Group>
+            </Button.Group>
             <Menu.Dropdown>
               <Menu.Label>
                 <Trans>Add venue</Trans>
