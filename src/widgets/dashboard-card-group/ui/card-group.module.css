@@ -4,7 +4,7 @@
 }
 
 .header {
-  padding: 14px 20px;
+  padding: 22px 20px;
   border-bottom: 1px solid var(--app-card-border);
 }
 
@@ -13,6 +13,6 @@
 }
 
 .footer {
-  padding: 14px 20px;
+  padding: 22px 20px;
   border-top: 1px solid var(--app-card-border);
 }
