@@ -1,5 +1,5 @@
-import { Group, Burger, Avatar, Menu, UnstyledButton } from "@mantine/core";
-import { IconLogout, IconUser, IconBell, IconShieldCheck } from "@tabler/icons-react";
+import { Group, Burger, Avatar, Menu, UnstyledButton, Stack, Text } from "@mantine/core";
+import { IconLogout, IconUser, IconBell, IconShieldCheck, IconChevronDown } from "@tabler/icons-react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
@@ -35,6 +35,14 @@ export function AdminHeaderUserMenu() {
   const displayName = account ? formatName(account.firstName, account.lastName) : "";
   const color = account ? avatarColor(account.userId) : "blue";
 
+  // Format the primary platform authority as a human-readable role label
+  const roleLabel = account?.platformAuthorities[0]
+    ? account.platformAuthorities[0]
+        .toLowerCase()
+        .replace(/_/g, " ")
+        .replace(/\b\w/g, (c) => c.toUpperCase())
+    : null;
+
   return (
     <Menu shadow="md" width={220} position="bottom-end">
       <Menu.Target>
@@ -43,9 +51,24 @@ export function AdminHeaderUserMenu() {
           data-testid={TestSelectors.HEADER_USER_MENU_BUTTON}
           aria-label={displayName || t`User menu`}
         >
-          <Avatar size={32} radius="xl" color={color} variant="filled">
-            {userInitials}
-          </Avatar>
+          <Group gap={8} wrap="nowrap">
+            <Avatar size={32} radius="xl" color={color} variant="filled">
+              {userInitials}
+            </Avatar>
+            {displayName && (
+              <Stack gap={0} visibleFrom="sm">
+                <Text size="sm" fw={600} lh={1.3} className={classes.userMenuName}>
+                  {displayName}
+                </Text>
+                {roleLabel && (
+                  <Text size="xs" lh={1.3} className={classes.userMenuRole}>
+                    {roleLabel}
+                  </Text>
+                )}
+              </Stack>
+            )}
+            <IconChevronDown size={14} className={classes.userMenuChevron} />
+          </Group>
         </UnstyledButton>
       </Menu.Target>
 
