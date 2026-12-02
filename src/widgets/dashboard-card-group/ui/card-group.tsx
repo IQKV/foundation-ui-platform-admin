@@ -11,7 +11,7 @@ export function CardGroup({ title, footer, children }: CardGroupProps) {
   return (
     <Card p={0} radius="lg" className={classes.card}>
       <Card.Section className={classes.header}>
-        <Text size="xs" fw={700} tt="uppercase" lts="0.06em" c="dimmed">
+        <Text size="xs" fw={700} tt="uppercase" lts="0.06em" c="dimmed" px="md">
           {title}
         </Text>
       </Card.Section>
