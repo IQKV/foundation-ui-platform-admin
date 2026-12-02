@@ -5,15 +5,15 @@
 }
 
 .header {
-  padding: 16px 20px;
+  padding: 10px 16px;
   border-bottom: 1px solid var(--app-card-border);
 }
 
 .body {
-  padding: 20px;
+  padding: 16px;
 }
 
 .footer {
-  padding: 16px 20px;
+  padding: 10px 16px;
   border-top: 1px solid var(--app-card-border);
 }

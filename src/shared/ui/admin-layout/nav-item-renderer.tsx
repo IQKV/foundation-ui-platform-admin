@@ -41,6 +41,7 @@ export function NavItemRenderer({ item, currentPath, iconSize = 15 }: NavItemRen
       active={isActive}
       component={Link}
       to={item.to}
+      activeOptions={{ exact: true }}
       data-testid={TestSelectors.NAV_ITEM(slug)}
       classNames={{
         root: `${classes.navItem} ${isActive ? classes.navItemActive : ""}`,

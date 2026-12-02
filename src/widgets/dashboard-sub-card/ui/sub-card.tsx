@@ -8,7 +8,7 @@ export interface SubCardProps {
 
 export function SubCard({ children, style }: SubCardProps) {
   return (
-    <Paper p="lg" radius="md" className={classes.card} style={style}>
+    <Paper p="md" radius="md" className={classes.card} style={style}>
       {children}
     </Paper>
   );
