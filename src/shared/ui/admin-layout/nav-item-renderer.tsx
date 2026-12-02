@@ -43,7 +43,6 @@ export function NavItemRenderer({ item, currentPath, iconSize = 15 }: NavItemRen
       to={item.to}
       activeOptions={{ exact: true }}
       data-testid={TestSelectors.NAV_ITEM(slug)}
-      styles={isActive ? { root: { background: "var(--app-nav-active-bg)" } } : undefined}
       classNames={{
         root: `${classes.navItem} ${isActive ? classes.navItemActive : ""}`,
         label: `${classes.navItemLabel} ${isActive ? classes.navItemLabelActive : ""}`,
