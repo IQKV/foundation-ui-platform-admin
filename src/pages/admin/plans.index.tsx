@@ -44,6 +44,8 @@ function comparePlans(a: Plan, b: Plan, columnAccessor: string, direction: "asc"
       return (a.priceMinor - b.priceMinor) * dir;
     case "active":
       return (Number(a.active) - Number(b.active)) * dir;
+    case "trialPeriodDays":
+      return ((a.trialPeriodDays ?? 0) - (b.trialPeriodDays ?? 0)) * dir;
     case "planCode":
       return a.planCode.localeCompare(b.planCode) * dir;
     case "displayName":
@@ -54,6 +56,8 @@ function comparePlans(a: Plan, b: Plan, columnAccessor: string, direction: "asc"
       return a.currency.localeCompare(b.currency) * dir;
     case "scope":
       return a.scope.localeCompare(b.scope) * dir;
+    case "pricingModel":
+      return (a.pricingModel ?? "FLAT").localeCompare(b.pricingModel ?? "FLAT") * dir;
     case "updatedAt":
       return (new Date(a.updatedAt).getTime() - new Date(b.updatedAt).getTime()) * dir;
     case "createdAt":
@@ -310,6 +314,26 @@ function AdminPlansPage() {
                     <Badge variant="outline" color="blue" size="sm" radius="sm">
                       {plan.scope}
                     </Badge>
+                  ),
+                },
+                {
+                  accessor: "pricingModel",
+                  title: t`Pricing`,
+                  sortable: true,
+                  render: (plan) => (
+                    <Badge variant="light" color="violet" size="sm" radius="sm">
+                      {plan.pricingModel ?? "FLAT"}
+                    </Badge>
+                  ),
+                },
+                {
+                  accessor: "trialPeriodDays",
+                  title: t`Trial days`,
+                  sortable: true,
+                  render: (plan) => (
+                    <Text size="sm" c={plan.trialPeriodDays ? undefined : "dimmed"}>
+                      {plan.trialPeriodDays ? plan.trialPeriodDays : "—"}
+                    </Text>
                   ),
                 },
                 {

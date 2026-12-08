@@ -155,6 +155,16 @@ function PlanDetailPage() {
             disabled={isLoading}
           />
 
+          {!isLoading && plan?.description && (
+            <Textarea
+              label={t`Description`}
+              value={plan.description}
+              readOnly
+              autosize
+              minRows={2}
+            />
+          )}
+
           <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
             <Select
               label={t`Billing period`}
@@ -193,6 +203,51 @@ function PlanDetailPage() {
               disabled={isLoading}
             />
           </SimpleGrid>
+
+          <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
+            <Select
+              label={t`Pricing model`}
+              data={[
+                { value: "FLAT", label: t`Flat` },
+                { value: "PER_SEAT", label: t`Per seat` },
+                { value: "METERED", label: t`Metered` },
+              ]}
+              value={isLoading ? null : (plan?.pricingModel ?? "FLAT")}
+              readOnly
+              disabled={isLoading}
+            />
+            <NumberInput
+              label={t`Trial period (days)`}
+              description={t`0 means no trial.`}
+              value={isLoading ? "" : (plan?.trialPeriodDays ?? 0)}
+              readOnly
+              disabled={isLoading}
+            />
+          </SimpleGrid>
+
+          <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
+            <TextInput
+              label={t`Gateway type`}
+              value={isLoading ? "" : (plan?.gatewayType ?? "—")}
+              readOnly
+              disabled={isLoading}
+            />
+            <TextInput
+              label={t`External product ID`}
+              value={isLoading ? "" : (plan?.externalProductId ?? "—")}
+              readOnly
+              disabled={isLoading}
+              classNames={{ input: classes.monoInput }}
+            />
+          </SimpleGrid>
+
+          <TextInput
+            label={t`External price ID`}
+            value={isLoading ? "" : (plan?.externalPriceId ?? "—")}
+            readOnly
+            disabled={isLoading}
+            classNames={{ input: classes.monoInput }}
+          />
 
           <Textarea
             label={t`Feature set (JSON)`}
