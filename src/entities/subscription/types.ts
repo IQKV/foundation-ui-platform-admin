@@ -29,12 +29,18 @@ export interface Plan {
   id: string;
   planCode: string;
   displayName: string;
+  description: string | null;
   billingPeriod: string;
   priceMinor: number;
   currency: string;
   entitlement: string | null;
   scope: string;
   active: boolean;
+  trialPeriodDays: number | null;
+  pricingModel: string | null;
+  gatewayType: string | null;
+  externalProductId: string | null;
+  externalPriceId: string | null;
   createdAt: string;
   updatedAt: string;
 }
