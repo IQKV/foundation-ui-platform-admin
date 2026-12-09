@@ -123,6 +123,9 @@
 /* ── Nav item (nav-item-renderer.tsx) ────────────────────────────────────── */
 
 .navItem {
+  /* Ensure Mantine's [aria-current='page'] path uses our colour, not --mantine-primary-color-light */
+  --nl-bg: var(--app-nav-active-bg);
+  --nl-hover: var(--app-nav-active-bg);
   border-radius: var(--mantine-radius-xs);
   margin-inline: 8px;
   padding-block: 7px;
