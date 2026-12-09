@@ -123,13 +123,16 @@
 /* ── Nav item (nav-item-renderer.tsx) ────────────────────────────────────── */
 
 .navItem {
-  /* Ensure Mantine's [aria-current='page'] path uses our colour, not --mantine-primary-color-light */
-  --nl-bg: var(--app-nav-active-bg);
-  --nl-hover: var(--app-nav-active-bg);
   border-radius: var(--mantine-radius-xs);
   margin-inline: 8px;
   padding-block: 7px;
   padding-inline: 10px;
+}
+
+/* .navItem.navItem — doubled class beats Mantine's single .m_f0824112 specificity */
+.navItem.navItem {
+  --nl-bg: var(--app-nav-active-bg);
+  --nl-hover: var(--app-nav-active-bg);
 }
 
 .navItem.navItem:hover:not([data-active]) {
