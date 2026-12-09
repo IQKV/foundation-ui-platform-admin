@@ -38,10 +38,13 @@ import { Route as AdminOrganizationsIndexRouteImport } from "./pages/admin/organ
 import { Route as AdminOrganizationsTenantKeyRouteImport } from "./pages/admin/organizations.$tenantKey"
 import { Route as AdminPlansIndexRouteImport } from "./pages/admin/plans.index"
 import { Route as AdminPlansPlanCodeRouteImport } from "./pages/admin/plans.$planCode"
+import { Route as AdminRefundsIndexRouteImport } from "./pages/admin/refunds.index"
 import { Route as AdminRefundsRefundIdRouteImport } from "./pages/admin/refunds.$refundId"
+import { Route as AdminSubscriptionsIndexRouteImport } from "./pages/admin/subscriptions.index"
 import { Route as AdminSubscriptionsSubscriptionIdRouteImport } from "./pages/admin/subscriptions.$subscriptionId"
 import { Route as AdminUsersIndexRouteImport } from "./pages/admin/users.index"
 import { Route as AdminUsersUserIdRouteImport } from "./pages/admin/users.$userId"
+import { Route as AdminWebhookLogsIndexRouteImport } from "./pages/admin/webhook-logs.index"
 import { Route as AdminWebhookLogsWebhookLogIdRouteImport } from "./pages/admin/webhook-logs.$webhookLogId"
 import { Route as AdminCmsPagesTenantKeyPageIdRouteImport } from "./pages/admin/cms-pages.$tenantKey.$pageId"
 import { Route as AdminCmsPagesTenantKeyCreateRouteImport } from "./pages/admin/cms-pages.$tenantKey.create"
@@ -197,10 +200,20 @@ const AdminPlansPlanCodeRoute = AdminPlansPlanCodeRouteImport.update({
   path: "/$planCode",
   getParentRoute: () => AdminPlansRoute,
 } as any)
+const AdminRefundsIndexRoute = AdminRefundsIndexRouteImport.update({
+  id: "/",
+  path: "/",
+  getParentRoute: () => AdminRefundsRoute,
+} as any)
 const AdminRefundsRefundIdRoute = AdminRefundsRefundIdRouteImport.update({
   id: "/$refundId",
   path: "/$refundId",
   getParentRoute: () => AdminRefundsRoute,
+} as any)
+const AdminSubscriptionsIndexRoute = AdminSubscriptionsIndexRouteImport.update({
+  id: "/",
+  path: "/",
+  getParentRoute: () => AdminSubscriptionsRoute,
 } as any)
 const AdminSubscriptionsSubscriptionIdRoute =
   AdminSubscriptionsSubscriptionIdRouteImport.update({
@@ -217,6 +230,11 @@ const AdminUsersUserIdRoute = AdminUsersUserIdRouteImport.update({
   id: "/$userId",
   path: "/$userId",
   getParentRoute: () => AdminUsersRoute,
+} as any)
+const AdminWebhookLogsIndexRoute = AdminWebhookLogsIndexRouteImport.update({
+  id: "/",
+  path: "/",
+  getParentRoute: () => AdminWebhookLogsRoute,
 } as any)
 const AdminWebhookLogsWebhookLogIdRoute =
   AdminWebhookLogsWebhookLogIdRouteImport.update({
@@ -301,7 +319,10 @@ export interface FileRoutesByFullPath {
   "/admin/invitations/": typeof AdminInvitationsIndexRoute
   "/admin/organizations/": typeof AdminOrganizationsIndexRoute
   "/admin/plans/": typeof AdminPlansIndexRoute
+  "/admin/refunds/": typeof AdminRefundsIndexRoute
+  "/admin/subscriptions/": typeof AdminSubscriptionsIndexRoute
   "/admin/users/": typeof AdminUsersIndexRoute
+  "/admin/webhook-logs/": typeof AdminWebhookLogsIndexRoute
   "/admin/cms-pages/$tenantKey/$pageId": typeof AdminCmsPagesTenantKeyPageIdRoute
   "/admin/cms-pages/$tenantKey/create": typeof AdminCmsPagesTenantKeyCreateRoute
   "/admin/organizations/$tenantKey/billing": typeof AdminOrganizationsTenantKeyBillingRoute
@@ -321,9 +342,6 @@ export interface FileRoutesByTo {
   "/admin/addons": typeof AdminAddonsRouteWithChildren
   "/admin/audit-logs": typeof AdminAuditLogsRoute
   "/admin/notifications": typeof AdminNotificationsRoute
-  "/admin/refunds": typeof AdminRefundsRouteWithChildren
-  "/admin/subscriptions": typeof AdminSubscriptionsRouteWithChildren
-  "/admin/webhook-logs": typeof AdminWebhookLogsRouteWithChildren
   "/admin": typeof AdminIndexRoute
   "/admin/addons/$addonPath": typeof AdminAddonsAddonPathRoute
   "/admin/plans/$planCode": typeof AdminPlansPlanCodeRoute
@@ -336,7 +354,10 @@ export interface FileRoutesByTo {
   "/admin/invitations": typeof AdminInvitationsIndexRoute
   "/admin/organizations": typeof AdminOrganizationsIndexRoute
   "/admin/plans": typeof AdminPlansIndexRoute
+  "/admin/refunds": typeof AdminRefundsIndexRoute
+  "/admin/subscriptions": typeof AdminSubscriptionsIndexRoute
   "/admin/users": typeof AdminUsersIndexRoute
+  "/admin/webhook-logs": typeof AdminWebhookLogsIndexRoute
   "/admin/cms-pages/$tenantKey/$pageId": typeof AdminCmsPagesTenantKeyPageIdRoute
   "/admin/cms-pages/$tenantKey/create": typeof AdminCmsPagesTenantKeyCreateRoute
   "/admin/organizations/$tenantKey/billing": typeof AdminOrganizationsTenantKeyBillingRoute
@@ -380,7 +401,10 @@ export interface FileRoutesById {
   "/admin/invitations/": typeof AdminInvitationsIndexRoute
   "/admin/organizations/": typeof AdminOrganizationsIndexRoute
   "/admin/plans/": typeof AdminPlansIndexRoute
+  "/admin/refunds/": typeof AdminRefundsIndexRoute
+  "/admin/subscriptions/": typeof AdminSubscriptionsIndexRoute
   "/admin/users/": typeof AdminUsersIndexRoute
+  "/admin/webhook-logs/": typeof AdminWebhookLogsIndexRoute
   "/admin/cms-pages/$tenantKey/$pageId": typeof AdminCmsPagesTenantKeyPageIdRoute
   "/admin/cms-pages/$tenantKey/create": typeof AdminCmsPagesTenantKeyCreateRoute
   "/admin/organizations/$tenantKey/billing": typeof AdminOrganizationsTenantKeyBillingRoute
@@ -425,7 +449,10 @@ export interface FileRouteTypes {
     | "/admin/invitations/"
     | "/admin/organizations/"
     | "/admin/plans/"
+    | "/admin/refunds/"
+    | "/admin/subscriptions/"
     | "/admin/users/"
+    | "/admin/webhook-logs/"
     | "/admin/cms-pages/$tenantKey/$pageId"
     | "/admin/cms-pages/$tenantKey/create"
     | "/admin/organizations/$tenantKey/billing"
@@ -445,9 +472,6 @@ export interface FileRouteTypes {
     | "/admin/addons"
     | "/admin/audit-logs"
     | "/admin/notifications"
-    | "/admin/refunds"
-    | "/admin/subscriptions"
-    | "/admin/webhook-logs"
     | "/admin"
     | "/admin/addons/$addonPath"
     | "/admin/plans/$planCode"
@@ -460,7 +484,10 @@ export interface FileRouteTypes {
     | "/admin/invitations"
     | "/admin/organizations"
     | "/admin/plans"
+    | "/admin/refunds"
+    | "/admin/subscriptions"
     | "/admin/users"
+    | "/admin/webhook-logs"
     | "/admin/cms-pages/$tenantKey/$pageId"
     | "/admin/cms-pages/$tenantKey/create"
     | "/admin/organizations/$tenantKey/billing"
@@ -503,7 +530,10 @@ export interface FileRouteTypes {
     | "/admin/invitations/"
     | "/admin/organizations/"
     | "/admin/plans/"
+    | "/admin/refunds/"
+    | "/admin/subscriptions/"
     | "/admin/users/"
+    | "/admin/webhook-logs/"
     | "/admin/cms-pages/$tenantKey/$pageId"
     | "/admin/cms-pages/$tenantKey/create"
     | "/admin/organizations/$tenantKey/billing"
@@ -728,12 +758,26 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof AdminPlansPlanCodeRouteImport
       parentRoute: typeof AdminPlansRoute
     }
+    "/admin/refunds/": {
+      id: "/admin/refunds/"
+      path: "/"
+      fullPath: "/admin/refunds/"
+      preLoaderRoute: typeof AdminRefundsIndexRouteImport
+      parentRoute: typeof AdminRefundsRoute
+    }
     "/admin/refunds/$refundId": {
       id: "/admin/refunds/$refundId"
       path: "/$refundId"
       fullPath: "/admin/refunds/$refundId"
       preLoaderRoute: typeof AdminRefundsRefundIdRouteImport
       parentRoute: typeof AdminRefundsRoute
+    }
+    "/admin/subscriptions/": {
+      id: "/admin/subscriptions/"
+      path: "/"
+      fullPath: "/admin/subscriptions/"
+      preLoaderRoute: typeof AdminSubscriptionsIndexRouteImport
+      parentRoute: typeof AdminSubscriptionsRoute
     }
     "/admin/subscriptions/$subscriptionId": {
       id: "/admin/subscriptions/$subscriptionId"
@@ -755,6 +799,13 @@ declare module "@tanstack/react-router" {
       fullPath: "/admin/users/$userId"
       preLoaderRoute: typeof AdminUsersUserIdRouteImport
       parentRoute: typeof AdminUsersRoute
+    }
+    "/admin/webhook-logs/": {
+      id: "/admin/webhook-logs/"
+      path: "/"
+      fullPath: "/admin/webhook-logs/"
+      preLoaderRoute: typeof AdminWebhookLogsIndexRouteImport
+      parentRoute: typeof AdminWebhookLogsRoute
     }
     "/admin/webhook-logs/$webhookLogId": {
       id: "/admin/webhook-logs/$webhookLogId"
@@ -922,10 +973,12 @@ const AdminPlansRouteWithChildren = AdminPlansRoute._addFileChildren(
 
 interface AdminRefundsRouteChildren {
   AdminRefundsRefundIdRoute: typeof AdminRefundsRefundIdRoute
+  AdminRefundsIndexRoute: typeof AdminRefundsIndexRoute
 }
 
 const AdminRefundsRouteChildren: AdminRefundsRouteChildren = {
   AdminRefundsRefundIdRoute: AdminRefundsRefundIdRoute,
+  AdminRefundsIndexRoute: AdminRefundsIndexRoute,
 }
 
 const AdminRefundsRouteWithChildren = AdminRefundsRoute._addFileChildren(
@@ -934,10 +987,12 @@ const AdminRefundsRouteWithChildren = AdminRefundsRoute._addFileChildren(
 
 interface AdminSubscriptionsRouteChildren {
   AdminSubscriptionsSubscriptionIdRoute: typeof AdminSubscriptionsSubscriptionIdRoute
+  AdminSubscriptionsIndexRoute: typeof AdminSubscriptionsIndexRoute
 }
 
 const AdminSubscriptionsRouteChildren: AdminSubscriptionsRouteChildren = {
   AdminSubscriptionsSubscriptionIdRoute: AdminSubscriptionsSubscriptionIdRoute,
+  AdminSubscriptionsIndexRoute: AdminSubscriptionsIndexRoute,
 }
 
 const AdminSubscriptionsRouteWithChildren =
@@ -959,10 +1014,12 @@ const AdminUsersRouteWithChildren = AdminUsersRoute._addFileChildren(
 
 interface AdminWebhookLogsRouteChildren {
   AdminWebhookLogsWebhookLogIdRoute: typeof AdminWebhookLogsWebhookLogIdRoute
+  AdminWebhookLogsIndexRoute: typeof AdminWebhookLogsIndexRoute
 }
 
 const AdminWebhookLogsRouteChildren: AdminWebhookLogsRouteChildren = {
   AdminWebhookLogsWebhookLogIdRoute: AdminWebhookLogsWebhookLogIdRoute,
+  AdminWebhookLogsIndexRoute: AdminWebhookLogsIndexRoute,
 }
 
 const AdminWebhookLogsRouteWithChildren =
