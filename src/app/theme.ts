@@ -222,8 +222,9 @@ export const theme = createTheme({
     // ── Misc ─────────────────────────────────────────────────────────────────
     Divider: {
       styles: {
-        // Scheme-aware hairline — gray-2 is near-white and disappears in dark mode.
-        root: { borderColor: "var(--mantine-color-default-border)" },
+        root: {
+          "--divider-color": "light-dark(rgb(30 36 51 / 8%), rgb(255 255 255 / 8%))",
+        } as React.CSSProperties,
       },
     },
     Anchor: {
