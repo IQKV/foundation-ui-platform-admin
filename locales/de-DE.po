@@ -25,7 +25,7 @@ msgstr "(kein Titel)"
 #: src/pages/admin/organizations.$tenantKey.subscriptions.tsx
 #: src/pages/admin/organizations.index.tsx
 #: src/pages/admin/subscriptions.$subscriptionId.tsx
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.index.tsx
 #: src/shared/locales/index.ts
 msgid "{0}"
@@ -57,6 +57,10 @@ msgstr "{subscriptionCount} Abonnement(s)"
 #: src/features/master-venue-admin/ui/venue-fields.tsx
 #: src/features/tenant-venue-admin/ui/venue-fields.tsx
 msgid "0 – 1 quality score set by the ingestion pipeline."
+msgstr ""
+
+#: src/pages/admin/plans.$planCode.tsx
+msgid "0 means no trial."
 msgstr ""
 
 #: src/pages/loading-demo.tsx
@@ -97,10 +101,10 @@ msgstr "Aktion erforderlich"
 #: src/pages/admin/-organization-tenant-panels.tsx
 #: src/pages/admin/organizations.$tenantKey.refunds.tsx
 #: src/pages/admin/organizations.$tenantKey.subscriptions.tsx
-#: src/pages/admin/refunds.tsx
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/refunds.index.tsx
+#: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.index.tsx
-#: src/pages/admin/webhook-logs.tsx
+#: src/pages/admin/webhook-logs.index.tsx
 msgid "Actions"
 msgstr "Aktionen"
 
@@ -108,7 +112,7 @@ msgstr "Aktionen"
 #: src/features/edit-user/model/types.ts
 #: src/pages/admin/plans.$planCode.tsx
 #: src/pages/admin/plans.index.tsx
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.$userId.tsx
 #: src/shared/ui/tenant-status-badge/tenant-status-badge.tsx
 #: src/shared/ui/user-status-badge/user-status-badge.tsx
@@ -227,7 +231,7 @@ msgstr "Alle Rückerstattungen"
 #: src/pages/admin/invitations.index.tsx
 #: src/pages/admin/organizations.$tenantKey.subscriptions.tsx
 #: src/pages/admin/organizations.index.tsx
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.index.tsx
 msgid "All statuses"
 msgstr "Alle Status"
@@ -252,7 +256,7 @@ msgstr ""
 
 #: src/pages/admin/organizations.$tenantKey.refunds.tsx
 #: src/pages/admin/refunds.$refundId.tsx
-#: src/pages/admin/refunds.tsx
+#: src/pages/admin/refunds.index.tsx
 msgid "Amount"
 msgstr "Betrag"
 
@@ -298,7 +302,7 @@ msgid "Archived"
 msgstr "Archiviert"
 
 #. placeholder {0}: subscription.tenantKey
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Are you sure you want to cancel the subscription for <0>{0}</0>?"
 msgstr "Möchten Sie das Abonnement für <0>{0}</0> wirklich kündigen?"
 
@@ -321,7 +325,7 @@ msgid "Are you sure you want to delete <0>{enTitle}</0>? This action cannot be u
 msgstr "Möchten Sie <0>{enTitle}</0> wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden."
 
 #. placeholder {0}: subscription.tenantKey
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Are you sure you want to pause the subscription for <0>{0}</0>?"
 msgstr "Möchten Sie das Abonnement für <0>{0}</0> wirklich pausieren?"
 
@@ -388,7 +392,7 @@ msgstr "Berechtigungen"
 msgid "Authority"
 msgstr "Berechtigung"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Auto-Renew"
 msgstr "Automatische Verlängerung"
 
@@ -491,7 +495,7 @@ msgstr "Abrechnungseinstellungen"
 #: src/pages/admin/-organization-tenant-panels.tsx
 #: src/pages/admin/cms-pages.$tenantKey.create.tsx
 #: src/pages/admin/subscriptions.$subscriptionId.tsx
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.$userId.tsx
 #: src/pages/admin/venues.$tenantKey.$venueId.tsx
 msgid "Cancel"
@@ -501,15 +505,15 @@ msgstr "Abbrechen"
 msgid "Cancel at period end"
 msgstr "Am Ende des Zeitraums kündigen"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Cancel Immediately"
 msgstr "Sofort kündigen"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Cancel Subscription"
 msgstr "Abonnement kündigen"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Canceling"
 msgstr "Wird gekündigt"
 
@@ -570,7 +574,7 @@ msgstr ""
 #: src/pages/admin/invitations.index.tsx
 #: src/pages/admin/organizations.index.tsx
 #: src/pages/admin/plans.index.tsx
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.index.tsx
 msgid "Clear"
 msgstr "Zurücksetzen"
@@ -592,7 +596,7 @@ msgstr "Alle löschen"
 #: src/pages/admin/master-venue.index.tsx
 #: src/pages/admin/organizations.index.tsx
 #: src/pages/admin/plans.index.tsx
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.index.tsx
 #: src/pages/admin/venues.index.tsx
 msgid "Clear filters"
@@ -781,7 +785,7 @@ msgstr "Rückerstattungsdetails konnten nicht abgerufen werden."
 msgid "Could not fetch refunds for this organization."
 msgstr "Rückerstattungen für diese Organisation konnten nicht abgerufen werden."
 
-#: src/pages/admin/refunds.tsx
+#: src/pages/admin/refunds.index.tsx
 msgid "Could not fetch refunds from the API."
 msgstr "Rückerstattungen konnten nicht von der API abgerufen werden."
 
@@ -793,7 +797,7 @@ msgstr "Abonnementdetails konnten nicht abgerufen werden."
 msgid "Could not fetch subscriptions for this organization."
 msgstr "Abonnements für diese Organisation konnten nicht abgerufen werden."
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Could not fetch subscriptions from the API."
 msgstr "Abonnements konnten nicht von der API abgerufen werden."
 
@@ -817,7 +821,7 @@ msgstr ""
 msgid "Could not fetch webhook log details."
 msgstr "Webhook-Protokolldetails konnten nicht abgerufen werden."
 
-#: src/pages/admin/webhook-logs.tsx
+#: src/pages/admin/webhook-logs.index.tsx
 msgid "Could not fetch webhook logs from the API."
 msgstr "Webhook-Protokolle konnten nicht von der API abgerufen werden."
 
@@ -885,7 +889,7 @@ msgstr ""
 #: src/pages/admin/organizations.$tenantKey.tsx
 #: src/pages/admin/organizations.index.tsx
 #: src/pages/admin/plans.$planCode.tsx
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/venues.$tenantKey.$venueId.tsx
 #: src/pages/admin/venues.index.tsx
 msgid "Created"
@@ -1045,6 +1049,10 @@ msgstr "Demo Ladeüberlagerung (2 Sek.)"
 #: src/pages/loading-demo.tsx
 msgid "Demo Progress Bar"
 msgstr "Demo Fortschrittsbalken"
+
+#: src/pages/admin/plans.$planCode.tsx
+msgid "Description"
+msgstr ""
 
 #: src/pages/admin/master-venue.$venueId.tsx
 #: src/pages/admin/venues.$tenantKey.$venueId.tsx
@@ -1216,7 +1224,7 @@ msgstr "Entitäts-ID"
 msgid "Entity Type"
 msgstr "Entitätstyp"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.$userId.tsx
 msgid "Error"
 msgstr "Fehler"
@@ -1234,7 +1242,7 @@ msgid "Event Payload"
 msgstr "Ereignis-Nutzdaten"
 
 #: src/pages/admin/webhook-logs.$webhookLogId.tsx
-#: src/pages/admin/webhook-logs.tsx
+#: src/pages/admin/webhook-logs.index.tsx
 msgid "Event Type"
 msgstr "Ereignistyp"
 
@@ -1264,12 +1272,12 @@ msgid "External customer id is required"
 msgstr "Externe Kunden-ID ist erforderlich"
 
 #: src/pages/admin/webhook-logs.$webhookLogId.tsx
-#: src/pages/admin/webhook-logs.tsx
+#: src/pages/admin/webhook-logs.index.tsx
 msgid "External Event ID"
 msgstr "Externe Ereignis-ID"
 
 #: src/pages/admin/organizations.$tenantKey.refunds.tsx
-#: src/pages/admin/refunds.tsx
+#: src/pages/admin/refunds.index.tsx
 #: src/pages/admin/subscriptions.$subscriptionId.tsx
 msgid "External ID"
 msgstr "Externe ID"
@@ -1277,6 +1285,14 @@ msgstr "Externe ID"
 #: src/pages/admin/refunds.$refundId.tsx
 msgid "External Payment ID"
 msgstr "Externe Zahlungs-ID"
+
+#: src/pages/admin/plans.$planCode.tsx
+msgid "External price ID"
+msgstr ""
+
+#: src/pages/admin/plans.$planCode.tsx
+msgid "External product ID"
+msgstr ""
 
 #: src/pages/admin/refunds.$refundId.tsx
 msgid "External Refund ID"
@@ -1288,7 +1304,7 @@ msgstr "Externe Rückerstattungs-ID"
 msgid "Failed"
 msgstr "Fehlgeschlagen"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Failed to cancel subscription"
 msgstr "Abonnement konnte nicht gekündigt werden"
 
@@ -1375,7 +1391,7 @@ msgid "Failed to load refund"
 msgstr "Rückerstattung konnte nicht geladen werden"
 
 #: src/pages/admin/organizations.$tenantKey.refunds.tsx
-#: src/pages/admin/refunds.tsx
+#: src/pages/admin/refunds.index.tsx
 msgid "Failed to load refunds"
 msgstr "Rückerstattungen konnten nicht geladen werden"
 
@@ -1392,7 +1408,7 @@ msgid "Failed to load subscription breakdown"
 msgstr "Abonnementaufschlüsselung konnte nicht geladen werden"
 
 #: src/pages/admin/organizations.$tenantKey.subscriptions.tsx
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Failed to load subscriptions"
 msgstr "Abonnements konnten nicht geladen werden"
 
@@ -1420,15 +1436,15 @@ msgstr ""
 msgid "Failed to load webhook log"
 msgstr "Webhook-Protokoll konnte nicht geladen werden"
 
-#: src/pages/admin/webhook-logs.tsx
+#: src/pages/admin/webhook-logs.index.tsx
 msgid "Failed to load webhook logs"
 msgstr "Webhook-Protokolle konnten nicht geladen werden"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Failed to pause subscription"
 msgstr "Abonnement konnte nicht pausiert werden"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Failed to reactivate subscription"
 msgstr "Abonnement konnte nicht reaktiviert werden"
 
@@ -1436,7 +1452,7 @@ msgstr "Abonnement konnte nicht reaktiviert werden"
 msgid "Failed to unmerge identity"
 msgstr "Identität konnte nicht getrennt werden"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Failed to update subscription"
 msgstr "Abonnement konnte nicht aktualisiert werden"
 
@@ -1467,8 +1483,8 @@ msgid "Filter by action…"
 msgstr "Nach Aktion filtern…"
 
 #: src/pages/admin/audit-logs.tsx
-#: src/pages/admin/refunds.tsx
-#: src/pages/admin/webhook-logs.tsx
+#: src/pages/admin/refunds.index.tsx
+#: src/pages/admin/webhook-logs.index.tsx
 msgid "Filter by tenant key…"
 msgstr "Nach Mandantenschlüssel filtern…"
 
@@ -1487,6 +1503,10 @@ msgstr "Vorname"
 msgid "First name is required"
 msgstr "Vorname ist erforderlich"
 
+#: src/pages/admin/plans.$planCode.tsx
+msgid "Flat"
+msgstr ""
+
 #: src/pages/loading-demo.tsx
 msgid "Full-screen centered loader shown on first app load (while locale initializes)."
 msgstr "Vollbild-zentrierter Ladeindikator beim ersten App-Start (während die Sprache initialisiert wird)."
@@ -1494,6 +1514,10 @@ msgstr "Vollbild-zentrierter Ladeindikator beim ersten App-Start (während die S
 #: src/shared/ui/auth-layout/auth-layout.tsx
 #~ msgid "fully in your hands."
 #~ msgstr "vollständig in Ihren Händen."
+
+#: src/pages/admin/plans.$planCode.tsx
+msgid "Gateway type"
+msgstr ""
 
 #: src/pages/404.tsx
 #: src/pages/500.tsx
@@ -1548,15 +1572,15 @@ msgstr "Hierarchie"
 #: src/pages/admin/plans.$planCode.tsx
 #: src/pages/admin/plans.index.tsx
 #: src/pages/admin/refunds.$refundId.tsx
-#: src/pages/admin/refunds.tsx
+#: src/pages/admin/refunds.index.tsx
 #: src/pages/admin/subscriptions.$subscriptionId.tsx
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.$userId.tsx
 #: src/pages/admin/users.index.tsx
 #: src/pages/admin/venues.$tenantKey.$venueId.tsx
 #: src/pages/admin/venues.index.tsx
 #: src/pages/admin/webhook-logs.$webhookLogId.tsx
-#: src/pages/admin/webhook-logs.tsx
+#: src/pages/admin/webhook-logs.index.tsx
 msgid "Home"
 msgstr "Startseite"
 
@@ -1677,7 +1701,7 @@ msgstr "Beigetreten"
 msgid "Joined Organizations"
 msgstr "Mitglied in Organisationen"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Keep Subscription"
 msgstr "Abonnement behalten"
 
@@ -1717,7 +1741,7 @@ msgstr "Nachname ist erforderlich"
 #: src/pages/admin/-organization-tenant-panels.tsx
 #: src/pages/admin/account.tsx
 #: src/pages/admin/organizations.index.tsx
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.$userId.tsx
 #: src/pages/admin/users.index.tsx
 msgid "Last updated"
@@ -1833,7 +1857,7 @@ msgstr "Benutzer verwalten"
 msgid "Managed by the ingestion worker — edit with care."
 msgstr ""
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Management"
 msgstr "Verwaltung"
 
@@ -1915,6 +1939,10 @@ msgstr ""
 #: src/features/master-venue-admin/ui/venue-metadata-sections.tsx
 #~ msgid "Metadata is not valid JSON — section editing is disabled. Use the raw editor below."
 #~ msgstr ""
+
+#: src/pages/admin/plans.$planCode.tsx
+msgid "Metered"
+msgstr ""
 
 #: src/pages/admin/master-venue.index.tsx
 msgid "Missing"
@@ -2149,7 +2177,7 @@ msgstr "Keine Abonnementdaten verfügbar"
 msgid "No subscriptions"
 msgstr "Keine Abonnements"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "No subscriptions found"
 msgstr "Keine Abonnements gefunden"
 
@@ -2157,7 +2185,7 @@ msgstr "Keine Abonnements gefunden"
 msgid "No subscriptions found for this organization."
 msgstr "Keine Abonnements für diese Organisation gefunden."
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "No subscriptions match the current filters"
 msgstr "Keine Abonnements entsprechen den aktuellen Filtern"
 
@@ -2213,7 +2241,7 @@ msgstr "Benachrichtigungen{0}"
 
 #: src/pages/admin/organizations.$tenantKey.refunds.tsx
 #: src/pages/admin/refunds.$refundId.tsx
-#: src/pages/admin/refunds.tsx
+#: src/pages/admin/refunds.index.tsx
 msgid "Occurred At"
 msgstr "Aufgetreten am"
 
@@ -2394,11 +2422,11 @@ msgstr "Passwörter stimmen nicht überein"
 msgid "Past-Due Subscriptions"
 msgstr "Überfällige Abonnements"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Pause"
 msgstr "Pausieren"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Pause Subscription"
 msgstr "Abonnement pausieren"
 
@@ -2425,13 +2453,17 @@ msgstr "Ausstehende Einladungen"
 msgid "Pending invitations can be revoked. The invitee will no longer be able to accept this link."
 msgstr "Ausstehende Einladungen können widerrufen werden. Der Eingeladene kann den Link dann nicht mehr akzeptieren."
 
+#: src/pages/admin/plans.$planCode.tsx
+msgid "Per seat"
+msgstr ""
+
 #: src/pages/admin/plans.index.tsx
 #: src/widgets/dashboard-tenant-signup-chart/ui/tenant-signup-chart.tsx
 msgid "Period"
 msgstr "Zeitraum"
 
 #: src/pages/admin/organizations.$tenantKey.subscriptions.tsx
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Period End"
 msgstr "Zeitraumende"
 
@@ -2446,7 +2478,7 @@ msgstr "Datum und Uhrzeit auswählen"
 
 #: src/pages/admin/organizations.$tenantKey.subscriptions.tsx
 #: src/pages/admin/plans.$planCode.tsx
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Plan"
 msgstr "Tarif"
 
@@ -2473,10 +2505,10 @@ msgstr "Tarife"
 #: src/pages/admin/invitations.index.tsx
 #: src/pages/admin/organizations.index.tsx
 #: src/pages/admin/plans.index.tsx
-#: src/pages/admin/refunds.tsx
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/refunds.index.tsx
+#: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.index.tsx
-#: src/pages/admin/webhook-logs.tsx
+#: src/pages/admin/webhook-logs.index.tsx
 msgid "Platform"
 msgstr "Plattform"
 
@@ -2547,13 +2579,21 @@ msgstr "Preis (Kleineinheiten)"
 msgid "Prices: {0}"
 msgstr "Preise: {0}"
 
+#: src/pages/admin/plans.index.tsx
+msgid "Pricing"
+msgstr ""
+
+#: src/pages/admin/plans.$planCode.tsx
+msgid "Pricing model"
+msgstr ""
+
 #: src/features/master-venue-semantic-search/ui/MasterVenueSemanticSearchWidget.tsx
 #: src/features/tenant-venue-semantic-search/ui/TenantVenueSemanticSearchWidget.tsx
 msgid "Pro tip: You can search by vibe, amenities, capacity, or specific location details."
 msgstr ""
 
 #: src/pages/admin/webhook-logs.$webhookLogId.tsx
-#: src/pages/admin/webhook-logs.tsx
+#: src/pages/admin/webhook-logs.index.tsx
 msgid "Processed At"
 msgstr "Verarbeitet am"
 
@@ -2618,16 +2658,16 @@ msgstr ""
 #~ msgid "Raw JSON metadata."
 #~ msgstr ""
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Reactivate"
 msgstr "Reaktivieren"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Reactivate Subscription"
 msgstr "Abonnement reaktivieren"
 
 #. placeholder {0}: subscription.tenantKey
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Reactivate the subscription for <0>{0}</0>?"
 msgstr "Das Abonnement für <0>{0}</0> reaktivieren?"
 
@@ -2647,7 +2687,7 @@ msgid "Reason (optional)"
 msgstr "Grund (optional)"
 
 #: src/pages/admin/webhook-logs.$webhookLogId.tsx
-#: src/pages/admin/webhook-logs.tsx
+#: src/pages/admin/webhook-logs.index.tsx
 msgid "Received At"
 msgstr "Empfangen am"
 
@@ -2677,7 +2717,7 @@ msgstr ""
 #: src/pages/admin/organizations.index.tsx
 #: src/pages/admin/plans.$planCode.tsx
 #: src/pages/admin/plans.index.tsx
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.$userId.tsx
 #: src/pages/admin/users.index.tsx
 #: src/pages/admin/venues.$tenantKey.$venueId.tsx
@@ -2696,7 +2736,7 @@ msgstr "Rückerstattungs-ID"
 #: src/pages/admin/organizations.$tenantKey.refunds.tsx
 #: src/pages/admin/organizations.$tenantKey.tsx
 #: src/pages/admin/refunds.$refundId.tsx
-#: src/pages/admin/refunds.tsx
+#: src/pages/admin/refunds.index.tsx
 #: src/shared/ui/admin-layout/nav-config.tsx
 msgid "Refunds"
 msgstr "Rückerstattungen"
@@ -2744,15 +2784,15 @@ msgstr "Zugang wiederherstellen"
 #: src/pages/admin/plans.$planCode.tsx
 #: src/pages/admin/plans.index.tsx
 #: src/pages/admin/refunds.$refundId.tsx
-#: src/pages/admin/refunds.tsx
+#: src/pages/admin/refunds.index.tsx
 #: src/pages/admin/subscriptions.$subscriptionId.tsx
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.$userId.tsx
 #: src/pages/admin/users.index.tsx
 #: src/pages/admin/venues.$tenantKey.$venueId.tsx
 #: src/pages/admin/venues.index.tsx
 #: src/pages/admin/webhook-logs.$webhookLogId.tsx
-#: src/pages/admin/webhook-logs.tsx
+#: src/pages/admin/webhook-logs.index.tsx
 msgid "Retry"
 msgstr "Erneut versuchen"
 
@@ -2826,11 +2866,11 @@ msgstr "Nach Name oder E-Mail suchen…"
 msgid "Search by name or key…"
 msgstr "Nach Name oder Schlüssel suchen…"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Search by tenant or plan…"
 msgstr "Nach Mandant oder Tarif suchen…"
 
-#: src/pages/admin/webhook-logs.tsx
+#: src/pages/admin/webhook-logs.index.tsx
 msgid "Search event type or ID…"
 msgstr "Ereignistyp oder ID suchen…"
 
@@ -2926,7 +2966,7 @@ msgid "Server Error"
 msgstr "Serverfehler"
 
 #. placeholder {0}: subscription.tenantKey
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Set new quantity for <0>{0}</0>:"
 msgstr "Neue Menge für <0>{0}</0> festlegen:"
 
@@ -2966,7 +3006,7 @@ msgid "Showing {0}–{1} of {totalElements} members"
 msgstr "{0}–{1} von {totalElements} Mitgliedern angezeigt"
 
 #: src/pages/admin/organizations.$tenantKey.refunds.tsx
-#: src/pages/admin/refunds.tsx
+#: src/pages/admin/refunds.index.tsx
 msgid "Showing {rangeStart} – {rangeEnd} of {totalElements} refunds"
 msgstr "{rangeStart} – {rangeEnd} von {totalElements} Rückerstattungen angezeigt"
 
@@ -2974,7 +3014,7 @@ msgstr "{rangeStart} – {rangeEnd} von {totalElements} Rückerstattungen angeze
 msgid "Showing {rangeStart} – {rangeEnd} of {totalElements} subscriptions"
 msgstr "{rangeStart} – {rangeEnd} von {totalElements} Abonnements angezeigt"
 
-#: src/pages/admin/webhook-logs.tsx
+#: src/pages/admin/webhook-logs.index.tsx
 msgid "Showing {rangeStart} – {rangeEnd} of {totalElements} webhook logs"
 msgstr "{rangeStart} – {rangeEnd} von {totalElements} Webhook-Protokollen angezeigt"
 
@@ -3003,7 +3043,7 @@ msgstr "{rangeStart}–{rangeEnd} von {totalElements} Organisationen angezeigt"
 msgid "Showing {rangeStart}–{rangeEnd} of {totalElements} plans"
 msgstr "{rangeStart}–{rangeEnd} von {totalElements} Tarifen angezeigt"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Showing {rangeStart}–{rangeEnd} of {totalElements} subscriptions"
 msgstr "{rangeStart}–{rangeEnd} von {totalElements} Abonnements angezeigt"
 
@@ -3109,12 +3149,12 @@ msgstr "Start"
 #: src/pages/admin/organizations.index.tsx
 #: src/pages/admin/plans.index.tsx
 #: src/pages/admin/refunds.$refundId.tsx
-#: src/pages/admin/refunds.tsx
+#: src/pages/admin/refunds.index.tsx
 #: src/pages/admin/subscriptions.$subscriptionId.tsx
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.index.tsx
 #: src/pages/admin/webhook-logs.$webhookLogId.tsx
-#: src/pages/admin/webhook-logs.tsx
+#: src/pages/admin/webhook-logs.index.tsx
 msgid "Status"
 msgstr "Status"
 
@@ -3143,7 +3183,7 @@ msgstr "Abonnement"
 msgid "Subscription Breakdown"
 msgstr "Abonnementaufschlüsselung"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Subscription cancellation processed"
 msgstr "Abonnementkündigung verarbeitet"
 
@@ -3151,15 +3191,15 @@ msgstr "Abonnementkündigung verarbeitet"
 msgid "Subscription ID"
 msgstr "Abonnement-ID"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Subscription paused"
 msgstr "Abonnement pausiert"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Subscription reactivated"
 msgstr "Abonnement reaktiviert"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Subscription updated"
 msgstr "Abonnement aktualisiert"
 
@@ -3167,12 +3207,12 @@ msgstr "Abonnement aktualisiert"
 #: src/pages/admin/organizations.$tenantKey.subscriptions.tsx
 #: src/pages/admin/organizations.$tenantKey.tsx
 #: src/pages/admin/subscriptions.$subscriptionId.tsx
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 #: src/shared/ui/admin-layout/nav-config.tsx
 msgid "Subscriptions"
 msgstr "Abonnements"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.$userId.tsx
 msgid "Success"
 msgstr "Erfolgreich"
@@ -3232,9 +3272,9 @@ msgstr "Vorlage"
 #: src/pages/admin/cms-pages.$tenantKey.create.tsx
 #: src/pages/admin/invitations.index.tsx
 #: src/pages/admin/plans.$planCode.tsx
-#: src/pages/admin/refunds.tsx
-#: src/pages/admin/subscriptions.tsx
-#: src/pages/admin/webhook-logs.tsx
+#: src/pages/admin/refunds.index.tsx
+#: src/pages/admin/subscriptions.index.tsx
+#: src/pages/admin/webhook-logs.index.tsx
 msgid "Tenant"
 msgstr "Mandant"
 
@@ -3363,9 +3403,17 @@ msgstr "Gesamtbenutzer"
 msgid "Translations"
 msgstr "Übersetzungen"
 
+#: src/pages/admin/plans.index.tsx
+msgid "Trial days"
+msgstr ""
+
 #: src/pages/admin/subscriptions.$subscriptionId.tsx
 msgid "Trial End"
 msgstr "Testphase-Ende"
+
+#: src/pages/admin/plans.$planCode.tsx
+msgid "Trial period (days)"
+msgstr ""
 
 #: src/pages/admin/subscriptions.$subscriptionId.tsx
 msgid "Trial Start"
@@ -3439,15 +3487,15 @@ msgstr "Nicht bestätigt"
 msgid "up to {max} guests"
 msgstr ""
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Update"
 msgstr "Aktualisieren"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Update Quantity"
 msgstr "Menge aktualisieren"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Update Subscription Quantity"
 msgstr "Abonnementmenge aktualisieren"
 
@@ -3558,9 +3606,9 @@ msgstr "Alle Prüfprotokolle anzeigen"
 #: src/pages/admin/audit-logs.tsx
 #: src/pages/admin/organizations.$tenantKey.refunds.tsx
 #: src/pages/admin/organizations.$tenantKey.subscriptions.tsx
-#: src/pages/admin/refunds.tsx
-#: src/pages/admin/subscriptions.tsx
-#: src/pages/admin/webhook-logs.tsx
+#: src/pages/admin/refunds.index.tsx
+#: src/pages/admin/subscriptions.index.tsx
+#: src/pages/admin/webhook-logs.index.tsx
 msgid "View details"
 msgstr "Details anzeigen"
 
@@ -3606,7 +3654,7 @@ msgid "Webhook Log"
 msgstr "Webhook-Protokoll"
 
 #: src/pages/admin/webhook-logs.$webhookLogId.tsx
-#: src/pages/admin/webhook-logs.tsx
+#: src/pages/admin/webhook-logs.index.tsx
 #: src/shared/ui/admin-layout/nav-config.tsx
 msgid "Webhook Logs"
 msgstr "Webhook-Protokolle"

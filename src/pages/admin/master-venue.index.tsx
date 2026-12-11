@@ -809,11 +809,7 @@ function AdminMasterCatalogPage() {
                 <Trans>New venue</Trans>
               </Button>
               <Menu.Target>
-                <Button
-                  size="sm"
-                  px="xs"
-                  aria-label={t`More options`}
-                >
+                <Button size="sm" px="xs" aria-label={t`More options`}>
                   <IconChevronDown size={14} />
                 </Button>
               </Menu.Target>

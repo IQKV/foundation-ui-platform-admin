@@ -712,12 +712,7 @@ function AdminTenantVenuesPage() {
                 <Trans>New venue</Trans>
               </Button>
               <Menu.Target>
-                <Button
-                  size="sm"
-                  px="xs"
-                  disabled={!tenantKey}
-                  aria-label={t`More options`}
-                >
+                <Button size="sm" px="xs" disabled={!tenantKey} aria-label={t`More options`}>
                   <IconChevronDown size={14} />
                 </Button>
               </Menu.Target>

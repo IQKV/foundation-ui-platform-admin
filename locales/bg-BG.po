@@ -25,7 +25,7 @@ msgstr "(без заглавие)"
 #: src/pages/admin/organizations.$tenantKey.subscriptions.tsx
 #: src/pages/admin/organizations.index.tsx
 #: src/pages/admin/subscriptions.$subscriptionId.tsx
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.index.tsx
 #: src/shared/locales/index.ts
 msgid "{0}"
@@ -57,6 +57,10 @@ msgstr "{subscriptionCount} абонамент(а)"
 #: src/features/master-venue-admin/ui/venue-fields.tsx
 #: src/features/tenant-venue-admin/ui/venue-fields.tsx
 msgid "0 – 1 quality score set by the ingestion pipeline."
+msgstr ""
+
+#: src/pages/admin/plans.$planCode.tsx
+msgid "0 means no trial."
 msgstr ""
 
 #: src/pages/loading-demo.tsx
@@ -97,10 +101,10 @@ msgstr "Необходимо е действие"
 #: src/pages/admin/-organization-tenant-panels.tsx
 #: src/pages/admin/organizations.$tenantKey.refunds.tsx
 #: src/pages/admin/organizations.$tenantKey.subscriptions.tsx
-#: src/pages/admin/refunds.tsx
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/refunds.index.tsx
+#: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.index.tsx
-#: src/pages/admin/webhook-logs.tsx
+#: src/pages/admin/webhook-logs.index.tsx
 msgid "Actions"
 msgstr "Действия"
 
@@ -108,7 +112,7 @@ msgstr "Действия"
 #: src/features/edit-user/model/types.ts
 #: src/pages/admin/plans.$planCode.tsx
 #: src/pages/admin/plans.index.tsx
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.$userId.tsx
 #: src/shared/ui/tenant-status-badge/tenant-status-badge.tsx
 #: src/shared/ui/user-status-badge/user-status-badge.tsx
@@ -227,7 +231,7 @@ msgstr "Всички възстановявания"
 #: src/pages/admin/invitations.index.tsx
 #: src/pages/admin/organizations.$tenantKey.subscriptions.tsx
 #: src/pages/admin/organizations.index.tsx
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.index.tsx
 msgid "All statuses"
 msgstr "Всички статуси"
@@ -252,7 +256,7 @@ msgstr ""
 
 #: src/pages/admin/organizations.$tenantKey.refunds.tsx
 #: src/pages/admin/refunds.$refundId.tsx
-#: src/pages/admin/refunds.tsx
+#: src/pages/admin/refunds.index.tsx
 msgid "Amount"
 msgstr "Сума"
 
@@ -298,7 +302,7 @@ msgid "Archived"
 msgstr "Архивирано"
 
 #. placeholder {0}: subscription.tenantKey
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Are you sure you want to cancel the subscription for <0>{0}</0>?"
 msgstr "Сигурни ли сте, че искате да отмените абонамента за <0>{0}</0>?"
 
@@ -321,7 +325,7 @@ msgid "Are you sure you want to delete <0>{enTitle}</0>? This action cannot be u
 msgstr "Сигурни ли сте, че искате да изтриете <0>{enTitle}</0>? Това действие не може да се отмени."
 
 #. placeholder {0}: subscription.tenantKey
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Are you sure you want to pause the subscription for <0>{0}</0>?"
 msgstr "Сигурни ли сте, че искате да поставите на пауза абонамента за <0>{0}</0>?"
 
@@ -388,7 +392,7 @@ msgstr "Права"
 msgid "Authority"
 msgstr "Право"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Auto-Renew"
 msgstr "Автоподновяване"
 
@@ -491,7 +495,7 @@ msgstr "Настройки за фактуриране"
 #: src/pages/admin/-organization-tenant-panels.tsx
 #: src/pages/admin/cms-pages.$tenantKey.create.tsx
 #: src/pages/admin/subscriptions.$subscriptionId.tsx
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.$userId.tsx
 #: src/pages/admin/venues.$tenantKey.$venueId.tsx
 msgid "Cancel"
@@ -501,15 +505,15 @@ msgstr "Отказ"
 msgid "Cancel at period end"
 msgstr "Отмяна в края на периода"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Cancel Immediately"
 msgstr "Незабавна отмяна"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Cancel Subscription"
 msgstr "Отмяна на абонамент"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Canceling"
 msgstr "Отменя се"
 
@@ -570,7 +574,7 @@ msgstr ""
 #: src/pages/admin/invitations.index.tsx
 #: src/pages/admin/organizations.index.tsx
 #: src/pages/admin/plans.index.tsx
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.index.tsx
 msgid "Clear"
 msgstr "Изчисти"
@@ -592,7 +596,7 @@ msgstr "Изчисти всички"
 #: src/pages/admin/master-venue.index.tsx
 #: src/pages/admin/organizations.index.tsx
 #: src/pages/admin/plans.index.tsx
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.index.tsx
 #: src/pages/admin/venues.index.tsx
 msgid "Clear filters"
@@ -781,7 +785,7 @@ msgstr "Не може да се извлекат детайлите на въз�
 msgid "Could not fetch refunds for this organization."
 msgstr "Не може да се извлекат възстановяванията за тази организация."
 
-#: src/pages/admin/refunds.tsx
+#: src/pages/admin/refunds.index.tsx
 msgid "Could not fetch refunds from the API."
 msgstr "Не може да се извлекат възстановяванията от API."
 
@@ -793,7 +797,7 @@ msgstr "Не може да се извлекат детайлите на або�
 msgid "Could not fetch subscriptions for this organization."
 msgstr "Не може да се извлекат абонаментите за тази организация."
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Could not fetch subscriptions from the API."
 msgstr "Не може да се извлекат абонаментите от API."
 
@@ -817,7 +821,7 @@ msgstr ""
 msgid "Could not fetch webhook log details."
 msgstr "Не може да се извлекат детайлите на webhook журнала."
 
-#: src/pages/admin/webhook-logs.tsx
+#: src/pages/admin/webhook-logs.index.tsx
 msgid "Could not fetch webhook logs from the API."
 msgstr "Не може да се извлекат webhook журналите от API."
 
@@ -885,7 +889,7 @@ msgstr ""
 #: src/pages/admin/organizations.$tenantKey.tsx
 #: src/pages/admin/organizations.index.tsx
 #: src/pages/admin/plans.$planCode.tsx
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/venues.$tenantKey.$venueId.tsx
 #: src/pages/admin/venues.index.tsx
 msgid "Created"
@@ -1045,6 +1049,10 @@ msgstr "Демо LoadingOverlay (2 сек)"
 #: src/pages/loading-demo.tsx
 msgid "Demo Progress Bar"
 msgstr "Демо лента за напредък"
+
+#: src/pages/admin/plans.$planCode.tsx
+msgid "Description"
+msgstr ""
 
 #: src/pages/admin/master-venue.$venueId.tsx
 #: src/pages/admin/venues.$tenantKey.$venueId.tsx
@@ -1216,7 +1224,7 @@ msgstr "ID на обект"
 msgid "Entity Type"
 msgstr "Тип обект"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.$userId.tsx
 msgid "Error"
 msgstr "Грешка"
@@ -1234,7 +1242,7 @@ msgid "Event Payload"
 msgstr "Полезен товар на събитието"
 
 #: src/pages/admin/webhook-logs.$webhookLogId.tsx
-#: src/pages/admin/webhook-logs.tsx
+#: src/pages/admin/webhook-logs.index.tsx
 msgid "Event Type"
 msgstr "Тип събитие"
 
@@ -1264,12 +1272,12 @@ msgid "External customer id is required"
 msgstr "Външният ID на клиент е задължителен"
 
 #: src/pages/admin/webhook-logs.$webhookLogId.tsx
-#: src/pages/admin/webhook-logs.tsx
+#: src/pages/admin/webhook-logs.index.tsx
 msgid "External Event ID"
 msgstr "Идентификатор на външно събитие"
 
 #: src/pages/admin/organizations.$tenantKey.refunds.tsx
-#: src/pages/admin/refunds.tsx
+#: src/pages/admin/refunds.index.tsx
 #: src/pages/admin/subscriptions.$subscriptionId.tsx
 msgid "External ID"
 msgstr "Външен ID"
@@ -1277,6 +1285,14 @@ msgstr "Външен ID"
 #: src/pages/admin/refunds.$refundId.tsx
 msgid "External Payment ID"
 msgstr "Външен ID на плащане"
+
+#: src/pages/admin/plans.$planCode.tsx
+msgid "External price ID"
+msgstr ""
+
+#: src/pages/admin/plans.$planCode.tsx
+msgid "External product ID"
+msgstr ""
 
 #: src/pages/admin/refunds.$refundId.tsx
 msgid "External Refund ID"
@@ -1288,7 +1304,7 @@ msgstr "Външен ID на възстановяване"
 msgid "Failed"
 msgstr "Неуспешно"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Failed to cancel subscription"
 msgstr "Неуспешна отмяна на абонамент"
 
@@ -1375,7 +1391,7 @@ msgid "Failed to load refund"
 msgstr "Зареждането на възстановяването не успя"
 
 #: src/pages/admin/organizations.$tenantKey.refunds.tsx
-#: src/pages/admin/refunds.tsx
+#: src/pages/admin/refunds.index.tsx
 msgid "Failed to load refunds"
 msgstr "Зареждането на възстановяванията не успя"
 
@@ -1392,7 +1408,7 @@ msgid "Failed to load subscription breakdown"
 msgstr "Зареждането на разбивката на абонамент не успя"
 
 #: src/pages/admin/organizations.$tenantKey.subscriptions.tsx
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Failed to load subscriptions"
 msgstr "Зареждането на абонаментите не успя"
 
@@ -1420,15 +1436,15 @@ msgstr ""
 msgid "Failed to load webhook log"
 msgstr "Зареждането на webhook журнала не успя"
 
-#: src/pages/admin/webhook-logs.tsx
+#: src/pages/admin/webhook-logs.index.tsx
 msgid "Failed to load webhook logs"
 msgstr "Зареждането на webhook журналите не успя"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Failed to pause subscription"
 msgstr "Неуспешно поставяне на абонамент на пауза"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Failed to reactivate subscription"
 msgstr "Неуспешно повторно активиране на абонамент"
 
@@ -1436,7 +1452,7 @@ msgstr "Неуспешно повторно активиране на абона
 msgid "Failed to unmerge identity"
 msgstr "Разделянето на идентичността не успя"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Failed to update subscription"
 msgstr "Неуспешна актуализация на абонамент"
 
@@ -1467,8 +1483,8 @@ msgid "Filter by action…"
 msgstr "Филтрирай по действие…"
 
 #: src/pages/admin/audit-logs.tsx
-#: src/pages/admin/refunds.tsx
-#: src/pages/admin/webhook-logs.tsx
+#: src/pages/admin/refunds.index.tsx
+#: src/pages/admin/webhook-logs.index.tsx
 msgid "Filter by tenant key…"
 msgstr "Филтрирай по ключ на наемател…"
 
@@ -1487,6 +1503,10 @@ msgstr "Собствено име"
 msgid "First name is required"
 msgstr "Собственото ime е задължително"
 
+#: src/pages/admin/plans.$planCode.tsx
+msgid "Flat"
+msgstr ""
+
 #: src/pages/loading-demo.tsx
 msgid "Full-screen centered loader shown on first app load (while locale initializes)."
 msgstr "Цялоекранен центриран индикатор при първото зареждане на приложението (докато локалът се инициализира)."
@@ -1494,6 +1514,10 @@ msgstr "Цялоекранен центриран индикатор при пъ
 #: src/shared/ui/auth-layout/auth-layout.tsx
 #~ msgid "fully in your hands."
 #~ msgstr "изцяло в ръцете ви."
+
+#: src/pages/admin/plans.$planCode.tsx
+msgid "Gateway type"
+msgstr ""
 
 #: src/pages/404.tsx
 #: src/pages/500.tsx
@@ -1548,15 +1572,15 @@ msgstr "Йерархия"
 #: src/pages/admin/plans.$planCode.tsx
 #: src/pages/admin/plans.index.tsx
 #: src/pages/admin/refunds.$refundId.tsx
-#: src/pages/admin/refunds.tsx
+#: src/pages/admin/refunds.index.tsx
 #: src/pages/admin/subscriptions.$subscriptionId.tsx
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.$userId.tsx
 #: src/pages/admin/users.index.tsx
 #: src/pages/admin/venues.$tenantKey.$venueId.tsx
 #: src/pages/admin/venues.index.tsx
 #: src/pages/admin/webhook-logs.$webhookLogId.tsx
-#: src/pages/admin/webhook-logs.tsx
+#: src/pages/admin/webhook-logs.index.tsx
 msgid "Home"
 msgstr "Начало"
 
@@ -1677,7 +1701,7 @@ msgstr "Присъединен"
 msgid "Joined Organizations"
 msgstr "Присъединени организации"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Keep Subscription"
 msgstr "Запази абонамента"
 
@@ -1717,7 +1741,7 @@ msgstr "Фамилното ime е задължително"
 #: src/pages/admin/-organization-tenant-panels.tsx
 #: src/pages/admin/account.tsx
 #: src/pages/admin/organizations.index.tsx
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.$userId.tsx
 #: src/pages/admin/users.index.tsx
 msgid "Last updated"
@@ -1833,7 +1857,7 @@ msgstr "Управление на потребители"
 msgid "Managed by the ingestion worker — edit with care."
 msgstr ""
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Management"
 msgstr "Управление"
 
@@ -1915,6 +1939,10 @@ msgstr ""
 #: src/features/master-venue-admin/ui/venue-metadata-sections.tsx
 #~ msgid "Metadata is not valid JSON — section editing is disabled. Use the raw editor below."
 #~ msgstr ""
+
+#: src/pages/admin/plans.$planCode.tsx
+msgid "Metered"
+msgstr ""
 
 #: src/pages/admin/master-venue.index.tsx
 msgid "Missing"
@@ -2149,7 +2177,7 @@ msgstr "Няма налични данни за абонамент"
 msgid "No subscriptions"
 msgstr "Няма абонаменти"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "No subscriptions found"
 msgstr "Не са намерени абонаменти"
 
@@ -2157,7 +2185,7 @@ msgstr "Не са намерени абонаменти"
 msgid "No subscriptions found for this organization."
 msgstr "Не са намерени абонаменти за тази организация."
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "No subscriptions match the current filters"
 msgstr "Няма абонаменти, съответстващи на текущите филтри"
 
@@ -2213,7 +2241,7 @@ msgstr "Известия{0}"
 
 #: src/pages/admin/organizations.$tenantKey.refunds.tsx
 #: src/pages/admin/refunds.$refundId.tsx
-#: src/pages/admin/refunds.tsx
+#: src/pages/admin/refunds.index.tsx
 msgid "Occurred At"
 msgstr "Настъпило на"
 
@@ -2394,11 +2422,11 @@ msgstr "Паролите не съвпадат"
 msgid "Past-Due Subscriptions"
 msgstr "Просрочени абонаменти"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Pause"
 msgstr "Пауза"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Pause Subscription"
 msgstr "Пауза на абонамент"
 
@@ -2425,13 +2453,17 @@ msgstr "Изчакващи покани"
 msgid "Pending invitations can be revoked. The invitee will no longer be able to accept this link."
 msgstr "Изчакващите покани могат да бъдат отменени. Поканеният вече няма да може да приеме тази връзка."
 
+#: src/pages/admin/plans.$planCode.tsx
+msgid "Per seat"
+msgstr ""
+
 #: src/pages/admin/plans.index.tsx
 #: src/widgets/dashboard-tenant-signup-chart/ui/tenant-signup-chart.tsx
 msgid "Period"
 msgstr "Период"
 
 #: src/pages/admin/organizations.$tenantKey.subscriptions.tsx
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Period End"
 msgstr "Край на периода"
 
@@ -2446,7 +2478,7 @@ msgstr "Изберете дата и час"
 
 #: src/pages/admin/organizations.$tenantKey.subscriptions.tsx
 #: src/pages/admin/plans.$planCode.tsx
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Plan"
 msgstr "План"
 
@@ -2473,10 +2505,10 @@ msgstr "Планове"
 #: src/pages/admin/invitations.index.tsx
 #: src/pages/admin/organizations.index.tsx
 #: src/pages/admin/plans.index.tsx
-#: src/pages/admin/refunds.tsx
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/refunds.index.tsx
+#: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.index.tsx
-#: src/pages/admin/webhook-logs.tsx
+#: src/pages/admin/webhook-logs.index.tsx
 msgid "Platform"
 msgstr "Платформа"
 
@@ -2547,13 +2579,21 @@ msgstr "Цена (малки единици)"
 msgid "Prices: {0}"
 msgstr "Цени: {0}"
 
+#: src/pages/admin/plans.index.tsx
+msgid "Pricing"
+msgstr ""
+
+#: src/pages/admin/plans.$planCode.tsx
+msgid "Pricing model"
+msgstr ""
+
 #: src/features/master-venue-semantic-search/ui/MasterVenueSemanticSearchWidget.tsx
 #: src/features/tenant-venue-semantic-search/ui/TenantVenueSemanticSearchWidget.tsx
 msgid "Pro tip: You can search by vibe, amenities, capacity, or specific location details."
 msgstr ""
 
 #: src/pages/admin/webhook-logs.$webhookLogId.tsx
-#: src/pages/admin/webhook-logs.tsx
+#: src/pages/admin/webhook-logs.index.tsx
 msgid "Processed At"
 msgstr ""
 
@@ -2618,16 +2658,16 @@ msgstr ""
 #~ msgid "Raw JSON metadata."
 #~ msgstr ""
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Reactivate"
 msgstr "Реактивирай"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Reactivate Subscription"
 msgstr "Реактивирай абонамент"
 
 #. placeholder {0}: subscription.tenantKey
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Reactivate the subscription for <0>{0}</0>?"
 msgstr "Реактивиране на абонамента за <0>{0}</0>?"
 
@@ -2647,7 +2687,7 @@ msgid "Reason (optional)"
 msgstr "Причина (по избор)"
 
 #: src/pages/admin/webhook-logs.$webhookLogId.tsx
-#: src/pages/admin/webhook-logs.tsx
+#: src/pages/admin/webhook-logs.index.tsx
 msgid "Received At"
 msgstr "Получено на"
 
@@ -2677,7 +2717,7 @@ msgstr ""
 #: src/pages/admin/organizations.index.tsx
 #: src/pages/admin/plans.$planCode.tsx
 #: src/pages/admin/plans.index.tsx
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.$userId.tsx
 #: src/pages/admin/users.index.tsx
 #: src/pages/admin/venues.$tenantKey.$venueId.tsx
@@ -2696,7 +2736,7 @@ msgstr "ID на възстановяване"
 #: src/pages/admin/organizations.$tenantKey.refunds.tsx
 #: src/pages/admin/organizations.$tenantKey.tsx
 #: src/pages/admin/refunds.$refundId.tsx
-#: src/pages/admin/refunds.tsx
+#: src/pages/admin/refunds.index.tsx
 #: src/shared/ui/admin-layout/nav-config.tsx
 msgid "Refunds"
 msgstr "Възстановявания"
@@ -2744,15 +2784,15 @@ msgstr "Възстанови достъпа"
 #: src/pages/admin/plans.$planCode.tsx
 #: src/pages/admin/plans.index.tsx
 #: src/pages/admin/refunds.$refundId.tsx
-#: src/pages/admin/refunds.tsx
+#: src/pages/admin/refunds.index.tsx
 #: src/pages/admin/subscriptions.$subscriptionId.tsx
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.$userId.tsx
 #: src/pages/admin/users.index.tsx
 #: src/pages/admin/venues.$tenantKey.$venueId.tsx
 #: src/pages/admin/venues.index.tsx
 #: src/pages/admin/webhook-logs.$webhookLogId.tsx
-#: src/pages/admin/webhook-logs.tsx
+#: src/pages/admin/webhook-logs.index.tsx
 msgid "Retry"
 msgstr "Опитай отново"
 
@@ -2826,11 +2866,11 @@ msgstr "Търсете по ime или имейл…"
 msgid "Search by name or key…"
 msgstr "Търсете по ime или ключ…"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Search by tenant or plan…"
 msgstr "Търсете по наемател или план…"
 
-#: src/pages/admin/webhook-logs.tsx
+#: src/pages/admin/webhook-logs.index.tsx
 msgid "Search event type or ID…"
 msgstr "Търсете тип събитие или ID…"
 
@@ -2926,7 +2966,7 @@ msgid "Server Error"
 msgstr "Сървърна грешка"
 
 #. placeholder {0}: subscription.tenantKey
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Set new quantity for <0>{0}</0>:"
 msgstr "Задайте ново количество за <0>{0}</0>:"
 
@@ -2966,7 +3006,7 @@ msgid "Showing {0}–{1} of {totalElements} members"
 msgstr "Показване на {0}–{1} от {totalElements} члена"
 
 #: src/pages/admin/organizations.$tenantKey.refunds.tsx
-#: src/pages/admin/refunds.tsx
+#: src/pages/admin/refunds.index.tsx
 msgid "Showing {rangeStart} – {rangeEnd} of {totalElements} refunds"
 msgstr "Показване на {rangeStart} – {rangeEnd} от {totalElements} възстановявания"
 
@@ -2974,7 +3014,7 @@ msgstr "Показване на {rangeStart} – {rangeEnd} от {totalElements}
 msgid "Showing {rangeStart} – {rangeEnd} of {totalElements} subscriptions"
 msgstr "Показване на {rangeStart} – {rangeEnd} от {totalElements} абонамента"
 
-#: src/pages/admin/webhook-logs.tsx
+#: src/pages/admin/webhook-logs.index.tsx
 msgid "Showing {rangeStart} – {rangeEnd} of {totalElements} webhook logs"
 msgstr "Показване на {rangeStart} – {rangeEnd} от {totalElements} webhook журнала"
 
@@ -3003,7 +3043,7 @@ msgstr "Показване на {rangeStart}–{rangeEnd} от {totalElements} �
 msgid "Showing {rangeStart}–{rangeEnd} of {totalElements} plans"
 msgstr "Показване на {rangeStart}–{rangeEnd} от {totalElements} плана"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Showing {rangeStart}–{rangeEnd} of {totalElements} subscriptions"
 msgstr "Показване на {rangeStart}–{rangeEnd} от {totalElements} абонамента"
 
@@ -3109,12 +3149,12 @@ msgstr "Начало"
 #: src/pages/admin/organizations.index.tsx
 #: src/pages/admin/plans.index.tsx
 #: src/pages/admin/refunds.$refundId.tsx
-#: src/pages/admin/refunds.tsx
+#: src/pages/admin/refunds.index.tsx
 #: src/pages/admin/subscriptions.$subscriptionId.tsx
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.index.tsx
 #: src/pages/admin/webhook-logs.$webhookLogId.tsx
-#: src/pages/admin/webhook-logs.tsx
+#: src/pages/admin/webhook-logs.index.tsx
 msgid "Status"
 msgstr "Статус"
 
@@ -3143,7 +3183,7 @@ msgstr "Абонамент"
 msgid "Subscription Breakdown"
 msgstr "Разбивка на абонаменти"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Subscription cancellation processed"
 msgstr "Отмяната на абонамент е обработена"
 
@@ -3151,15 +3191,15 @@ msgstr "Отмяната на абонамент е обработена"
 msgid "Subscription ID"
 msgstr "ID на абонамент"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Subscription paused"
 msgstr "Абонаментът е поставен на пауза"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Subscription reactivated"
 msgstr "Абонаментът е реактивиран"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Subscription updated"
 msgstr "Абонаментът е актуализиран"
 
@@ -3167,12 +3207,12 @@ msgstr "Абонаментът е актуализиран"
 #: src/pages/admin/organizations.$tenantKey.subscriptions.tsx
 #: src/pages/admin/organizations.$tenantKey.tsx
 #: src/pages/admin/subscriptions.$subscriptionId.tsx
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 #: src/shared/ui/admin-layout/nav-config.tsx
 msgid "Subscriptions"
 msgstr "Абонаменти"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.$userId.tsx
 msgid "Success"
 msgstr "Успех"
@@ -3232,9 +3272,9 @@ msgstr "Шаблон"
 #: src/pages/admin/cms-pages.$tenantKey.create.tsx
 #: src/pages/admin/invitations.index.tsx
 #: src/pages/admin/plans.$planCode.tsx
-#: src/pages/admin/refunds.tsx
-#: src/pages/admin/subscriptions.tsx
-#: src/pages/admin/webhook-logs.tsx
+#: src/pages/admin/refunds.index.tsx
+#: src/pages/admin/subscriptions.index.tsx
+#: src/pages/admin/webhook-logs.index.tsx
 msgid "Tenant"
 msgstr "Наемател"
 
@@ -3363,9 +3403,17 @@ msgstr "Общо потребители"
 msgid "Translations"
 msgstr "Преводи"
 
+#: src/pages/admin/plans.index.tsx
+msgid "Trial days"
+msgstr ""
+
 #: src/pages/admin/subscriptions.$subscriptionId.tsx
 msgid "Trial End"
 msgstr "Край на пробния период"
+
+#: src/pages/admin/plans.$planCode.tsx
+msgid "Trial period (days)"
+msgstr ""
 
 #: src/pages/admin/subscriptions.$subscriptionId.tsx
 msgid "Trial Start"
@@ -3439,15 +3487,15 @@ msgstr "Непотвърден"
 msgid "up to {max} guests"
 msgstr ""
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Update"
 msgstr "Актуализирай"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Update Quantity"
 msgstr "Актуализирай количество"
 
-#: src/pages/admin/subscriptions.tsx
+#: src/pages/admin/subscriptions.index.tsx
 msgid "Update Subscription Quantity"
 msgstr "Актуализирай количество на абонамент"
 
@@ -3558,9 +3606,9 @@ msgstr "Прегледайте всички одиторски регистри"
 #: src/pages/admin/audit-logs.tsx
 #: src/pages/admin/organizations.$tenantKey.refunds.tsx
 #: src/pages/admin/organizations.$tenantKey.subscriptions.tsx
-#: src/pages/admin/refunds.tsx
-#: src/pages/admin/subscriptions.tsx
-#: src/pages/admin/webhook-logs.tsx
+#: src/pages/admin/refunds.index.tsx
+#: src/pages/admin/subscriptions.index.tsx
+#: src/pages/admin/webhook-logs.index.tsx
 msgid "View details"
 msgstr "Вижте детайлите"
 
@@ -3606,7 +3654,7 @@ msgid "Webhook Log"
 msgstr "Webhook журнал"
 
 #: src/pages/admin/webhook-logs.$webhookLogId.tsx
-#: src/pages/admin/webhook-logs.tsx
+#: src/pages/admin/webhook-logs.index.tsx
 #: src/shared/ui/admin-layout/nav-config.tsx
 msgid "Webhook Logs"
 msgstr "Webhook журнали"
