@@ -1,5 +1,11 @@
 import { Group, Burger, Avatar, Menu, UnstyledButton, Stack, Text } from "@mantine/core";
-import { IconLogout, IconUser, IconBell, IconShieldCheck, IconChevronDown } from "@tabler/icons-react";
+import {
+  IconLogout,
+  IconUser,
+  IconBell,
+  IconShieldCheck,
+  IconChevronDown,
+} from "@tabler/icons-react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
