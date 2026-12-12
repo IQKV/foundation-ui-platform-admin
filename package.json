@@ -47,19 +47,6 @@
     "test:wath": "vitest",
     "type-check": "tsc --noEmit"
   },
-  "lint-staged": {
-    "*": [
-      "oxfmt --write"
-    ],
-    "package.json": [
-      "sort-package-json"
-    ]
-  },
-  "config": {
-    "commitizen": {
-      "path": "cz-conventional-changelog"
-    }
-  },
   "dependencies": {
     "@dr.pogodin/react-helmet": "^3.3.3",
     "@hookform/resolvers": "^5.9.2",
@@ -111,7 +98,7 @@
     "jwt-decode": "^4.0.0",
     "lodash": "^4.18.1",
     "lottie-web": "^5.13.0",
-    "lucide-react": "^1.90.0",
+    "lucide-react": "^1.91.0",
     "mantine-datatable": "^9.9.2",
     "miragejs": "^0.1.48",
     "nuqs": "^2.10.3",
@@ -169,7 +156,7 @@
     "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0",
     "oxlint-tsgolint": "^7.0.2009",
-    "postcss": "^8.5.34",
+    "postcss": "^8.5.35",
     "postcss-preset-mantine": "1.18.0",
     "postcss-simple-vars": "^7.0.1",
     "prop-types": "^15.8.1",
@@ -186,6 +173,19 @@
     "vite-plugin-copy": "^0.1.6",
     "vite-plugin-remove-console": "^2.2.0",
     "vitest": "5.0.5"
+  },
+  "lint-staged": {
+    "*": [
+      "oxfmt --write"
+    ],
+    "package.json": [
+      "sort-package-json"
+    ]
+  },
+  "config": {
+    "commitizen": {
+      "path": "cz-conventional-changelog"
+    }
   },
   "packageManager": "pnpm@10.33.2",
   "msw": {
