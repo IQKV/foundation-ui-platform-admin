@@ -27,6 +27,7 @@ import {
   IconSearch,
   IconRefresh,
   IconEdit,
+  IconBuilding,
 } from "@tabler/icons-react";
 import dayjs from "dayjs";
 import { Trans, useLingui } from "@lingui/react/macro";
@@ -62,6 +63,27 @@ function StatCard({ label, value, isLoading, "data-testid": testId }: StatCardPr
       )}
       <Text size="xs" c="dimmed" tt="uppercase" fw={500} lts={0.5}>
         {label}
+      </Text>
+    </Stack>
+  );
+}
+
+function DetailItem({
+  label,
+  value,
+  testId,
+}: {
+  label: React.ReactNode;
+  value: string | null | undefined;
+  testId?: string;
+}) {
+  return (
+    <Stack gap={2}>
+      <Text size="xs" c="dimmed" tt="uppercase" fw={500} lts={0.5}>
+        {label}
+      </Text>
+      <Text size="sm" data-testid={testId}>
+        {value && value.trim() ? value : "—"}
       </Text>
     </Stack>
   );
@@ -115,6 +137,72 @@ export function OverviewTab({
             isLoading={isLoading}
           />
         </SimpleGrid>
+      </Paper>
+
+      <Paper className={classes.card}>
+        <Group px="md" py="sm" className={classes.cardHeader}>
+          <IconBuilding size={15} color="var(--mantine-color-gray-6)" />
+          <Text fw={600} size="sm">
+            <Trans>Company profile</Trans>
+          </Text>
+        </Group>
+        {isLoading ? (
+          <SimpleGrid cols={{ base: 2, sm: 3 }} p="md" spacing="md">
+            {Array.from({ length: 11 }).map((_, i) => (
+              <Skeleton key={i} height={34} radius="sm" />
+            ))}
+          </SimpleGrid>
+        ) : (
+          <SimpleGrid cols={{ base: 2, sm: 3 }} p="md" spacing="md">
+            <DetailItem
+              testId="detail-display-name"
+              label={<Trans>Display name</Trans>}
+              value={tenant?.displayName}
+            />
+            <DetailItem
+              testId="detail-street-address"
+              label={<Trans>Street address</Trans>}
+              value={tenant?.streetAddress}
+            />
+            <DetailItem testId="detail-city" label={<Trans>City</Trans>} value={tenant?.city} />
+            <DetailItem
+              testId="detail-state"
+              label={<Trans>State / Province</Trans>}
+              value={tenant?.state}
+            />
+            <DetailItem
+              testId="detail-zip-code"
+              label={<Trans>Zip / Postal code</Trans>}
+              value={tenant?.zipCode}
+            />
+            <DetailItem
+              testId="detail-country"
+              label={<Trans>Country</Trans>}
+              value={tenant?.country}
+            />
+            <DetailItem
+              testId="detail-business-registration-number"
+              label={<Trans>Business registration number</Trans>}
+              value={tenant?.businessRegistrationNumber}
+            />
+            <DetailItem
+              testId="detail-website"
+              label={<Trans>Website</Trans>}
+              value={tenant?.website}
+            />
+            <DetailItem testId="detail-email" label={<Trans>Email</Trans>} value={tenant?.email} />
+            <DetailItem
+              testId="detail-timezone"
+              label={<Trans>Timezone</Trans>}
+              value={tenant?.timezone}
+            />
+            <DetailItem
+              testId="detail-currency"
+              label={<Trans>Currency</Trans>}
+              value={tenant?.currency}
+            />
+          </SimpleGrid>
+        )}
       </Paper>
 
       <Paper className={classes.card}>

@@ -49,11 +49,6 @@ msgstr ""
 msgid "{subscriptionCount} subscription(s)"
 msgstr "{subscriptionCount} Abonnement(s)"
 
-#. placeholder {0}: totalElements === 1 ? "" : "s"
-#: src/pages/admin/master-venue.index.tsx
-#~ msgid "{totalElements} venue{0}"
-#~ msgstr ""
-
 #: src/features/master-venue-admin/ui/venue-fields.tsx
 #: src/features/tenant-venue-admin/ui/venue-fields.tsx
 msgid "0 – 1 quality score set by the ingestion pipeline."
@@ -151,7 +146,7 @@ msgstr "Sprache hinzufügen"
 
 #: src/features/master-venue-admin/ui/section-fields-form.tsx
 msgid "Add price line"
-msgstr "Preiszeile hinzufügen"
+msgstr ""
 
 #: src/pages/admin/master-venue.index.tsx
 #: src/pages/admin/venues.index.tsx
@@ -247,7 +242,7 @@ msgstr "Alle Typen"
 #. placeholder {0}: summary.amenityCount
 #: src/pages/admin/master-venue.index.tsx
 msgid "Amenities: {0}"
-msgstr "Ausstattung: {0}"
+msgstr ""
 
 #: src/features/master-venue-semantic-search/ui/SemanticSearchFiltersSummary.tsx
 #: src/features/tenant-venue-semantic-search/ui/SemanticSearchFiltersSummary.tsx
@@ -471,6 +466,11 @@ msgstr "Abrechnungseinstellungen"
 msgid "Billing Settings"
 msgstr "Abrechnungseinstellungen"
 
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
+#: src/pages/admin/-organization-tenant-panels.tsx
+msgid "Business registration number"
+msgstr ""
+
 #: src/features/tenant-venue-admin/ui/venue-metadata-history.tsx
 msgid "By"
 msgstr ""
@@ -544,7 +544,7 @@ msgstr ""
 #. placeholder {0}: summary.category
 #: src/pages/admin/master-venue.index.tsx
 msgid "Category: {0}"
-msgstr "Kategorie: {0}"
+msgstr ""
 
 #: src/features/master-venue-semantic-search/ui/SemanticSearchFiltersSummary.tsx
 #: src/features/tenant-venue-semantic-search/ui/SemanticSearchFiltersSummary.tsx
@@ -568,8 +568,10 @@ msgstr "Passwort ändern"
 msgid "characters"
 msgstr ""
 
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
 #: src/features/master-venue-admin/ui/venue-fields.tsx
 #: src/features/tenant-venue-admin/ui/venue-fields.tsx
+#: src/pages/admin/-organization-tenant-panels.tsx
 #: src/pages/admin/master-venue.$venueId.tsx
 #: src/pages/admin/master-venue.index.tsx
 #: src/pages/admin/venues.$tenantKey.$venueId.tsx
@@ -638,6 +640,11 @@ msgstr "Code"
 msgid "Company name"
 msgstr "Firmenname"
 
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
+#: src/pages/admin/-organization-tenant-panels.tsx
+msgid "Company profile"
+msgstr ""
+
 #: src/pages/loading-demo.tsx
 msgid "Complete"
 msgstr "Abgeschlossen"
@@ -687,10 +694,6 @@ msgstr ""
 #: src/features/page-admin/model/types.ts
 msgid "Content is required for the default locale"
 msgstr "Inhalt ist für die Standardsprache erforderlich"
-
-#: src/pages/admin/master-venue.$venueId.tsx
-#~ msgid "Content type"
-#~ msgstr ""
 
 #: src/features/master-venue-admin/ui/venue-fields.tsx
 #: src/features/tenant-venue-admin/ui/venue-fields.tsx
@@ -861,6 +864,11 @@ msgstr "Die Seite konnte nicht gespeichert werden. Bitte überprüfen Sie das Fo
 msgid "Could not upload the asset. Please try again."
 msgstr ""
 
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
+#: src/pages/admin/-organization-tenant-panels.tsx
+msgid "Country"
+msgstr ""
+
 #: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
 msgid "Create"
 msgstr "Erstellen"
@@ -927,11 +935,9 @@ msgstr "Erstellung fehlgeschlagen"
 msgid "Curation"
 msgstr ""
 
-#: src/features/master-venue-admin/ui/venue-fields.tsx
-#~ msgid "Curation confidence between 0 and 1."
-#~ msgstr ""
-
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
 #: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
+#: src/pages/admin/-organization-tenant-panels.tsx
 #: src/pages/admin/plans.$planCode.tsx
 msgid "Currency"
 msgstr "Währung"
@@ -1041,10 +1047,6 @@ msgstr ""
 msgid "Delete subscription record"
 msgstr "Abonnementdatensatz löschen"
 
-#: src/pages/admin/master-venue.index.tsx
-#~ msgid "Delete venue"
-#~ msgstr ""
-
 #: src/features/tenant-venue-admin/ui/delete-tenant-venue-modal.tsx
 msgid "Delete Venue"
 msgstr ""
@@ -1075,6 +1077,8 @@ msgstr ""
 msgid "Details"
 msgstr ""
 
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
+#: src/pages/admin/-organization-tenant-panels.tsx
 #: src/pages/admin/plans.$planCode.tsx
 msgid "Display name"
 msgstr "Anzeigename"
@@ -1091,10 +1095,18 @@ msgstr "Entwurf"
 msgid "e.g. \"Find luxury hotels in New York with a rooftop bar and capacity for 200 people\""
 msgstr ""
 
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
+msgid "e.g. America/New_York"
+msgstr ""
+
 #: src/pages/admin/cms-pages.$tenantKey.$pageId.tsx
 #: src/pages/admin/cms-pages.$tenantKey.create.tsx
 msgid "e.g. default, landing"
 msgstr "z.B. default, landing"
+
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
+msgid "e.g. USD"
+msgstr ""
 
 #: src/pages/admin/cms-pages.$tenantKey.$pageId.tsx
 #: src/pages/admin/cms-pages.index.tsx
@@ -1174,15 +1186,12 @@ msgstr "Benutzer bearbeiten"
 msgid "Edit User"
 msgstr "Benutzer bearbeiten"
 
-#: src/pages/admin/master-venue.index.tsx
-#~ msgid "Edit venue"
-#~ msgstr ""
-
 #: src/features/tenant-venue-admin/ui/edit-tenant-venue-modal.tsx
 msgid "Edit Venue"
 msgstr ""
 
 #: src/features/edit-account/ui/edit-account-modal.tsx
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
 #: src/features/edit-user/ui/edit-user-modal.tsx
 #: src/features/invitation-admin/ui/edit-invitation-modal.tsx
 #: src/features/invitation-admin/ui/propose-invitation-modal.tsx
@@ -1742,10 +1751,6 @@ msgstr "Schlüssel"
 msgid "Key:"
 msgstr "Schlüssel:"
 
-#: src/pages/admin/master-venue.$venueId.tsx
-#~ msgid "Label"
-#~ msgstr ""
-
 #: src/features/edit-account/ui/edit-account-modal.tsx
 #: src/shared/ui/locale-switcher/locale-switcher.tsx
 msgid "Language"
@@ -1912,10 +1917,6 @@ msgstr ""
 msgid "Master Venue Catalog"
 msgstr ""
 
-#: src/pages/admin/master-venue.index.tsx
-#~ msgid "Master venues"
-#~ msgstr ""
-
 #: src/pages/admin/-organization-tenant-panels.tsx
 #: src/pages/admin/users.index.tsx
 msgid "Member"
@@ -1963,10 +1964,6 @@ msgstr ""
 #: src/features/tenant-venue-admin/ui/venue-metadata-sections.tsx
 msgid "Metadata is not a supported document — section editing is disabled. Use the raw editor below."
 msgstr ""
-
-#: src/features/master-venue-admin/ui/venue-metadata-sections.tsx
-#~ msgid "Metadata is not valid JSON — section editing is disabled. Use the raw editor below."
-#~ msgstr ""
 
 #: src/pages/admin/plans.$planCode.tsx
 msgid "Metered"
@@ -2080,10 +2077,6 @@ msgid "No announcements match the current filters"
 msgstr "Keine Ankündigungen entsprechen den aktuellen Filtern"
 
 #: src/pages/admin/master-venue.$venueId.tsx
-#~ msgid "No assets for this venue"
-#~ msgstr ""
-
-#: src/pages/admin/master-venue.$venueId.tsx
 #: src/pages/admin/venues.$tenantKey.$venueId.tsx
 msgid "No assets for this venue."
 msgstr ""
@@ -2102,7 +2095,7 @@ msgstr "Keine kritischen Ereignisse — alles in Ordnung"
 
 #: src/features/master-venue-admin/ui/venue-metadata-sections.tsx
 msgid "No data available."
-msgstr "Keine Daten verfügbar."
+msgstr ""
 
 #: src/features/master-venue-admin/ui/venue-metadata-sections.tsx
 #: src/features/tenant-venue-admin/ui/venue-metadata-sections.tsx
@@ -2124,14 +2117,6 @@ msgstr "Keine Einladungen entsprechen den aktuellen Filtern"
 #: src/pages/admin/users.$userId.tsx
 msgid "No linked OIDC identities found."
 msgstr "Keine verknüpften OIDC-Identitäten gefunden."
-
-#: src/pages/admin/master-venue.index.tsx
-#~ msgid "No master venues found"
-#~ msgstr ""
-
-#: src/pages/admin/master-venue.index.tsx
-#~ msgid "No master venues match the current filters"
-#~ msgstr ""
 
 #: src/pages/admin/-organization-tenant-panels.tsx
 msgid "No members found"
@@ -2242,10 +2227,6 @@ msgid "No users match the current filters"
 msgstr "Keine Benutzer entsprechen den aktuellen Filtern"
 
 #: src/pages/admin/master-venue.index.tsx
-#~ msgid "No venues found"
-#~ msgstr ""
-
-#: src/pages/admin/master-venue.index.tsx
 #: src/pages/admin/venues.index.tsx
 msgid "No venues match your filters"
 msgstr ""
@@ -2338,10 +2319,6 @@ msgstr "Optionale Übersetzung"
 #: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
 msgid "Optional UUID of the user who owns the billing profile."
 msgstr "Optionale UUID des Benutzers, dem das Abrechnungsprofil gehört."
-
-#: src/pages/admin/master-venue.$venueId.tsx
-#~ msgid "Order"
-#~ msgstr ""
 
 #: src/features/invitation-admin/ui/propose-invitation-modal.tsx
 #: src/pages/admin/cms-pages.index.tsx
@@ -2613,7 +2590,7 @@ msgstr "Preis (Kleineinheiten)"
 #. placeholder {0}: summary.priceLineCount
 #: src/pages/admin/master-venue.index.tsx
 msgid "Prices: {0}"
-msgstr "Preise: {0}"
+msgstr ""
 
 #: src/pages/admin/plans.index.tsx
 msgid "Pricing"
@@ -2653,10 +2630,6 @@ msgstr "Einladung vorschlagen"
 msgid "Provide a reason for the ban…"
 msgstr "Grund für die Sperrung angeben…"
 
-#: src/pages/admin/master-venue.$venueId.tsx
-#~ msgid "Provider"
-#~ msgstr ""
-
 #. placeholder {0}: identity.provider
 #: src/pages/admin/users.$userId.tsx
 msgid "Provider: <0>{0}</0>"
@@ -2689,10 +2662,6 @@ msgstr ""
 #: src/features/tenant-venue-admin/ui/venue-fields.tsx
 msgid "Raw JSON document written by the ingestion worker. Edit with care."
 msgstr ""
-
-#: src/features/master-venue-admin/ui/venue-fields.tsx
-#~ msgid "Raw JSON metadata."
-#~ msgstr ""
 
 #: src/pages/admin/subscriptions.index.tsx
 msgid "Reactivate"
@@ -2779,7 +2748,7 @@ msgstr "Rückerstattungen"
 
 #: src/features/master-venue-admin/ui/section-fields-form.tsx
 msgid "Remove price line"
-msgstr "Preiszeile entfernen"
+msgstr ""
 
 #: src/pages/admin/-organization-tenant-panels.tsx
 msgid "Renews"
@@ -2909,10 +2878,6 @@ msgstr "Nach Mandant oder Tarif suchen…"
 #: src/pages/admin/webhook-logs.index.tsx
 msgid "Search event type or ID…"
 msgstr "Ereignistyp oder ID suchen…"
-
-#: src/pages/admin/master-venue.index.tsx
-#~ msgid "Search name, address or city"
-#~ msgstr ""
 
 #: src/pages/admin/organizations.$tenantKey.subscriptions.tsx
 msgid "Search plan…"
@@ -3071,10 +3036,6 @@ msgstr "{rangeStart}–{rangeEnd} von {totalElements} Ankündigungen angezeigt"
 msgid "Showing {rangeStart}–{rangeEnd} of {totalElements} invitations"
 msgstr "{rangeStart}–{rangeEnd} von {totalElements} Einladungen angezeigt"
 
-#: src/pages/admin/master-venue.index.tsx
-#~ msgid "Showing {rangeStart}–{rangeEnd} of {totalElements} master venues"
-#~ msgstr ""
-
 #: src/pages/admin/organizations.index.tsx
 msgid "Showing {rangeStart}–{rangeEnd} of {totalElements} organizations"
 msgstr "{rangeStart}–{rangeEnd} von {totalElements} Organisationen angezeigt"
@@ -3119,10 +3080,6 @@ msgstr "Anmeldeversuche"
 #: src/pages/admin/announcements.index.tsx
 msgid "Site Announcements"
 msgstr "Website-Ankündigungen"
-
-#: src/pages/admin/master-venue.$venueId.tsx
-#~ msgid "Size"
-#~ msgstr ""
 
 #: src/pages/loading-demo.tsx
 msgid "Slim top progress bar for navigation between pages (automatic with router)."
@@ -3175,6 +3132,11 @@ msgstr ""
 msgid "Start"
 msgstr "Start"
 
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
+#: src/pages/admin/-organization-tenant-panels.tsx
+msgid "State / Province"
+msgstr ""
+
 #: src/features/announcement-admin/ui/edit-announcement-modal.tsx
 #: src/features/edit-tenant/ui/edit-tenant-modal.tsx
 #: src/features/edit-user/ui/edit-user-modal.tsx
@@ -3198,6 +3160,11 @@ msgstr "Start"
 #: src/pages/admin/webhook-logs.index.tsx
 msgid "Status"
 msgstr "Status"
+
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
+#: src/pages/admin/-organization-tenant-panels.tsx
+msgid "Street address"
+msgstr ""
 
 #: src/pages/admin/users.$userId.tsx
 msgid "Subject"
@@ -3405,6 +3372,11 @@ msgstr "Zeitstempel"
 #: src/pages/admin/refunds.$refundId.tsx
 msgid "Timestamps"
 msgstr "Zeitstempel"
+
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
+#: src/pages/admin/-organization-tenant-panels.tsx
+msgid "Timezone"
+msgstr ""
 
 #: src/features/announcement-admin/ui/translation-fields.tsx
 #: src/features/page-admin/ui/page-translation-fields.tsx
@@ -3682,10 +3654,6 @@ msgstr "Abonnements anzeigen"
 msgid "View users"
 msgstr "Benutzer anzeigen"
 
-#: src/pages/admin/master-venue.index.tsx
-#~ msgid "View venue"
-#~ msgstr ""
-
 #: src/features/announcement-admin/model/types.ts
 msgid "Warning"
 msgstr "Warnung"
@@ -3699,6 +3667,11 @@ msgstr "Webhook-Protokoll"
 #: src/shared/ui/admin-layout/nav-config.tsx
 msgid "Webhook Logs"
 msgstr "Webhook-Protokolle"
+
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
+#: src/pages/admin/-organization-tenant-panels.tsx
+msgid "Website"
+msgstr ""
 
 #: src/pages/sign-in.tsx
 msgid "Welcome back"
@@ -3740,3 +3713,8 @@ msgstr "Ihr Passwort"
 #: src/pages/sign-in.tsx
 msgid "Your session expired due to inactivity."
 msgstr "Ihre Sitzung ist aufgrund von Inaktivität abgelaufen."
+
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
+#: src/pages/admin/-organization-tenant-panels.tsx
+msgid "Zip / Postal code"
+msgstr ""
