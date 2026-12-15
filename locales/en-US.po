@@ -357,6 +357,11 @@ msgstr "Billing settings"
 msgid "Billing Settings"
 msgstr "Billing Settings"
 
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
+#: src/pages/admin/-organization-tenant-panels.tsx
+msgid "Business registration number"
+msgstr "Business registration number"
+
 #: src/features/announcement-admin/ui/create-announcement-modal.tsx
 #: src/features/announcement-admin/ui/delete-announcement-modal.tsx
 #: src/features/announcement-admin/ui/edit-announcement-modal.tsx
@@ -414,6 +419,11 @@ msgstr "Change password"
 msgid "Change Password"
 msgstr "Change Password"
 
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
+#: src/pages/admin/-organization-tenant-panels.tsx
+msgid "City"
+msgstr "City"
+
 #: src/pages/admin/announcements.index.tsx
 #: src/pages/admin/invitations.index.tsx
 #: src/pages/admin/organizations.index.tsx
@@ -456,6 +466,11 @@ msgstr "Code"
 #: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
 msgid "Company name"
 msgstr "Company name"
+
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
+#: src/pages/admin/-organization-tenant-panels.tsx
+msgid "Company profile"
+msgstr "Company profile"
 
 #: src/pages/loading-demo.tsx
 msgid "Complete"
@@ -618,6 +633,11 @@ msgstr "Could not open the billing portal. Please try again."
 msgid "Could not save the page. Please check the form and try again."
 msgstr "Could not save the page. Please check the form and try again."
 
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
+#: src/pages/admin/-organization-tenant-panels.tsx
+msgid "Country"
+msgstr "Country"
+
 #: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
 msgid "Create"
 msgstr "Create"
@@ -660,7 +680,9 @@ msgstr "Created:"
 msgid "Creation failed"
 msgstr "Creation failed"
 
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
 #: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
+#: src/pages/admin/-organization-tenant-panels.tsx
 #: src/pages/admin/plans.$planCode.tsx
 msgid "Currency"
 msgstr "Currency"
@@ -756,6 +778,8 @@ msgstr "Demo Progress Bar"
 msgid "Description"
 msgstr "Description"
 
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
+#: src/pages/admin/-organization-tenant-panels.tsx
 #: src/pages/admin/plans.$planCode.tsx
 msgid "Display name"
 msgstr "Display name"
@@ -767,10 +791,18 @@ msgstr "Display name"
 msgid "Draft"
 msgstr "Draft"
 
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
+msgid "e.g. America/New_York"
+msgstr "e.g. America/New_York"
+
 #: src/pages/admin/cms-pages.$tenantKey.$pageId.tsx
 #: src/pages/admin/cms-pages.$tenantKey.create.tsx
 msgid "e.g. default, landing"
 msgstr "e.g. default, landing"
+
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
+msgid "e.g. USD"
+msgstr "e.g. USD"
 
 #: src/pages/admin/cms-pages.$tenantKey.$pageId.tsx
 #: src/pages/admin/cms-pages.index.tsx
@@ -828,6 +860,7 @@ msgid "Edit User"
 msgstr "Edit User"
 
 #: src/features/edit-account/ui/edit-account-modal.tsx
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
 #: src/features/edit-user/ui/edit-user-modal.tsx
 #: src/features/invitation-admin/ui/edit-invitation-modal.tsx
 #: src/features/invitation-admin/ui/propose-invitation-modal.tsx
@@ -2403,6 +2436,11 @@ msgstr "Something went wrong"
 msgid "Start"
 msgstr "Start"
 
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
+#: src/pages/admin/-organization-tenant-panels.tsx
+msgid "State / Province"
+msgstr "State / Province"
+
 #: src/features/announcement-admin/ui/edit-announcement-modal.tsx
 #: src/features/edit-tenant/ui/edit-tenant-modal.tsx
 #: src/features/edit-user/ui/edit-user-modal.tsx
@@ -2426,6 +2464,11 @@ msgstr "Start"
 #: src/pages/admin/webhook-logs.index.tsx
 msgid "Status"
 msgstr "Status"
+
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
+#: src/pages/admin/-organization-tenant-panels.tsx
+msgid "Street address"
+msgstr "Street address"
 
 #: src/pages/admin/users.$userId.tsx
 msgid "Subject"
@@ -2619,6 +2662,11 @@ msgstr "Timestamp"
 #: src/pages/admin/refunds.$refundId.tsx
 msgid "Timestamps"
 msgstr "Timestamps"
+
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
+#: src/pages/admin/-organization-tenant-panels.tsx
+msgid "Timezone"
+msgstr "Timezone"
 
 #: src/features/announcement-admin/ui/translation-fields.tsx
 #: src/features/page-admin/ui/page-translation-fields.tsx
@@ -2876,6 +2924,11 @@ msgstr "Webhook Log"
 msgid "Webhook Logs"
 msgstr "Webhook Logs"
 
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
+#: src/pages/admin/-organization-tenant-panels.tsx
+msgid "Website"
+msgstr "Website"
+
 #: src/pages/sign-in.tsx
 msgid "Welcome back"
 msgstr "Welcome back"
@@ -2907,3 +2960,8 @@ msgstr "Your password"
 #: src/pages/sign-in.tsx
 msgid "Your session expired due to inactivity."
 msgstr "Your session expired due to inactivity."
+
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
+#: src/pages/admin/-organization-tenant-panels.tsx
+msgid "Zip / Postal code"
+msgstr "Zip / Postal code"

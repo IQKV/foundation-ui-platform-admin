@@ -25,6 +25,7 @@ export type {
   TenantMemberAuthoritiesResponse,
   UserAuthoritiesResponse,
   AdminUpdateMemberAuthoritiesRequest,
+  AdminUpdateTenantRequest,
   UserSignupSeriesPoint,
   TenantUserStatsResponse,
   TenantUserStatsParams,

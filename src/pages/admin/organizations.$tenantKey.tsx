@@ -181,6 +181,12 @@ function OrganizationTenantLayout() {
             {!isLoading && tenant && <TenantStatusBadge status={tenant.status} />}
           </Group>
 
+          {!isLoading && tenant?.displayName ? (
+            <Text data-testid="org-detail-display-name" size="sm" c="dimmed">
+              {tenant.displayName}
+            </Text>
+          ) : null}
+
           <Group gap="lg" justify="center" wrap="wrap">
             <Group gap={6}>
               <ThemeIcon size="xs" variant="transparent" color="gray">

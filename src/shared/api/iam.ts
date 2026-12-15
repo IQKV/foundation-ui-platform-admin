@@ -158,6 +158,26 @@ export interface AdminUpdateMemberAuthoritiesRequest {
   authorities: string[];
 }
 
+/**
+ * Partial tenant update (PATCH semantics). Any field may be omitted to leave it unchanged.
+ * Covers every editable tenant field except the company logo, which has its own endpoints.
+ */
+export interface AdminUpdateTenantRequest {
+  name?: string;
+  status?: TenantStatus;
+  displayName?: string | null;
+  streetAddress?: string | null;
+  city?: string | null;
+  state?: string | null;
+  zipCode?: string | null;
+  country?: string | null;
+  businessRegistrationNumber?: string | null;
+  website?: string | null;
+  email?: string | null;
+  timezone?: string | null;
+  currency?: string | null;
+}
+
 // ─── Tenant user stats types ──────────────────────────────────────────────────
 
 export interface UserSignupSeriesPoint {
@@ -296,7 +316,7 @@ export const iamApi = {
       )
       .then((r) => r.data),
 
-  updateTenant: (tenantKey: string, data: Partial<Pick<Tenant, "name" | "status">>) =>
+  updateTenant: (tenantKey: string, data: AdminUpdateTenantRequest) =>
     httpClient.patch<Tenant>(`/v1/iam/admin/tenants/${tenantKey}`, data).then((r) => r.data),
 
   deleteTenant: (tenantKey: string) => httpClient.delete(`/v1/iam/admin/tenants/${tenantKey}`),

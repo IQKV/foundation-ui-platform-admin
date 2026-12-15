@@ -1,5 +1,16 @@
 import { useEffect } from "react";
-import { Modal, Stack, TextInput, Select, Group, Button, Text, Divider, Code } from "@mantine/core";
+import {
+  Modal,
+  Stack,
+  TextInput,
+  Select,
+  Group,
+  Button,
+  Text,
+  Divider,
+  Code,
+  SimpleGrid,
+} from "@mantine/core";
 import { useForm } from "@mantine/form";
 import { Trans, useLingui } from "@lingui/react/macro";
 import type { Tenant } from "@/entities";
@@ -21,6 +32,17 @@ export function EditTenantModal({ tenant, opened, onClose }: EditTenantModalProp
     initialValues: {
       name: "",
       status: "ACTIVE",
+      displayName: "",
+      streetAddress: "",
+      city: "",
+      state: "",
+      zipCode: "",
+      country: "",
+      businessRegistrationNumber: "",
+      website: "",
+      email: "",
+      timezone: "",
+      currency: "",
     },
     validate: (values) => validateWithZod(buildEditTenantSchema(), values),
   });
@@ -30,6 +52,17 @@ export function EditTenantModal({ tenant, opened, onClose }: EditTenantModalProp
       form.setValues({
         name: tenant.name,
         status: tenant.status,
+        displayName: tenant.displayName ?? "",
+        streetAddress: tenant.streetAddress ?? "",
+        city: tenant.city ?? "",
+        state: tenant.state ?? "",
+        zipCode: tenant.zipCode ?? "",
+        country: tenant.country ?? "",
+        businessRegistrationNumber: tenant.businessRegistrationNumber ?? "",
+        website: tenant.website ?? "",
+        email: tenant.email ?? "",
+        timezone: tenant.timezone ?? "",
+        currency: tenant.currency ?? "",
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -37,7 +70,7 @@ export function EditTenantModal({ tenant, opened, onClose }: EditTenantModalProp
 
   const mutation = useEditTenant({
     tenantKey: tenant?.tenantKey ?? "",
-    displayName: form.values.name,
+    displayName: form.values.displayName || form.values.name,
     onSuccess: handleClose,
   });
 
@@ -67,7 +100,7 @@ export function EditTenantModal({ tenant, opened, onClose }: EditTenantModalProp
           )}
         </Stack>
       }
-      size="md"
+      size="lg"
       centered
     >
       <form onSubmit={handleSubmit} data-testid="modal--edit-tenant">
@@ -98,6 +131,70 @@ export function EditTenantModal({ tenant, opened, onClose }: EditTenantModalProp
             data-testid="input--status"
             {...form.getInputProps("status")}
           />
+
+          <Divider label={<Trans>Company profile</Trans>} labelPosition="left" />
+
+          <TextInput
+            label={t`Display name`}
+            placeholder={t`Display name`}
+            data-testid="input--display-name"
+            {...form.getInputProps("displayName")}
+          />
+
+          <SimpleGrid cols={{ base: 1, sm: 2 }}>
+            <TextInput
+              label={t`Street address`}
+              data-testid="input--street-address"
+              {...form.getInputProps("streetAddress")}
+            />
+            <TextInput
+              label={t`City`}
+              data-testid="input--city"
+              {...form.getInputProps("city")}
+            />
+            <TextInput
+              label={t`State / Province`}
+              data-testid="input--state"
+              {...form.getInputProps("state")}
+            />
+            <TextInput
+              label={t`Zip / Postal code`}
+              data-testid="input--zip-code"
+              {...form.getInputProps("zipCode")}
+            />
+            <TextInput
+              label={t`Country`}
+              data-testid="input--country"
+              {...form.getInputProps("country")}
+            />
+            <TextInput
+              label={t`Business registration number`}
+              data-testid="input--business-registration-number"
+              {...form.getInputProps("businessRegistrationNumber")}
+            />
+            <TextInput
+              label={t`Website`}
+              data-testid="input--website"
+              {...form.getInputProps("website")}
+            />
+            <TextInput
+              label={t`Email`}
+              data-testid="input--email"
+              {...form.getInputProps("email")}
+            />
+            <TextInput
+              label={t`Timezone`}
+              placeholder={t`e.g. America/New_York`}
+              data-testid="input--timezone"
+              {...form.getInputProps("timezone")}
+            />
+            <TextInput
+              label={t`Currency`}
+              placeholder={t`e.g. USD`}
+              data-testid="input--currency"
+              {...form.getInputProps("currency")}
+            />
+          </SimpleGrid>
 
           <Divider />
 

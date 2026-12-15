@@ -357,6 +357,11 @@ msgstr "Настройки за фактуриране"
 msgid "Billing Settings"
 msgstr "Настройки за фактуриране"
 
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
+#: src/pages/admin/-organization-tenant-panels.tsx
+msgid "Business registration number"
+msgstr ""
+
 #: src/features/announcement-admin/ui/create-announcement-modal.tsx
 #: src/features/announcement-admin/ui/delete-announcement-modal.tsx
 #: src/features/announcement-admin/ui/edit-announcement-modal.tsx
@@ -414,6 +419,11 @@ msgstr "Промяна на парола"
 msgid "Change Password"
 msgstr "Промяна на парола"
 
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
+#: src/pages/admin/-organization-tenant-panels.tsx
+msgid "City"
+msgstr ""
+
 #: src/pages/admin/announcements.index.tsx
 #: src/pages/admin/invitations.index.tsx
 #: src/pages/admin/organizations.index.tsx
@@ -456,6 +466,11 @@ msgstr "Код"
 #: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
 msgid "Company name"
 msgstr "Наименование на фирмата"
+
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
+#: src/pages/admin/-organization-tenant-panels.tsx
+msgid "Company profile"
+msgstr ""
 
 #: src/pages/loading-demo.tsx
 msgid "Complete"
@@ -618,6 +633,11 @@ msgstr "Не може да се отвори порталът за фактур�
 msgid "Could not save the page. Please check the form and try again."
 msgstr "Не може да се запази страницата. Моля, проверете формуляра и опитайте отново."
 
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
+#: src/pages/admin/-organization-tenant-panels.tsx
+msgid "Country"
+msgstr ""
+
 #: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
 msgid "Create"
 msgstr "Създай"
@@ -660,7 +680,9 @@ msgstr "Създадено:"
 msgid "Creation failed"
 msgstr "Създаването не успя"
 
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
 #: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
+#: src/pages/admin/-organization-tenant-panels.tsx
 #: src/pages/admin/plans.$planCode.tsx
 msgid "Currency"
 msgstr "Валута"
@@ -756,6 +778,8 @@ msgstr "Демо лента за напредък"
 msgid "Description"
 msgstr ""
 
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
+#: src/pages/admin/-organization-tenant-panels.tsx
 #: src/pages/admin/plans.$planCode.tsx
 msgid "Display name"
 msgstr "Показвано име"
@@ -767,10 +791,18 @@ msgstr "Показвано име"
 msgid "Draft"
 msgstr "Чернова"
 
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
+msgid "e.g. America/New_York"
+msgstr ""
+
 #: src/pages/admin/cms-pages.$tenantKey.$pageId.tsx
 #: src/pages/admin/cms-pages.$tenantKey.create.tsx
 msgid "e.g. default, landing"
 msgstr "напр. default, landing"
+
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
+msgid "e.g. USD"
+msgstr ""
 
 #: src/pages/admin/cms-pages.$tenantKey.$pageId.tsx
 #: src/pages/admin/cms-pages.index.tsx
@@ -828,6 +860,7 @@ msgid "Edit User"
 msgstr "Редактирай потребител"
 
 #: src/features/edit-account/ui/edit-account-modal.tsx
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
 #: src/features/edit-user/ui/edit-user-modal.tsx
 #: src/features/invitation-admin/ui/edit-invitation-modal.tsx
 #: src/features/invitation-admin/ui/propose-invitation-modal.tsx
@@ -2403,6 +2436,11 @@ msgstr "Нещо се обърка"
 msgid "Start"
 msgstr "Начало"
 
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
+#: src/pages/admin/-organization-tenant-panels.tsx
+msgid "State / Province"
+msgstr ""
+
 #: src/features/announcement-admin/ui/edit-announcement-modal.tsx
 #: src/features/edit-tenant/ui/edit-tenant-modal.tsx
 #: src/features/edit-user/ui/edit-user-modal.tsx
@@ -2426,6 +2464,11 @@ msgstr "Начало"
 #: src/pages/admin/webhook-logs.index.tsx
 msgid "Status"
 msgstr "Статус"
+
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
+#: src/pages/admin/-organization-tenant-panels.tsx
+msgid "Street address"
+msgstr ""
 
 #: src/pages/admin/users.$userId.tsx
 msgid "Subject"
@@ -2619,6 +2662,11 @@ msgstr "Времеотпечатък"
 #: src/pages/admin/refunds.$refundId.tsx
 msgid "Timestamps"
 msgstr "Времеотпечатъци"
+
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
+#: src/pages/admin/-organization-tenant-panels.tsx
+msgid "Timezone"
+msgstr ""
 
 #: src/features/announcement-admin/ui/translation-fields.tsx
 #: src/features/page-admin/ui/page-translation-fields.tsx
@@ -2876,6 +2924,11 @@ msgstr "Webhook журнал"
 msgid "Webhook Logs"
 msgstr "Webhook журнали"
 
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
+#: src/pages/admin/-organization-tenant-panels.tsx
+msgid "Website"
+msgstr ""
+
 #: src/pages/sign-in.tsx
 msgid "Welcome back"
 msgstr "Добре дошли отново"
@@ -2907,3 +2960,8 @@ msgstr "Вашата парола"
 #: src/pages/sign-in.tsx
 msgid "Your session expired due to inactivity."
 msgstr "Сесията ви изтече поради неактивност."
+
+#: src/features/edit-tenant/ui/edit-tenant-modal.tsx
+#: src/pages/admin/-organization-tenant-panels.tsx
+msgid "Zip / Postal code"
+msgstr ""
