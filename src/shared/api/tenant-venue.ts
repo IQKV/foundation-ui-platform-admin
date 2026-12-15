@@ -5,6 +5,7 @@ import type {
   TenantVenueAsset,
   TenantVenuePhoto,
   TenantVenueSummary,
+  VenueMetadataChangeRecord,
   VenueTextContent,
 } from "../../entities";
 
@@ -30,6 +31,11 @@ export interface AdminTenantVenuePhotoListResponse {
 export interface AdminVenueTextContentListResponse {
   items: VenueTextContent[];
   totalElements: number;
+}
+
+/** Append-only change history of one metadata item field, most recent change first. */
+export interface AdminVenueMetadataChangeListResponse {
+  items: VenueMetadataChangeRecord[];
 }
 
 export interface InitiateVenueAssetUploadRequest {
@@ -144,6 +150,14 @@ export const tenantVenueApi = {
     httpClient
       .get<AdminVenueTextContentListResponse>(
         `/v1/catalog/admin/${encodeURIComponent(tenantKey)}/venue-text-contents/venue/${id}`,
+      )
+      .then((r) => r.data),
+
+  // Append-only provenance of one metadata item field (matched by its `field` name).
+  getMetadataFieldHistory: (tenantKey: string, id: string, field: string) =>
+    httpClient
+      .get<AdminVenueMetadataChangeListResponse>(
+        `${basePath(tenantKey)}/${id}/metadata/${encodeURIComponent(field)}/history`,
       )
       .then((r) => r.data),
 

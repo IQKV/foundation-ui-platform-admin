@@ -82,3 +82,20 @@ export interface VenueTextContent {
   createdAt: string;
   updatedAt: string;
 }
+
+/**
+ * One entry of a metadata field's append-only change history (`VenueMetadataChangeResponse`).
+ * `oldValue`/`newValue` are the field's raw JSON values as strings — `null` on a first set
+ * or a cleared field.
+ */
+export interface VenueMetadataChangeRecord {
+  id: string;
+  venueId: string;
+  fieldGroup: string | null;
+  fieldName: string;
+  oldValue: string | null;
+  newValue: string | null;
+  changeSource: string;
+  createdBy: string | null;
+  createdAt: string;
+}

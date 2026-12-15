@@ -58,6 +58,7 @@ import {
   DeleteTenantVenueModal,
   EditTenantVenueModal,
   VenueMetadataSections,
+  VenueMetadataHistory,
 } from "@/features/tenant-venue-admin";
 import { TestSelectors } from "@/shared/lib/test-selectors";
 import classes from "./venues.$tenantKey.$venueId.module.css";
@@ -1395,6 +1396,13 @@ function TenantVenueDetailPage() {
                   )}
                 </Collapse>
               </Paper>
+
+              {/* Append-only metadata change history — collapsed by default */}
+              <VenueMetadataHistory
+                tenantKey={tenantKey}
+                venueId={venueId}
+                metadata={venue?.metadata ?? null}
+              />
             </Stack>
           </Tabs.Panel>
 

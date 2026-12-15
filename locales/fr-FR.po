@@ -291,6 +291,10 @@ msgstr "Les annonces au statut <0>{0}</0> ne peuvent pas être modifiées."
 msgid "Annual"
 msgstr "Annuel"
 
+#: src/features/tenant-venue-admin/ui/venue-metadata-history.tsx
+msgid "Append-only log of metadata edits and imports."
+msgstr ""
+
 #: src/features/master-venue-admin/ui/section-fields-form.tsx
 #: src/features/tenant-venue-admin/ui/section-fields-form.tsx
 msgid "Apply"
@@ -467,6 +471,10 @@ msgstr "Paramètres de facturation"
 msgid "Billing Settings"
 msgstr "Paramètres de facturation"
 
+#: src/features/tenant-venue-admin/ui/venue-metadata-history.tsx
+msgid "By"
+msgstr ""
+
 #: src/features/announcement-admin/ui/create-announcement-modal.tsx
 #: src/features/announcement-admin/ui/delete-announcement-modal.tsx
 #: src/features/announcement-admin/ui/edit-announcement-modal.tsx
@@ -541,6 +549,10 @@ msgstr "Catégorie : {0}"
 #: src/features/master-venue-semantic-search/ui/SemanticSearchFiltersSummary.tsx
 #: src/features/tenant-venue-semantic-search/ui/SemanticSearchFiltersSummary.tsx
 msgid "Catering: {policy}"
+msgstr ""
+
+#: src/features/tenant-venue-admin/ui/venue-metadata-history.tsx
+msgid "Change"
 msgstr ""
 
 #: src/features/change-admin-password/ui/change-admin-password-modal.tsx
@@ -828,6 +840,10 @@ msgstr "Impossible de récupérer les journaux webhook depuis l'API."
 #: src/pages/admin/account.tsx
 msgid "Could not fetch your account details."
 msgstr "Impossible de récupérer les détails de votre compte."
+
+#: src/features/tenant-venue-admin/ui/venue-metadata-history.tsx
+msgid "Could not load the change history."
+msgstr ""
 
 #: src/pages/admin/venues.$tenantKey.$venueId.tsx
 msgid "Could not load the preview."
@@ -1469,6 +1485,10 @@ msgstr "Fonctionnalité"
 msgid "Feature set (JSON)"
 msgstr "Ensemble de fonctionnalités (JSON)"
 
+#: src/features/tenant-venue-admin/ui/venue-metadata-history.tsx
+msgid "Field"
+msgstr ""
+
 #: src/pages/admin/venues.$tenantKey.$venueId.tsx
 msgid "File"
 msgstr ""
@@ -1543,6 +1563,10 @@ msgstr "Accorder les droits d'administrateur plateforme à <0>{displayName}</0> 
 #: src/pages/admin/master-venue.index.tsx
 #: src/pages/admin/venues.index.tsx
 msgid "Grid view"
+msgstr ""
+
+#: src/features/tenant-venue-admin/ui/venue-metadata-history.tsx
+msgid "Hide history"
 msgstr ""
 
 #: src/pages/admin/master-venue.$venueId.tsx
@@ -1931,6 +1955,10 @@ msgstr "Méta-description pour les moteurs de recherche"
 msgid "Metadata"
 msgstr "Métadonnées"
 
+#: src/features/tenant-venue-admin/ui/venue-metadata-history.tsx
+msgid "Metadata change history"
+msgstr ""
+
 #: src/features/master-venue-admin/ui/venue-metadata-sections.tsx
 #: src/features/tenant-venue-admin/ui/venue-metadata-sections.tsx
 msgid "Metadata is not a supported document — section editing is disabled. Use the raw editor below."
@@ -2113,6 +2141,10 @@ msgstr "Aucun membre trouvé"
 msgid "No members match the search"
 msgstr "Aucun membre ne correspond à la recherche"
 
+#: src/features/tenant-venue-admin/ui/venue-metadata-history.tsx
+msgid "No metadata fields recorded yet."
+msgstr ""
+
 #: src/pages/admin/master-venue.$venueId.tsx
 #: src/pages/admin/venues.$tenantKey.$venueId.tsx
 msgid "No metadata."
@@ -2156,6 +2188,10 @@ msgstr "Aucun forfait ne correspond aux filtres actuels"
 #: src/pages/admin/account.tsx
 msgid "No platform authorities assigned."
 msgstr "Aucune autorisation plateforme assignée."
+
+#: src/features/tenant-venue-admin/ui/venue-metadata-history.tsx
+msgid "No recorded changes for this venue."
+msgstr ""
 
 #: src/widgets/dashboard-recent-refunds/ui/recent-refunds.tsx
 msgid "No refunds recorded yet"
@@ -2988,6 +3024,10 @@ msgstr "Définit votre langue préférée pour les notifications et les e-mails.
 msgid "Severity"
 msgstr "Gravité"
 
+#: src/features/tenant-venue-admin/ui/venue-metadata-history.tsx
+msgid "Show history"
+msgstr ""
+
 #: src/pages/admin/master-venue.$venueId.tsx
 #: src/pages/admin/venues.$tenantKey.$venueId.tsx
 msgid "Show raw JSON"
@@ -3116,6 +3156,7 @@ msgstr "Une erreur s'est produite"
 
 #: src/features/master-venue-admin/ui/venue-fields.tsx
 #: src/features/tenant-venue-admin/ui/venue-fields.tsx
+#: src/features/tenant-venue-admin/ui/venue-metadata-history.tsx
 #: src/pages/admin/master-venue.$venueId.tsx
 #: src/pages/admin/venues.$tenantKey.$venueId.tsx
 msgid "Source"
@@ -3666,6 +3707,10 @@ msgstr "Bon retour"
 #: src/features/master-venue-semantic-search/ui/SemanticSearchFiltersSummary.tsx
 #: src/features/tenant-venue-semantic-search/ui/SemanticSearchFiltersSummary.tsx
 msgid "Wheelchair accessible"
+msgstr ""
+
+#: src/features/tenant-venue-admin/ui/venue-metadata-history.tsx
+msgid "When"
 msgstr ""
 
 #: src/pages/admin/users.$userId.tsx

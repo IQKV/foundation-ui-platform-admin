@@ -25,3 +25,4 @@ export {
 export type { MetadataDocument } from "./metadata-utils";
 export { useUpdateVenueMetadata } from "./use-update-venue-metadata";
 export type { SaveVenueMetadataPayload, VenueMetadataChange } from "./use-update-venue-metadata";
+export { mergeChangeHistory, useVenueMetadataHistory } from "./use-venue-metadata-history";

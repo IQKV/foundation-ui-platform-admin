@@ -96,6 +96,7 @@ export type {
   AdminTenantVenueAssetListResponse,
   AdminTenantVenuePhotoListResponse,
   AdminVenueTextContentListResponse,
+  AdminVenueMetadataChangeListResponse,
   InitiateVenueAssetUploadRequest,
   InitiateVenueAssetUploadResponse,
   ConfirmVenueAssetUploadRequest,
