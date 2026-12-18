@@ -40,7 +40,7 @@ e2e/
 
 ## Target host
 
-Tests run against `https://admin.iqkv.site` by default (set in `.env.e2e`).
+Tests run against `https://admin.demo.iqkv.com` by default (set in `.env.e2e`).
 
 ```bash
 # Remote staging host (default)
@@ -131,7 +131,7 @@ test("admin dashboard is visible", async ({ adminPage }) => {
 
 | Variable                      | Default                         | Description                                          |
 | ----------------------------- | ------------------------------- | ---------------------------------------------------- |
-| `BASE_URL`                    | `https://admin.iqkv.site`       | Target host                                          |
+| `BASE_URL`                    | `https://admin.demo.iqkv.com`       | Target host                                          |
 | `CI`                          | —                               | Enables sequential workers, retries, GitHub reporter |
 | `ALL_BROWSERS`                | —                               | Adds Firefox + WebKit projects                       |
 | `E2E_PLATFORM_ADMIN_EMAIL`    | `jonathan.pierce@demo.iqkv.com` | Override admin email                                 |
