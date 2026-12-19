@@ -147,11 +147,7 @@ export function EditTenantModal({ tenant, opened, onClose }: EditTenantModalProp
               data-testid="input--street-address"
               {...form.getInputProps("streetAddress")}
             />
-            <TextInput
-              label={t`City`}
-              data-testid="input--city"
-              {...form.getInputProps("city")}
-            />
+            <TextInput label={t`City`} data-testid="input--city" {...form.getInputProps("city")} />
             <TextInput
               label={t`State / Province`}
               data-testid="input--state"
