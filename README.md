@@ -1,3 +1,9 @@
+> ## What is this template all about?
+>
+> A production-ready starter kit that comes with the routine checks already in place — CI build, commit-message and pull-request title validation, and automated dependency updates. It lets you start from working functionality rather than wiring the basics from scratch.
+
+---
+
 # Foundation UI Platform Admin
 
 Platform administration SPA for the Key Value Platform. Operators with `PLATFORM_ADMIN` authority manage users, organizations, invitations, subscriptions, and billing plans across all tenants.
