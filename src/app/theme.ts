@@ -247,7 +247,7 @@ export const theme = createTheme({
  * Custom CSS variables injected into :root / [data-mantine-color-scheme].
  *
  * --app-shell-bg        — page canvas (slightly off-white / off-black)
- * --app-canvas-tint     — accent wash on the canvas gradient corners
+ * --app-canvas-tint     — soft gray wash on the canvas gradient corners
  * --app-header-bg       — header surface
  * --app-sidebar-bg      — sidebar surface
  * --app-header-shadow   — directional shadow under the header
@@ -293,8 +293,8 @@ export const cssVariablesResolver: CSSVariablesResolver = () => ({
   light: {
     // Canvas: a touch warmer than pure white — reads as intentional, not default
     "--app-shell-bg": "#f4f6f9",
-    // Gradient corner tint — the accent wash at the top-left / bottom-right
-    "--app-canvas-tint": "#e4e8ff",
+    // Gradient corner tint — a soft gray wash at the top-left / bottom-right
+    "--app-canvas-tint": "#e9ecf0",
     // Header: clean white so it "floats" above the canvas
     "--app-header-bg": "#ffffff",
     // Surface: white cards on a gray canvas — depth without borders
@@ -310,8 +310,8 @@ export const cssVariablesResolver: CSSVariablesResolver = () => ({
   dark: {
     // Canvas: deep navy-slate — not pure #000 or Mantine's default dark.7
     "--app-shell-bg": "#0f1621",
-    // Gradient corner tint — the accent wash at the top-left / bottom-right
-    "--app-canvas-tint": "#182542",
+    // Gradient corner tint — a soft gray wash at the top-left / bottom-right
+    "--app-canvas-tint": "#1a1e24",
     // Header: one step lighter than canvas, clearly elevated
     "--app-header-bg": "#151d2b",
     // Surface: slightly lighter than canvas so cards read as elevated
