@@ -44,15 +44,6 @@ interface SubscriptionFormValues {
   cancelAtPeriodEnd: boolean;
 }
 
-const STATUS_OPTIONS: { value: string; label: string }[] = [
-  { value: "active", label: "Active" },
-  { value: "trialing", label: "Trialing" },
-  { value: "past_due", label: "Past Due" },
-  { value: "canceled", label: "Canceled" },
-  { value: "unpaid", label: "Unpaid" },
-  { value: "paused", label: "Paused" },
-];
-
 function getStatusColor(status: string): string {
   switch (status.toLowerCase()) {
     case "active":
@@ -72,6 +63,14 @@ function getStatusColor(status: string): string {
 
 function SubscriptionDetailPage() {
   const { t } = useLingui();
+  const statusOptions: { value: string; label: string }[] = [
+    { value: "active", label: t`Active` },
+    { value: "trialing", label: t`Trialing` },
+    { value: "past_due", label: t`Past Due` },
+    { value: "canceled", label: t`Canceled` },
+    { value: "unpaid", label: t`Unpaid` },
+    { value: "paused", label: t`Paused` },
+  ];
   const { subscriptionId: id } = Route.useParams();
   const [confirmDelete, { open: openDelete, close: closeDelete }] = useDisclosure(false);
 
@@ -283,7 +282,7 @@ function SubscriptionDetailPage() {
                   <Select
                     data-testid="input-sub-status"
                     label={<Trans>Status</Trans>}
-                    data={STATUS_OPTIONS.map((o) => ({ value: o.value, label: t`${o.label}` }))}
+                    data={statusOptions}
                     {...form.getInputProps("status")}
                   />
                   <NumberInput

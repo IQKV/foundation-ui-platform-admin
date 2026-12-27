@@ -299,8 +299,6 @@ function EditMemberAuthoritiesModal({
   opened: boolean;
   onClose: () => void;
 }) {
-  const { t } = useLingui();
-
   const { data: authoritiesData } = useQuery({
     queryKey: ["admin", "tenants", tenantKey, "members", user?.id, "authorities"],
     queryFn: () => (user ? iamApi.getTenantMemberAuthorities(tenantKey, user.id) : null),
