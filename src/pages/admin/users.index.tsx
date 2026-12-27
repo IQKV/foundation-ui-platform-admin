@@ -507,8 +507,16 @@ function AdminUsersPage() {
       <EditUserModal user={editModal.item} opened={editModal.opened} onClose={editModal.close} />
       <SetUserPasswordModal user={pwModal.item} opened={pwModal.opened} onClose={pwModal.close} />
       <BanUserModal user={banModal.item} opened={banModal.opened} onClose={banModal.close} />
-      <UnbanUserModal user={unbanModal.item} opened={unbanModal.opened} onClose={unbanModal.close} />
-      <UnlockUserModal user={unlockModal.item} opened={unlockModal.opened} onClose={unlockModal.close} />
+      <UnbanUserModal
+        user={unbanModal.item}
+        opened={unbanModal.opened}
+        onClose={unbanModal.close}
+      />
+      <UnlockUserModal
+        user={unlockModal.item}
+        opened={unlockModal.opened}
+        onClose={unlockModal.close}
+      />
     </Container>
   );
 }
