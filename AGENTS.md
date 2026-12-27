@@ -103,18 +103,20 @@ src/
 │   │   ├── addons.tsx
 │   │   ├── announcements.tsx / announcements.index.tsx
 │   │   ├── audit-logs.tsx
-│   │   ├── cms-pages.tsx / cms-pages.$tenantKey.$pageId.tsx / ...
+│   │   ├── cms-pages.tsx / cms-pages.$tenantKey.$pageId.tsx / cms-pages.$tenantKey.create.tsx / cms-pages.index.tsx
 │   │   ├── invitations.tsx / invitations.index.tsx
 │   │   ├── master-venue.tsx / master-venue.$venueId.tsx / master-venue.index.tsx
 │   │   ├── notifications.tsx
-│   │   ├── organizations.tsx / organizations.$tenantKey.*.tsx
+│   │   ├── organizations.tsx / organizations.$tenantKey.tsx / organizations.$tenantKey.billing.tsx / organizations.$tenantKey.index.tsx / organizations.$tenantKey.members.tsx / organizations.$tenantKey.modules.tsx / organizations.$tenantKey.refunds.$refundId.tsx / organizations.$tenantKey.subscriptions.$subscriptionId.tsx / organizations.index.tsx
 │   │   ├── plans.tsx / plans.$planCode.tsx / plans.index.tsx
-│   │   ├── refunds.tsx / refunds.$refundId.tsx
-│   │   ├── subscriptions.tsx / subscriptions.$subscriptionId.tsx
+│   │   ├── refunds.tsx / refunds.$refundId.tsx / refunds.index.tsx
+│   │   ├── salesrooms.tsx / salesrooms.index.tsx / salesrooms.$tenantKey.$boardId.tsx
+│   │   ├── subscriptions.tsx / subscriptions.$subscriptionId.tsx / subscriptions.index.tsx
 │   │   ├── users.tsx / users.$userId.tsx / users.index.tsx
 │   │   ├── venues.tsx / venues.$tenantKey.$venueId.tsx / venues.index.tsx
-│   │   ├── webhook-logs.tsx / webhook-logs.$webhookLogId.tsx
+│   │   ├── webhook-logs.tsx / webhook-logs.$webhookLogId.tsx / webhook-logs.index.tsx
 │   │   └── index.tsx
+│   ├── admin.tsx        # Admin layout route
 │   ├── __root.tsx       # Root route
 │   ├── index.tsx        # Home route
 │   ├── sign-in.tsx
@@ -135,6 +137,7 @@ src/
 ├── features/            # Feature layer (user scenarios, business logic)
 │   ├── announcement-admin/
 │   ├── ban-user/
+│   ├── board-admin/
 │   ├── change-admin-password/
 │   ├── edit-account/
 │   ├── edit-tenant/
@@ -162,6 +165,7 @@ src/
 │   ├── notification/
 │   ├── oidc-identity/
 │   ├── refund/
+│   ├── salesroom/
 │   ├── subscription/
 │   ├── tenant/
 │   ├── tenant-venue/
@@ -178,6 +182,7 @@ src/
 │   │   ├── catalog.ts
 │   │   ├── cms.ts
 │   │   ├── iam.ts
+│   │   ├── salesroom.ts
 │   │   ├── tenant-venue.ts
 │   │   ├── use-dashboard-counts.ts
 │   │   ├── use-dashboard-widgets.ts
@@ -231,8 +236,11 @@ src/
 │   ├── locales.d.ts
 │   └── reset.d.ts
 ├── architecture.test.ts # Automated FSD compliance tests
+├── mantine-theme.d.ts   # Mantine theme type augmentation
+├── setupTests.ts        # Vitest global test setup
+├── vite-env.d.ts        # Vite environment type declarations
 ├── main.tsx
-└── ...
+└── routeTree.gen.ts     # Auto-generated TanStack Router route tree
 ```
 
 ### FSD Layer Rules (CRITICAL - ENFORCED BY TESTS)
