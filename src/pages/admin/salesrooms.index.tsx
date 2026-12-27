@@ -56,7 +56,9 @@ function SkeletonRow() {
   return (
     <Table.Tr>
       {[40, 15, 12, 18, 14, 10].map((w, i) => (
-        <Table.Td key={i}><Skeleton height={14} width={`${w}%`} radius="sm" /></Table.Td>
+        <Table.Td key={i}>
+          <Skeleton height={14} width={`${w}%`} radius="sm" />
+        </Table.Td>
       ))}
     </Table.Tr>
   );
@@ -70,9 +72,11 @@ function EmptyState({ isSearching }: { isSearching: boolean }) {
           <IconLayoutBoard size={26} />
         </ThemeIcon>
         <Text size="sm" c="dimmed">
-          {isSearching
-            ? <Trans>No boards match the current filter.</Trans>
-            : <Trans>No boards yet. Create the first one.</Trans>}
+          {isSearching ? (
+            <Trans>No boards match the current filter.</Trans>
+          ) : (
+            <Trans>No boards yet. Create the first one.</Trans>
+          )}
         </Text>
       </Stack>
     </Center>
@@ -176,7 +180,9 @@ function AdminSalesroomBoardsPage() {
               label={
                 <Group gap={4}>
                   <IconBuilding size={14} />
-                  <Text size="sm" fw={500}><Trans>Organization</Trans></Text>
+                  <Text size="sm" fw={500}>
+                    <Trans>Organization</Trans>
+                  </Text>
                 </Group>
               }
               placeholder={t`Select a tenant to view its boards`}
@@ -191,16 +197,29 @@ function AdminSalesroomBoardsPage() {
             />
             {tenantKey && (
               <Select
-                label={<Text size="sm" fw={500}><Trans>Status</Trans></Text>}
+                label={
+                  <Text size="sm" fw={500}>
+                    <Trans>Status</Trans>
+                  </Text>
+                }
                 data={STATUS_OPTIONS}
                 value={statusFilter}
-                onChange={(v) => { setStatusFilter(v ?? ""); setPage(1); }}
+                onChange={(v) => {
+                  setStatusFilter(v ?? "");
+                  setPage(1);
+                }}
                 style={{ minWidth: 160 }}
                 data-testid={TestSelectors.SELECT.SALESROOM_BOARDS_STATUS_FILTER}
               />
             )}
             {tenantKey && !isLoading && totalElements > 0 && (
-              <Badge variant="light" color="gray" size="sm" radius="sm" data-testid={TestSelectors.BADGE.SALESROOM_BOARDS_TOTAL_COUNT}>
+              <Badge
+                variant="light"
+                color="gray"
+                size="sm"
+                radius="sm"
+                data-testid={TestSelectors.BADGE.SALESROOM_BOARDS_TOTAL_COUNT}
+              >
                 {totalElements}
               </Badge>
             )}
@@ -213,7 +232,12 @@ function AdminSalesroomBoardsPage() {
         </Paper>
 
         {isError && tenantKey && (
-          <Alert icon={<IconAlertCircle size={16} />} title={<Trans>Failed to load boards</Trans>} color="red" variant="light">
+          <Alert
+            icon={<IconAlertCircle size={16} />}
+            title={<Trans>Failed to load boards</Trans>}
+            color="red"
+            variant="light"
+          >
             <Trans>Could not fetch boards from the API.</Trans>{" "}
             <Button variant="subtle" color="red" size="xs" onClick={() => void refetch()}>
               <Trans>Retry</Trans>
@@ -226,69 +250,91 @@ function AdminSalesroomBoardsPage() {
             <Table highlightOnHover verticalSpacing="sm" horizontalSpacing="md">
               <Table.Thead>
                 <Table.Tr>
-                  <Table.Th><Trans>Title</Trans></Table.Th>
-                  <Table.Th><Trans>Status</Trans></Table.Th>
-                  <Table.Th><Trans>Slug</Trans></Table.Th>
-                  <Table.Th><Trans>Created by</Trans></Table.Th>
-                  <Table.Th><Trans>Updated</Trans></Table.Th>
+                  <Table.Th>
+                    <Trans>Title</Trans>
+                  </Table.Th>
+                  <Table.Th>
+                    <Trans>Status</Trans>
+                  </Table.Th>
+                  <Table.Th>
+                    <Trans>Slug</Trans>
+                  </Table.Th>
+                  <Table.Th>
+                    <Trans>Created by</Trans>
+                  </Table.Th>
+                  <Table.Th>
+                    <Trans>Updated</Trans>
+                  </Table.Th>
                   <Table.Th />
                 </Table.Tr>
               </Table.Thead>
               <Table.Tbody>
-                {isLoading
-                  ? Array.from({ length: 5 }).map((_, i) => <SkeletonRow key={i} />)
-                  : boards.length === 0
-                    ? (
-                      <Table.Tr>
-                        <Table.Td colSpan={6} p={0}>
-                          <EmptyState isSearching={!!statusFilter} />
-                        </Table.Td>
-                      </Table.Tr>
-                    )
-                    : boards.map((board) => (
-                      <Table.Tr key={board.id} style={{ cursor: "pointer" }} onClick={() => handleView(board)}>
-                        <Table.Td>
-                          <Text size="sm" fw={500}>{board.title}</Text>
-                        </Table.Td>
-                        <Table.Td>
-                          <BoardStatusBadge status={board.status} />
-                        </Table.Td>
-                        <Table.Td>
-                          <Text size="xs" c="dimmed" ff="monospace">{board.slug}</Text>
-                        </Table.Td>
-                        <Table.Td>
-                          <Text size="xs" c="dimmed" ff="monospace">{board.createdBy.slice(0, 8)}…</Text>
-                        </Table.Td>
-                        <Table.Td>
-                          <Text size="xs" c="dimmed">{dayjs(board.updatedAt).format("DD MMM YYYY")}</Text>
-                        </Table.Td>
-                        <Table.Td onClick={(e) => e.stopPropagation()}>
-                          <Group gap={4} wrap="nowrap" justify="flex-end">
-                            <Tooltip label={t`View board`}>
-                              <ActionIcon
-                                variant="subtle"
-                                size="sm"
-                                onClick={() => handleView(board)}
-                                data-testid={TestSelectors.BUTTON.SALESROOM_BOARD_VIEW(board.id)}
-                              >
-                                <IconEye size={14} />
-                              </ActionIcon>
-                            </Tooltip>
-                            <Tooltip label={t`Delete board`}>
-                              <ActionIcon
-                                variant="subtle"
-                                color="red"
-                                size="sm"
-                                onClick={() => setDeleteBoard(board)}
-                                data-testid={TestSelectors.BUTTON.SALESROOM_BOARD_DELETE(board.id)}
-                              >
-                                <IconTrash size={14} />
-                              </ActionIcon>
-                            </Tooltip>
-                          </Group>
-                        </Table.Td>
-                      </Table.Tr>
-                    ))}
+                {isLoading ? (
+                  Array.from({ length: 5 }).map((_, i) => <SkeletonRow key={i} />)
+                ) : boards.length === 0 ? (
+                  <Table.Tr>
+                    <Table.Td colSpan={6} p={0}>
+                      <EmptyState isSearching={!!statusFilter} />
+                    </Table.Td>
+                  </Table.Tr>
+                ) : (
+                  boards.map((board) => (
+                    <Table.Tr
+                      key={board.id}
+                      style={{ cursor: "pointer" }}
+                      onClick={() => handleView(board)}
+                    >
+                      <Table.Td>
+                        <Text size="sm" fw={500}>
+                          {board.title}
+                        </Text>
+                      </Table.Td>
+                      <Table.Td>
+                        <BoardStatusBadge status={board.status} />
+                      </Table.Td>
+                      <Table.Td>
+                        <Text size="xs" c="dimmed" ff="monospace">
+                          {board.slug}
+                        </Text>
+                      </Table.Td>
+                      <Table.Td>
+                        <Text size="xs" c="dimmed" ff="monospace">
+                          {board.createdBy.slice(0, 8)}…
+                        </Text>
+                      </Table.Td>
+                      <Table.Td>
+                        <Text size="xs" c="dimmed">
+                          {dayjs(board.updatedAt).format("DD MMM YYYY")}
+                        </Text>
+                      </Table.Td>
+                      <Table.Td onClick={(e) => e.stopPropagation()}>
+                        <Group gap={4} wrap="nowrap" justify="flex-end">
+                          <Tooltip label={t`View board`}>
+                            <ActionIcon
+                              variant="subtle"
+                              size="sm"
+                              onClick={() => handleView(board)}
+                              data-testid={TestSelectors.BUTTON.SALESROOM_BOARD_VIEW(board.id)}
+                            >
+                              <IconEye size={14} />
+                            </ActionIcon>
+                          </Tooltip>
+                          <Tooltip label={t`Delete board`}>
+                            <ActionIcon
+                              variant="subtle"
+                              color="red"
+                              size="sm"
+                              onClick={() => setDeleteBoard(board)}
+                              data-testid={TestSelectors.BUTTON.SALESROOM_BOARD_DELETE(board.id)}
+                            >
+                              <IconTrash size={14} />
+                            </ActionIcon>
+                          </Tooltip>
+                        </Group>
+                      </Table.Td>
+                    </Table.Tr>
+                  ))
+                )}
               </Table.Tbody>
             </Table>
           </Paper>

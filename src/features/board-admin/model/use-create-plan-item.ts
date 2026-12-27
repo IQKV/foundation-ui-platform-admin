@@ -12,12 +12,22 @@ export function useCreatePlanItem(tenantKey: string, boardId: string, onSuccess:
     mutationFn: (values: PlanItemFormValues) =>
       salesroomApi.createPlanItem(tenantKey, boardId, toPlanItemCreateRequest(values)),
     onSuccess: () => {
-      notifications.show({ title: "Plan item created", message: "Plan item has been added.", color: "green", icon: createElement(IconCheck, { size: 16 }) });
+      notifications.show({
+        title: "Plan item created",
+        message: "Plan item has been added.",
+        color: "green",
+        icon: createElement(IconCheck, { size: 16 }),
+      });
       void qc.invalidateQueries({ queryKey: ["admin", "salesroom-plan", tenantKey, boardId] });
       onSuccess();
     },
     onError: () => {
-      notifications.show({ title: "Failed", message: "Could not create plan item.", color: "red", icon: createElement(IconX, { size: 16 }) });
+      notifications.show({
+        title: "Failed",
+        message: "Could not create plan item.",
+        color: "red",
+        icon: createElement(IconX, { size: 16 }),
+      });
     },
   });
 }

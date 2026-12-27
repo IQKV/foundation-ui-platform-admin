@@ -12,12 +12,22 @@ export function useCreateBoard(tenantKey: string, onSuccess: () => void) {
     mutationFn: (values: BoardFormValues) =>
       salesroomApi.createBoard(tenantKey, toBoardCreateRequest(values)),
     onSuccess: () => {
-      notifications.show({ title: "Board created", message: "The board has been created.", color: "green", icon: createElement(IconCheck, { size: 16 }) });
+      notifications.show({
+        title: "Board created",
+        message: "The board has been created.",
+        color: "green",
+        icon: createElement(IconCheck, { size: 16 }),
+      });
       void qc.invalidateQueries({ queryKey: ["admin", "salesroom-boards", tenantKey] });
       onSuccess();
     },
     onError: () => {
-      notifications.show({ title: "Creation failed", message: "Could not create the board.", color: "red", icon: createElement(IconX, { size: 16 }) });
+      notifications.show({
+        title: "Creation failed",
+        message: "Could not create the board.",
+        color: "red",
+        icon: createElement(IconX, { size: 16 }),
+      });
     },
   });
 }

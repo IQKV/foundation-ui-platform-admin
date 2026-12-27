@@ -15,7 +15,12 @@ interface CreatePlanItemModalProps {
   onClose: () => void;
 }
 
-export function CreatePlanItemModal({ tenantKey, boardId, opened, onClose }: CreatePlanItemModalProps) {
+export function CreatePlanItemModal({
+  tenantKey,
+  boardId,
+  opened,
+  onClose,
+}: CreatePlanItemModalProps) {
   const form = useForm<PlanItemFormValues>({
     initialValues: emptyPlanItemFormValues(),
     validate: (values) => validateWithZod(buildPlanItemSchema(), values),
@@ -35,23 +40,42 @@ export function CreatePlanItemModal({ tenantKey, boardId, opened, onClose }: Cre
     <Modal
       opened={opened}
       onClose={handleClose}
-      title={<Text fw={600} size="md"><Trans>Add Plan Item</Trans></Text>}
+      title={
+        <Text fw={600} size="md">
+          <Trans>Add Plan Item</Trans>
+        </Text>
+      }
       size="md"
       centered
     >
       <form onSubmit={handleSubmit} data-testid={TestSelectors.MODAL.CREATE_SALESROOM_PLAN_ITEM}>
         <Stack gap="md">
           {mutation.isError && (
-            <Alert icon={<IconAlertCircle size={16} />} color="red" variant="light" title={<Trans>Failed to add plan item</Trans>}>
+            <Alert
+              icon={<IconAlertCircle size={16} />}
+              color="red"
+              variant="light"
+              title={<Trans>Failed to add plan item</Trans>}
+            >
               <Trans>Please check the form and try again.</Trans>
             </Alert>
           )}
           <PlanItemFields form={form} />
           <Group justify="flex-end" gap="sm">
-            <Button variant="subtle" color="gray" onClick={handleClose} disabled={mutation.isPending} data-testid={TestSelectors.BUTTON.CANCEL}>
+            <Button
+              variant="subtle"
+              color="gray"
+              onClick={handleClose}
+              disabled={mutation.isPending}
+              data-testid={TestSelectors.BUTTON.CANCEL}
+            >
               <Trans>Cancel</Trans>
             </Button>
-            <Button type="submit" loading={mutation.isPending} data-testid={TestSelectors.BUTTON.SALESROOM_PLAN_ITEM_CREATE_SUBMIT}>
+            <Button
+              type="submit"
+              loading={mutation.isPending}
+              data-testid={TestSelectors.BUTTON.SALESROOM_PLAN_ITEM_CREATE_SUBMIT}
+            >
               <Trans>Add item</Trans>
             </Button>
           </Group>

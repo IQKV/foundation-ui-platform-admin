@@ -12,12 +12,24 @@ export function useCreateParticipant(tenantKey: string, boardId: string, onSucce
     mutationFn: (values: ParticipantFormValues) =>
       salesroomApi.createParticipant(tenantKey, boardId, toParticipantCreateRequest(values)),
     onSuccess: () => {
-      notifications.show({ title: "Participant added", message: "Participant has been added.", color: "green", icon: createElement(IconCheck, { size: 16 }) });
-      void qc.invalidateQueries({ queryKey: ["admin", "salesroom-participants", tenantKey, boardId] });
+      notifications.show({
+        title: "Participant added",
+        message: "Participant has been added.",
+        color: "green",
+        icon: createElement(IconCheck, { size: 16 }),
+      });
+      void qc.invalidateQueries({
+        queryKey: ["admin", "salesroom-participants", tenantKey, boardId],
+      });
       onSuccess();
     },
     onError: () => {
-      notifications.show({ title: "Failed", message: "Could not add participant.", color: "red", icon: createElement(IconX, { size: 16 }) });
+      notifications.show({
+        title: "Failed",
+        message: "Could not add participant.",
+        color: "red",
+        icon: createElement(IconX, { size: 16 }),
+      });
     },
   });
 }

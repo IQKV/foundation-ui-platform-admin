@@ -16,7 +16,10 @@ import type { Board, Participant, PlanItem, BoardVenue } from "@/entities";
 
 export function buildBoardSchema() {
   return z.object({
-    title: z.string().min(1, t`Title is required`).max(255, t`Title must be 255 characters or less`),
+    title: z
+      .string()
+      .min(1, t`Title is required`)
+      .max(255, t`Title must be 255 characters or less`),
     eventContext: z.string(),
     branding: z.string(),
     formFields: z.string(),
@@ -60,7 +63,10 @@ export function toBoardPatchRequest(values: BoardFormValues): BoardPatchRequest 
 export function buildParticipantSchema() {
   return z.object({
     name: z.string().min(1, t`Name is required`),
-    email: z.string().min(1, t`Email is required`).email(t`Enter a valid email address`),
+    email: z
+      .string()
+      .min(1, t`Email is required`)
+      .email(t`Enter a valid email address`),
     role: z.string(),
     emailGate: z.boolean(),
   });
@@ -77,7 +83,12 @@ export function toParticipantFormValues(p: Participant): ParticipantFormValues {
 }
 
 export function toParticipantCreateRequest(v: ParticipantFormValues): ParticipantCreateRequest {
-  return { name: v.name.trim(), email: v.email.trim(), role: nullIfBlank(v.role), emailGate: v.emailGate };
+  return {
+    name: v.name.trim(),
+    email: v.email.trim(),
+    role: nullIfBlank(v.role),
+    emailGate: v.emailGate,
+  };
 }
 
 export function toParticipantPatchRequest(v: ParticipantFormValues): ParticipantPatchRequest {

@@ -101,8 +101,7 @@ export interface ListBoardsParams {
 
 // ─── Path helpers ─────────────────────────────────────────────────────────────
 
-const boards = (tenantKey: string) =>
-  `/v1/salesroom/admin/${encodeURIComponent(tenantKey)}/boards`;
+const boards = (tenantKey: string) => `/v1/salesroom/admin/${encodeURIComponent(tenantKey)}/boards`;
 
 const board = (tenantKey: string, boardId: string) => `${boards(tenantKey)}/${boardId}`;
 
@@ -173,9 +172,7 @@ export const salesroomApi = {
       .then((r) => r.data),
 
   deleteParticipant: (tenantKey: string, boardId: string, participantId: string): Promise<void> =>
-    httpClient
-      .delete(`${participants(tenantKey, boardId)}/${participantId}`)
-      .then(() => undefined),
+    httpClient.delete(`${participants(tenantKey, boardId)}/${participantId}`).then(() => undefined),
 
   // Plan items
   listPlanItems: (tenantKey: string, boardId: string) =>
@@ -184,15 +181,8 @@ export const salesroomApi = {
   createPlanItem: (tenantKey: string, boardId: string, data: PlanItemCreateRequest) =>
     httpClient.post<PlanItem>(plan(tenantKey, boardId), data).then((r) => r.data),
 
-  patchPlanItem: (
-    tenantKey: string,
-    boardId: string,
-    itemId: string,
-    data: PlanItemPatchRequest,
-  ) =>
-    httpClient
-      .patch<PlanItem>(`${plan(tenantKey, boardId)}/${itemId}`, data)
-      .then((r) => r.data),
+  patchPlanItem: (tenantKey: string, boardId: string, itemId: string, data: PlanItemPatchRequest) =>
+    httpClient.patch<PlanItem>(`${plan(tenantKey, boardId)}/${itemId}`, data).then((r) => r.data),
 
   deletePlanItem: (tenantKey: string, boardId: string, itemId: string): Promise<void> =>
     httpClient.delete(`${plan(tenantKey, boardId)}/${itemId}`).then(() => undefined),

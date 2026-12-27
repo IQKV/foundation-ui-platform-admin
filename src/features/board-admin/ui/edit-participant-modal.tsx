@@ -23,7 +23,13 @@ interface EditParticipantModalProps {
   onClose: () => void;
 }
 
-export function EditParticipantModal({ tenantKey, boardId, participant, opened, onClose }: EditParticipantModalProps) {
+export function EditParticipantModal({
+  tenantKey,
+  boardId,
+  participant,
+  opened,
+  onClose,
+}: EditParticipantModalProps) {
   const form = useForm<ParticipantFormValues>({
     initialValues: emptyParticipantFormValues(),
     validate: (values) => validateWithZod(buildParticipantSchema(), values),
@@ -50,8 +56,14 @@ export function EditParticipantModal({ tenantKey, boardId, participant, opened, 
       onClose={handleClose}
       title={
         <Stack gap={2}>
-          <Text fw={600} size="md"><Trans>Edit Participant</Trans></Text>
-          {participant && <Text size="xs" c="dimmed">{participant.email}</Text>}
+          <Text fw={600} size="md">
+            <Trans>Edit Participant</Trans>
+          </Text>
+          {participant && (
+            <Text size="xs" c="dimmed">
+              {participant.email}
+            </Text>
+          )}
         </Stack>
       }
       size="md"
@@ -60,17 +72,32 @@ export function EditParticipantModal({ tenantKey, boardId, participant, opened, 
       <form onSubmit={handleSubmit} data-testid={TestSelectors.MODAL.EDIT_SALESROOM_PARTICIPANT}>
         <Stack gap="md">
           {mutation.isError && (
-            <Alert icon={<IconAlertCircle size={16} />} color="red" variant="light" title={<Trans>Update failed</Trans>}>
+            <Alert
+              icon={<IconAlertCircle size={16} />}
+              color="red"
+              variant="light"
+              title={<Trans>Update failed</Trans>}
+            >
               <Trans>Please check the form and try again.</Trans>
             </Alert>
           )}
           {/* Email is the identity key — disable editing it after creation */}
           <ParticipantFields form={form} disableEmail />
           <Group justify="flex-end" gap="sm">
-            <Button variant="subtle" color="gray" onClick={handleClose} disabled={mutation.isPending} data-testid={TestSelectors.BUTTON.CANCEL}>
+            <Button
+              variant="subtle"
+              color="gray"
+              onClick={handleClose}
+              disabled={mutation.isPending}
+              data-testid={TestSelectors.BUTTON.CANCEL}
+            >
               <Trans>Cancel</Trans>
             </Button>
-            <Button type="submit" loading={mutation.isPending} data-testid={TestSelectors.BUTTON.SALESROOM_PARTICIPANT_EDIT_SAVE}>
+            <Button
+              type="submit"
+              loading={mutation.isPending}
+              data-testid={TestSelectors.BUTTON.SALESROOM_PARTICIPANT_EDIT_SAVE}
+            >
               <Trans>Save changes</Trans>
             </Button>
           </Group>

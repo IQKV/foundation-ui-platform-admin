@@ -23,7 +23,13 @@ interface EditPlanItemModalProps {
   onClose: () => void;
 }
 
-export function EditPlanItemModal({ tenantKey, boardId, item, opened, onClose }: EditPlanItemModalProps) {
+export function EditPlanItemModal({
+  tenantKey,
+  boardId,
+  item,
+  opened,
+  onClose,
+}: EditPlanItemModalProps) {
   const form = useForm<PlanItemFormValues>({
     initialValues: emptyPlanItemFormValues(),
     validate: (values) => validateWithZod(buildPlanItemSchema(), values),
@@ -48,23 +54,42 @@ export function EditPlanItemModal({ tenantKey, boardId, item, opened, onClose }:
     <Modal
       opened={opened}
       onClose={handleClose}
-      title={<Text fw={600} size="md"><Trans>Edit Plan Item</Trans></Text>}
+      title={
+        <Text fw={600} size="md">
+          <Trans>Edit Plan Item</Trans>
+        </Text>
+      }
       size="md"
       centered
     >
       <form onSubmit={handleSubmit} data-testid={TestSelectors.MODAL.EDIT_SALESROOM_PLAN_ITEM}>
         <Stack gap="md">
           {mutation.isError && (
-            <Alert icon={<IconAlertCircle size={16} />} color="red" variant="light" title={<Trans>Update failed</Trans>}>
+            <Alert
+              icon={<IconAlertCircle size={16} />}
+              color="red"
+              variant="light"
+              title={<Trans>Update failed</Trans>}
+            >
               <Trans>Please check the form and try again.</Trans>
             </Alert>
           )}
           <PlanItemFields form={form} showDone />
           <Group justify="flex-end" gap="sm">
-            <Button variant="subtle" color="gray" onClick={handleClose} disabled={mutation.isPending} data-testid={TestSelectors.BUTTON.CANCEL}>
+            <Button
+              variant="subtle"
+              color="gray"
+              onClick={handleClose}
+              disabled={mutation.isPending}
+              data-testid={TestSelectors.BUTTON.CANCEL}
+            >
               <Trans>Cancel</Trans>
             </Button>
-            <Button type="submit" loading={mutation.isPending} data-testid={TestSelectors.BUTTON.SALESROOM_PLAN_ITEM_EDIT_SAVE}>
+            <Button
+              type="submit"
+              loading={mutation.isPending}
+              data-testid={TestSelectors.BUTTON.SALESROOM_PLAN_ITEM_EDIT_SAVE}
+            >
               <Trans>Save changes</Trans>
             </Button>
           </Group>

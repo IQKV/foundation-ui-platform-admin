@@ -1,4 +1,14 @@
-import { Modal, Stack, Group, Button, Text, Alert, TextInput, NumberInput, Textarea } from "@mantine/core";
+import {
+  Modal,
+  Stack,
+  Group,
+  Button,
+  Text,
+  Alert,
+  TextInput,
+  NumberInput,
+  Textarea,
+} from "@mantine/core";
 import { useForm } from "@mantine/form";
 import { Trans } from "@lingui/react/macro";
 import { useLingui } from "@lingui/react/macro";
@@ -15,7 +25,12 @@ interface AddBoardVenueModalProps {
   onClose: () => void;
 }
 
-export function AddBoardVenueModal({ tenantKey, boardId, opened, onClose }: AddBoardVenueModalProps) {
+export function AddBoardVenueModal({
+  tenantKey,
+  boardId,
+  opened,
+  onClose,
+}: AddBoardVenueModalProps) {
   const { t } = useLingui();
   const form = useForm<BoardVenueFormValues>({
     initialValues: emptyBoardVenueFormValues(),
@@ -36,14 +51,23 @@ export function AddBoardVenueModal({ tenantKey, boardId, opened, onClose }: AddB
     <Modal
       opened={opened}
       onClose={handleClose}
-      title={<Text fw={600} size="md"><Trans>Add Venue to Board</Trans></Text>}
+      title={
+        <Text fw={600} size="md">
+          <Trans>Add Venue to Board</Trans>
+        </Text>
+      }
       size="md"
       centered
     >
       <form onSubmit={handleSubmit} data-testid={TestSelectors.MODAL.ADD_SALESROOM_BOARD_VENUE}>
         <Stack gap="md">
           {mutation.isError && (
-            <Alert icon={<IconAlertCircle size={16} />} color="red" variant="light" title={<Trans>Failed to add venue</Trans>}>
+            <Alert
+              icon={<IconAlertCircle size={16} />}
+              color="red"
+              variant="light"
+              title={<Trans>Failed to add venue</Trans>}
+            >
               <Trans>Please check the form and try again.</Trans>
             </Alert>
           )}
@@ -65,13 +89,25 @@ export function AddBoardVenueModal({ tenantKey, boardId, opened, onClose }: AddB
             min={0}
             value={form.values.position ?? ""}
             error={form.errors.position}
-            onChange={(value) => form.setFieldValue("position", value === "" ? null : Number(value))}
+            onChange={(value) =>
+              form.setFieldValue("position", value === "" ? null : Number(value))
+            }
           />
           <Group justify="flex-end" gap="sm">
-            <Button variant="subtle" color="gray" onClick={handleClose} disabled={mutation.isPending} data-testid={TestSelectors.BUTTON.CANCEL}>
+            <Button
+              variant="subtle"
+              color="gray"
+              onClick={handleClose}
+              disabled={mutation.isPending}
+              data-testid={TestSelectors.BUTTON.CANCEL}
+            >
               <Trans>Cancel</Trans>
             </Button>
-            <Button type="submit" loading={mutation.isPending} data-testid={TestSelectors.BUTTON.SALESROOM_VENUE_ADD_SUBMIT}>
+            <Button
+              type="submit"
+              loading={mutation.isPending}
+              data-testid={TestSelectors.BUTTON.SALESROOM_VENUE_ADD_SUBMIT}
+            >
               <Trans>Add venue</Trans>
             </Button>
           </Group>

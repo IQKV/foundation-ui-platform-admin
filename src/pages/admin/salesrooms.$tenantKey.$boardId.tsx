@@ -91,7 +91,9 @@ function SelectionStateBadge({ state }: { state: string }) {
 function EmptyTabState({ message }: { message: React.ReactNode }) {
   return (
     <Center py={40}>
-      <Text size="sm" c="dimmed">{message}</Text>
+      <Text size="sm" c="dimmed">
+        {message}
+      </Text>
     </Center>
   );
 }
@@ -130,25 +132,41 @@ function SalesroomBoardDetailPage() {
   const patchMutation = usePatchBoard(tenantKey, boardId);
 
   // ── Related data queries ─────────────────────────────────────────────────
-  const { data: venuesData, isLoading: venuesLoading, refetch: refetchVenues } = useQuery({
+  const {
+    data: venuesData,
+    isLoading: venuesLoading,
+    refetch: refetchVenues,
+  } = useQuery({
     queryKey: ["admin", "salesroom-venues", tenantKey, boardId],
     queryFn: () => salesroomApi.listBoardVenues(tenantKey, boardId),
     enabled: !!board,
   });
 
-  const { data: participantsData, isLoading: participantsLoading, refetch: refetchParticipants } = useQuery({
+  const {
+    data: participantsData,
+    isLoading: participantsLoading,
+    refetch: refetchParticipants,
+  } = useQuery({
     queryKey: ["admin", "salesroom-participants", tenantKey, boardId],
     queryFn: () => salesroomApi.listParticipants(tenantKey, boardId),
     enabled: !!board,
   });
 
-  const { data: planData, isLoading: planLoading, refetch: refetchPlan } = useQuery({
+  const {
+    data: planData,
+    isLoading: planLoading,
+    refetch: refetchPlan,
+  } = useQuery({
     queryKey: ["admin", "salesroom-plan", tenantKey, boardId],
     queryFn: () => salesroomApi.listPlanItems(tenantKey, boardId),
     enabled: !!board,
   });
 
-  const { data: selectionsData, isLoading: selectionsLoading, refetch: refetchSelections } = useQuery({
+  const {
+    data: selectionsData,
+    isLoading: selectionsLoading,
+    refetch: refetchSelections,
+  } = useQuery({
     queryKey: ["admin", "salesroom-selections", tenantKey, boardId],
     queryFn: () => salesroomApi.listSelections(tenantKey, boardId),
     enabled: !!board,
@@ -166,11 +184,13 @@ function SalesroomBoardDetailPage() {
   const [editVenue, setEditVenue] = useState<BoardVenue | null>(null);
   const [removeVenue, setRemoveVenue] = useState<BoardVenue | null>(null);
 
-  const [addParticipantOpened, { open: openAddParticipant, close: closeAddParticipant }] = useDisclosure(false);
+  const [addParticipantOpened, { open: openAddParticipant, close: closeAddParticipant }] =
+    useDisclosure(false);
   const [editParticipant, setEditParticipant] = useState<Participant | null>(null);
   const [deleteParticipant, setDeleteParticipant] = useState<Participant | null>(null);
 
-  const [addPlanItemOpened, { open: openAddPlanItem, close: closeAddPlanItem }] = useDisclosure(false);
+  const [addPlanItemOpened, { open: openAddPlanItem, close: closeAddPlanItem }] =
+    useDisclosure(false);
   const [editPlanItem, setEditPlanItem] = useState<PlanItem | null>(null);
   const [deletePlanItem, setDeletePlanItem] = useState<PlanItem | null>(null);
 
@@ -194,9 +214,14 @@ function SalesroomBoardDetailPage() {
       <PageTitle segments={[board?.title ?? t`Board`, t`Salesroom`]} />
       <PageHeader
         title={
-          boardLoading
-            ? <Skeleton height={22} width={220} radius="sm" />
-            : <Group gap="sm">{board?.title}<BoardStatusBadge status={board!.status} /></Group>
+          boardLoading ? (
+            <Skeleton height={22} width={220} radius="sm" />
+          ) : (
+            <Group gap="sm">
+              {board?.title}
+              <BoardStatusBadge status={board!.status} />
+            </Group>
+          )
         }
         breadcrumbs={[
           { label: <Trans>Home</Trans>, to: "/admin/" },
@@ -219,7 +244,13 @@ function SalesroomBoardDetailPage() {
               <ActionIcon
                 variant="default"
                 size="sm"
-                onClick={() => { void refetchBoard(); void refetchVenues(); void refetchParticipants(); void refetchPlan(); void refetchSelections(); }}
+                onClick={() => {
+                  void refetchBoard();
+                  void refetchVenues();
+                  void refetchParticipants();
+                  void refetchPlan();
+                  void refetchSelections();
+                }}
                 data-testid={TestSelectors.BUTTON.SALESROOM_BOARD_DETAIL_REFRESH}
               >
                 <IconRefresh size={14} />
@@ -241,7 +272,13 @@ function SalesroomBoardDetailPage() {
       />
 
       {boardError && (
-        <Alert icon={<IconAlertCircle size={16} />} color="red" variant="light" title={<Trans>Failed to load board</Trans>} mb="md">
+        <Alert
+          icon={<IconAlertCircle size={16} />}
+          color="red"
+          variant="light"
+          title={<Trans>Failed to load board</Trans>}
+          mb="md"
+        >
           <Trans>Could not fetch the board.</Trans>{" "}
           <Button variant="subtle" color="red" size="xs" onClick={() => void refetchBoard()}>
             <Trans>Retry</Trans>
@@ -254,16 +291,56 @@ function SalesroomBoardDetailPage() {
           <Tabs.Tab value="overview" leftSection={<IconLayoutBoard size={14} />}>
             <Trans>Overview</Trans>
           </Tabs.Tab>
-          <Tabs.Tab value="venues" leftSection={<IconStar size={14} />} rightSection={boardVenues.length > 0 ? <Badge size="xs" variant="light">{boardVenues.length}</Badge> : undefined}>
+          <Tabs.Tab
+            value="venues"
+            leftSection={<IconStar size={14} />}
+            rightSection={
+              boardVenues.length > 0 ? (
+                <Badge size="xs" variant="light">
+                  {boardVenues.length}
+                </Badge>
+              ) : undefined
+            }
+          >
             <Trans>Venues</Trans>
           </Tabs.Tab>
-          <Tabs.Tab value="participants" leftSection={<IconUsers size={14} />} rightSection={participants.length > 0 ? <Badge size="xs" variant="light">{participants.length}</Badge> : undefined}>
+          <Tabs.Tab
+            value="participants"
+            leftSection={<IconUsers size={14} />}
+            rightSection={
+              participants.length > 0 ? (
+                <Badge size="xs" variant="light">
+                  {participants.length}
+                </Badge>
+              ) : undefined
+            }
+          >
             <Trans>Participants</Trans>
           </Tabs.Tab>
-          <Tabs.Tab value="plan" leftSection={<IconListCheck size={14} />} rightSection={planItems.length > 0 ? <Badge size="xs" variant="light">{planItems.length}</Badge> : undefined}>
+          <Tabs.Tab
+            value="plan"
+            leftSection={<IconListCheck size={14} />}
+            rightSection={
+              planItems.length > 0 ? (
+                <Badge size="xs" variant="light">
+                  {planItems.length}
+                </Badge>
+              ) : undefined
+            }
+          >
             <Trans>Plan</Trans>
           </Tabs.Tab>
-          <Tabs.Tab value="selections" leftSection={<IconStar size={14} />} rightSection={selections.length > 0 ? <Badge size="xs" variant="light">{selections.length}</Badge> : undefined}>
+          <Tabs.Tab
+            value="selections"
+            leftSection={<IconStar size={14} />}
+            rightSection={
+              selections.length > 0 ? (
+                <Badge size="xs" variant="light">
+                  {selections.length}
+                </Badge>
+              ) : undefined
+            }
+          >
             <Trans>Selections</Trans>
           </Tabs.Tab>
         </Tabs.List>
@@ -280,16 +357,23 @@ function SalesroomBoardDetailPage() {
             <Paper withBorder radius="md" p="lg">
               <Stack gap="md">
                 <Group justify="space-between">
-                  <Text size="sm" fw={600}><Trans>Board details</Trans></Text>
+                  <Text size="sm" fw={600}>
+                    <Trans>Board details</Trans>
+                  </Text>
                   <Text size="xs" c="dimmed">
                     <Trans>Updated {dayjs(board?.updatedAt).format("DD MMM YYYY HH:mm")}</Trans>
                   </Text>
                 </Group>
                 <Divider />
-                {boardLoading
-                  ? <Stack gap="sm">{[80, 60, 55, 50].map((w, i) => <Skeleton key={i} height={36} width={`${w}%`} radius="sm" />)}</Stack>
-                  : <BoardFields form={form} />
-                }
+                {boardLoading ? (
+                  <Stack gap="sm">
+                    {[80, 60, 55, 50].map((w, i) => (
+                      <Skeleton key={i} height={36} width={`${w}%`} radius="sm" />
+                    ))}
+                  </Stack>
+                ) : (
+                  <BoardFields form={form} />
+                )}
                 <Group justify="flex-end">
                   <Button
                     leftSection={<IconDeviceFloppy size={14} />}
@@ -307,22 +391,84 @@ function SalesroomBoardDetailPage() {
             <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
               <Paper withBorder radius="md" p="md">
                 <Stack gap={6}>
-                  <Text size="xs" fw={600} tt="uppercase" c="dimmed"><Trans>Identifiers</Trans></Text>
+                  <Text size="xs" fw={600} tt="uppercase" c="dimmed">
+                    <Trans>Identifiers</Trans>
+                  </Text>
                   <Divider />
-                  <Group gap={4}><Text size="xs" c="dimmed"><Trans>ID:</Trans></Text><Text size="xs" ff="monospace">{board?.id ?? "—"}</Text></Group>
-                  <Group gap={4}><Text size="xs" c="dimmed"><Trans>Slug:</Trans></Text><Text size="xs" ff="monospace">{board?.slug ?? "—"}</Text></Group>
-                  <Group gap={4}><Text size="xs" c="dimmed"><Trans>Share token:</Trans></Text><Text size="xs" ff="monospace">{board?.shareToken ?? "—"}</Text></Group>
-                  <Group gap={4}><Text size="xs" c="dimmed"><Trans>Created by:</Trans></Text><Text size="xs" ff="monospace">{board?.createdBy ?? "—"}</Text></Group>
+                  <Group gap={4}>
+                    <Text size="xs" c="dimmed">
+                      <Trans>ID:</Trans>
+                    </Text>
+                    <Text size="xs" ff="monospace">
+                      {board?.id ?? "—"}
+                    </Text>
+                  </Group>
+                  <Group gap={4}>
+                    <Text size="xs" c="dimmed">
+                      <Trans>Slug:</Trans>
+                    </Text>
+                    <Text size="xs" ff="monospace">
+                      {board?.slug ?? "—"}
+                    </Text>
+                  </Group>
+                  <Group gap={4}>
+                    <Text size="xs" c="dimmed">
+                      <Trans>Share token:</Trans>
+                    </Text>
+                    <Text size="xs" ff="monospace">
+                      {board?.shareToken ?? "—"}
+                    </Text>
+                  </Group>
+                  <Group gap={4}>
+                    <Text size="xs" c="dimmed">
+                      <Trans>Created by:</Trans>
+                    </Text>
+                    <Text size="xs" ff="monospace">
+                      {board?.createdBy ?? "—"}
+                    </Text>
+                  </Group>
                 </Stack>
               </Paper>
               <Paper withBorder radius="md" p="md">
                 <Stack gap={6}>
-                  <Text size="xs" fw={600} tt="uppercase" c="dimmed"><Trans>Timeline</Trans></Text>
+                  <Text size="xs" fw={600} tt="uppercase" c="dimmed">
+                    <Trans>Timeline</Trans>
+                  </Text>
                   <Divider />
-                  <Group gap={4}><Text size="xs" c="dimmed"><Trans>Created:</Trans></Text><Text size="xs">{board ? dayjs(board.createdAt).format("DD MMM YYYY HH:mm") : "—"}</Text></Group>
-                  <Group gap={4}><Text size="xs" c="dimmed"><Trans>Updated:</Trans></Text><Text size="xs">{board ? dayjs(board.updatedAt).format("DD MMM YYYY HH:mm") : "—"}</Text></Group>
-                  <Group gap={4}><Text size="xs" c="dimmed"><Trans>Shared:</Trans></Text><Text size="xs">{board?.sharedAt ? dayjs(board.sharedAt).format("DD MMM YYYY HH:mm") : "—"}</Text></Group>
-                  <Group gap={4}><Text size="xs" c="dimmed"><Trans>Approved:</Trans></Text><Text size="xs">{board?.approvedAt ? dayjs(board.approvedAt).format("DD MMM YYYY HH:mm") : "—"}</Text></Group>
+                  <Group gap={4}>
+                    <Text size="xs" c="dimmed">
+                      <Trans>Created:</Trans>
+                    </Text>
+                    <Text size="xs">
+                      {board ? dayjs(board.createdAt).format("DD MMM YYYY HH:mm") : "—"}
+                    </Text>
+                  </Group>
+                  <Group gap={4}>
+                    <Text size="xs" c="dimmed">
+                      <Trans>Updated:</Trans>
+                    </Text>
+                    <Text size="xs">
+                      {board ? dayjs(board.updatedAt).format("DD MMM YYYY HH:mm") : "—"}
+                    </Text>
+                  </Group>
+                  <Group gap={4}>
+                    <Text size="xs" c="dimmed">
+                      <Trans>Shared:</Trans>
+                    </Text>
+                    <Text size="xs">
+                      {board?.sharedAt ? dayjs(board.sharedAt).format("DD MMM YYYY HH:mm") : "—"}
+                    </Text>
+                  </Group>
+                  <Group gap={4}>
+                    <Text size="xs" c="dimmed">
+                      <Trans>Approved:</Trans>
+                    </Text>
+                    <Text size="xs">
+                      {board?.approvedAt
+                        ? dayjs(board.approvedAt).format("DD MMM YYYY HH:mm")
+                        : "—"}
+                    </Text>
+                  </Group>
                 </Stack>
               </Paper>
             </SimpleGrid>
@@ -347,46 +493,94 @@ function SalesroomBoardDetailPage() {
               <Table highlightOnHover verticalSpacing="sm" horizontalSpacing="md">
                 <Table.Thead>
                   <Table.Tr>
-                    <Table.Th><Trans>Position</Trans></Table.Th>
-                    <Table.Th><Trans>Venue ID</Trans></Table.Th>
-                    <Table.Th><Trans>Annotation</Trans></Table.Th>
-                    <Table.Th><Trans>Added</Trans></Table.Th>
+                    <Table.Th>
+                      <Trans>Position</Trans>
+                    </Table.Th>
+                    <Table.Th>
+                      <Trans>Venue ID</Trans>
+                    </Table.Th>
+                    <Table.Th>
+                      <Trans>Annotation</Trans>
+                    </Table.Th>
+                    <Table.Th>
+                      <Trans>Added</Trans>
+                    </Table.Th>
                     <Table.Th />
                   </Table.Tr>
                 </Table.Thead>
                 <Table.Tbody>
-                  {venuesLoading
-                    ? Array.from({ length: 3 }).map((_, i) => (
+                  {venuesLoading ? (
+                    Array.from({ length: 3 }).map((_, i) => (
                       <Table.Tr key={i}>
                         {[8, 30, 40, 15, 8].map((w, j) => (
-                          <Table.Td key={j}><Skeleton height={14} width={`${w}%`} radius="sm" /></Table.Td>
+                          <Table.Td key={j}>
+                            <Skeleton height={14} width={`${w}%`} radius="sm" />
+                          </Table.Td>
                         ))}
                       </Table.Tr>
                     ))
-                    : boardVenues.length === 0
-                      ? <Table.Tr><Table.Td colSpan={5} p={0}><EmptyTabState message={<Trans>No venues on this board yet.</Trans>} /></Table.Td></Table.Tr>
-                      : boardVenues.map((bv) => (
-                        <Table.Tr key={bv.id}>
-                          <Table.Td><Badge variant="outline" size="sm" color="gray">{bv.position}</Badge></Table.Td>
-                          <Table.Td><Text size="xs" ff="monospace">{bv.venueId ?? "—"}</Text></Table.Td>
-                          <Table.Td><Text size="sm" lineClamp={1}>{bv.annotation ?? <Text size="xs" c="dimmed" component="span">—</Text>}</Text></Table.Td>
-                          <Table.Td><Text size="xs" c="dimmed">{dayjs(bv.createdAt).format("DD MMM YYYY")}</Text></Table.Td>
-                          <Table.Td>
-                            <Group gap={4} wrap="nowrap" justify="flex-end">
-                              <Tooltip label={t`Edit`}>
-                                <ActionIcon variant="subtle" size="sm" onClick={() => setEditVenue(bv)} data-testid={TestSelectors.BUTTON.SALESROOM_VENUE_EDIT(bv.id)}>
-                                  <IconEdit size={14} />
-                                </ActionIcon>
-                              </Tooltip>
-                              <Tooltip label={t`Remove`}>
-                                <ActionIcon variant="subtle" color="red" size="sm" disabled={isLocked} onClick={() => setRemoveVenue(bv)} data-testid={TestSelectors.BUTTON.SALESROOM_VENUE_REMOVE(bv.id)}>
-                                  <IconTrash size={14} />
-                                </ActionIcon>
-                              </Tooltip>
-                            </Group>
-                          </Table.Td>
-                        </Table.Tr>
-                      ))}
+                  ) : boardVenues.length === 0 ? (
+                    <Table.Tr>
+                      <Table.Td colSpan={5} p={0}>
+                        <EmptyTabState message={<Trans>No venues on this board yet.</Trans>} />
+                      </Table.Td>
+                    </Table.Tr>
+                  ) : (
+                    boardVenues.map((bv) => (
+                      <Table.Tr key={bv.id}>
+                        <Table.Td>
+                          <Badge variant="outline" size="sm" color="gray">
+                            {bv.position}
+                          </Badge>
+                        </Table.Td>
+                        <Table.Td>
+                          <Text size="xs" ff="monospace">
+                            {bv.venueId ?? "—"}
+                          </Text>
+                        </Table.Td>
+                        <Table.Td>
+                          <Text size="sm" lineClamp={1}>
+                            {bv.annotation ?? (
+                              <Text size="xs" c="dimmed" component="span">
+                                —
+                              </Text>
+                            )}
+                          </Text>
+                        </Table.Td>
+                        <Table.Td>
+                          <Text size="xs" c="dimmed">
+                            {dayjs(bv.createdAt).format("DD MMM YYYY")}
+                          </Text>
+                        </Table.Td>
+                        <Table.Td>
+                          <Group gap={4} wrap="nowrap" justify="flex-end">
+                            <Tooltip label={t`Edit`}>
+                              <ActionIcon
+                                variant="subtle"
+                                size="sm"
+                                onClick={() => setEditVenue(bv)}
+                                data-testid={TestSelectors.BUTTON.SALESROOM_VENUE_EDIT(bv.id)}
+                              >
+                                <IconEdit size={14} />
+                              </ActionIcon>
+                            </Tooltip>
+                            <Tooltip label={t`Remove`}>
+                              <ActionIcon
+                                variant="subtle"
+                                color="red"
+                                size="sm"
+                                disabled={isLocked}
+                                onClick={() => setRemoveVenue(bv)}
+                                data-testid={TestSelectors.BUTTON.SALESROOM_VENUE_REMOVE(bv.id)}
+                              >
+                                <IconTrash size={14} />
+                              </ActionIcon>
+                            </Tooltip>
+                          </Group>
+                        </Table.Td>
+                      </Table.Tr>
+                    ))
+                  )}
                 </Table.Tbody>
               </Table>
             </Paper>
@@ -410,54 +604,102 @@ function SalesroomBoardDetailPage() {
               <Table highlightOnHover verticalSpacing="sm" horizontalSpacing="md">
                 <Table.Thead>
                   <Table.Tr>
-                    <Table.Th><Trans>Name</Trans></Table.Th>
-                    <Table.Th><Trans>Email</Trans></Table.Th>
-                    <Table.Th><Trans>Role</Trans></Table.Th>
-                    <Table.Th><Trans>Email gate</Trans></Table.Th>
-                    <Table.Th><Trans>Opened</Trans></Table.Th>
+                    <Table.Th>
+                      <Trans>Name</Trans>
+                    </Table.Th>
+                    <Table.Th>
+                      <Trans>Email</Trans>
+                    </Table.Th>
+                    <Table.Th>
+                      <Trans>Role</Trans>
+                    </Table.Th>
+                    <Table.Th>
+                      <Trans>Email gate</Trans>
+                    </Table.Th>
+                    <Table.Th>
+                      <Trans>Opened</Trans>
+                    </Table.Th>
                     <Table.Th />
                   </Table.Tr>
                 </Table.Thead>
                 <Table.Tbody>
-                  {participantsLoading
-                    ? Array.from({ length: 3 }).map((_, i) => (
+                  {participantsLoading ? (
+                    Array.from({ length: 3 }).map((_, i) => (
                       <Table.Tr key={i}>
                         {[25, 30, 15, 10, 15, 8].map((w, j) => (
-                          <Table.Td key={j}><Skeleton height={14} width={`${w}%`} radius="sm" /></Table.Td>
+                          <Table.Td key={j}>
+                            <Skeleton height={14} width={`${w}%`} radius="sm" />
+                          </Table.Td>
                         ))}
                       </Table.Tr>
                     ))
-                    : participants.length === 0
-                      ? <Table.Tr><Table.Td colSpan={6} p={0}><EmptyTabState message={<Trans>No participants on this board yet.</Trans>} /></Table.Td></Table.Tr>
-                      : participants.map((p) => (
-                        <Table.Tr key={p.id}>
-                          <Table.Td><Text size="sm" fw={500}>{p.name}</Text></Table.Td>
-                          <Table.Td><Text size="sm">{p.email}</Text></Table.Td>
-                          <Table.Td><Text size="sm" c="dimmed">{p.role ?? "—"}</Text></Table.Td>
-                          <Table.Td>
-                            <Switch size="xs" checked={p.emailGate} readOnly aria-label={t`Email gate`} />
-                          </Table.Td>
-                          <Table.Td>
-                            <Text size="xs" c="dimmed">
-                              {p.openedAt ? dayjs(p.openedAt).format("DD MMM YYYY HH:mm") : "—"}
-                            </Text>
-                          </Table.Td>
-                          <Table.Td>
-                            <Group gap={4} wrap="nowrap" justify="flex-end">
-                              <Tooltip label={t`Edit`}>
-                                <ActionIcon variant="subtle" size="sm" onClick={() => setEditParticipant(p)} data-testid={TestSelectors.BUTTON.SALESROOM_PARTICIPANT_EDIT(p.id)}>
-                                  <IconEdit size={14} />
-                                </ActionIcon>
-                              </Tooltip>
-                              <Tooltip label={t`Remove`}>
-                                <ActionIcon variant="subtle" color="red" size="sm" onClick={() => setDeleteParticipant(p)} data-testid={TestSelectors.BUTTON.SALESROOM_PARTICIPANT_DELETE(p.id)}>
-                                  <IconTrash size={14} />
-                                </ActionIcon>
-                              </Tooltip>
-                            </Group>
-                          </Table.Td>
-                        </Table.Tr>
-                      ))}
+                  ) : participants.length === 0 ? (
+                    <Table.Tr>
+                      <Table.Td colSpan={6} p={0}>
+                        <EmptyTabState
+                          message={<Trans>No participants on this board yet.</Trans>}
+                        />
+                      </Table.Td>
+                    </Table.Tr>
+                  ) : (
+                    participants.map((p) => (
+                      <Table.Tr key={p.id}>
+                        <Table.Td>
+                          <Text size="sm" fw={500}>
+                            {p.name}
+                          </Text>
+                        </Table.Td>
+                        <Table.Td>
+                          <Text size="sm">{p.email}</Text>
+                        </Table.Td>
+                        <Table.Td>
+                          <Text size="sm" c="dimmed">
+                            {p.role ?? "—"}
+                          </Text>
+                        </Table.Td>
+                        <Table.Td>
+                          <Switch
+                            size="xs"
+                            checked={p.emailGate}
+                            readOnly
+                            aria-label={t`Email gate`}
+                          />
+                        </Table.Td>
+                        <Table.Td>
+                          <Text size="xs" c="dimmed">
+                            {p.openedAt ? dayjs(p.openedAt).format("DD MMM YYYY HH:mm") : "—"}
+                          </Text>
+                        </Table.Td>
+                        <Table.Td>
+                          <Group gap={4} wrap="nowrap" justify="flex-end">
+                            <Tooltip label={t`Edit`}>
+                              <ActionIcon
+                                variant="subtle"
+                                size="sm"
+                                onClick={() => setEditParticipant(p)}
+                                data-testid={TestSelectors.BUTTON.SALESROOM_PARTICIPANT_EDIT(p.id)}
+                              >
+                                <IconEdit size={14} />
+                              </ActionIcon>
+                            </Tooltip>
+                            <Tooltip label={t`Remove`}>
+                              <ActionIcon
+                                variant="subtle"
+                                color="red"
+                                size="sm"
+                                onClick={() => setDeleteParticipant(p)}
+                                data-testid={TestSelectors.BUTTON.SALESROOM_PARTICIPANT_DELETE(
+                                  p.id,
+                                )}
+                              >
+                                <IconTrash size={14} />
+                              </ActionIcon>
+                            </Tooltip>
+                          </Group>
+                        </Table.Td>
+                      </Table.Tr>
+                    ))
+                  )}
                 </Table.Tbody>
               </Table>
             </Paper>
@@ -481,54 +723,95 @@ function SalesroomBoardDetailPage() {
               <Table highlightOnHover verticalSpacing="sm" horizontalSpacing="md">
                 <Table.Thead>
                   <Table.Tr>
-                    <Table.Th><Trans>Pos</Trans></Table.Th>
-                    <Table.Th><Trans>Title</Trans></Table.Th>
-                    <Table.Th><Trans>Owner side</Trans></Table.Th>
-                    <Table.Th><Trans>Due date</Trans></Table.Th>
-                    <Table.Th><Trans>Done</Trans></Table.Th>
+                    <Table.Th>
+                      <Trans>Pos</Trans>
+                    </Table.Th>
+                    <Table.Th>
+                      <Trans>Title</Trans>
+                    </Table.Th>
+                    <Table.Th>
+                      <Trans>Owner side</Trans>
+                    </Table.Th>
+                    <Table.Th>
+                      <Trans>Due date</Trans>
+                    </Table.Th>
+                    <Table.Th>
+                      <Trans>Done</Trans>
+                    </Table.Th>
                     <Table.Th />
                   </Table.Tr>
                 </Table.Thead>
                 <Table.Tbody>
-                  {planLoading
-                    ? Array.from({ length: 3 }).map((_, i) => (
+                  {planLoading ? (
+                    Array.from({ length: 3 }).map((_, i) => (
                       <Table.Tr key={i}>
                         {[8, 35, 15, 15, 8, 8].map((w, j) => (
-                          <Table.Td key={j}><Skeleton height={14} width={`${w}%`} radius="sm" /></Table.Td>
+                          <Table.Td key={j}>
+                            <Skeleton height={14} width={`${w}%`} radius="sm" />
+                          </Table.Td>
                         ))}
                       </Table.Tr>
                     ))
-                    : planItems.length === 0
-                      ? <Table.Tr><Table.Td colSpan={6} p={0}><EmptyTabState message={<Trans>No plan items yet.</Trans>} /></Table.Td></Table.Tr>
-                      : planItems.map((item) => (
-                        <Table.Tr key={item.id}>
-                          <Table.Td><Text size="xs" c="dimmed">{item.position}</Text></Table.Td>
-                          <Table.Td><Text size="sm">{item.title}</Text></Table.Td>
-                          <Table.Td>
-                            <Badge variant="light" color="gray" size="sm">{item.ownerSide}</Badge>
-                          </Table.Td>
-                          <Table.Td>
-                            <Text size="xs" c="dimmed">{item.dueDate ?? "—"}</Text>
-                          </Table.Td>
-                          <Table.Td>
-                            <Switch size="xs" checked={item.done} readOnly aria-label={t`Done`} />
-                          </Table.Td>
-                          <Table.Td>
-                            <Group gap={4} wrap="nowrap" justify="flex-end">
-                              <Tooltip label={t`Edit`}>
-                                <ActionIcon variant="subtle" size="sm" onClick={() => setEditPlanItem(item)} data-testid={TestSelectors.BUTTON.SALESROOM_PLAN_ITEM_EDIT(item.id)}>
-                                  <IconEdit size={14} />
-                                </ActionIcon>
-                              </Tooltip>
-                              <Tooltip label={t`Delete`}>
-                                <ActionIcon variant="subtle" color="red" size="sm" onClick={() => setDeletePlanItem(item)} data-testid={TestSelectors.BUTTON.SALESROOM_PLAN_ITEM_DELETE(item.id)}>
-                                  <IconTrash size={14} />
-                                </ActionIcon>
-                              </Tooltip>
-                            </Group>
-                          </Table.Td>
-                        </Table.Tr>
-                      ))}
+                  ) : planItems.length === 0 ? (
+                    <Table.Tr>
+                      <Table.Td colSpan={6} p={0}>
+                        <EmptyTabState message={<Trans>No plan items yet.</Trans>} />
+                      </Table.Td>
+                    </Table.Tr>
+                  ) : (
+                    planItems.map((item) => (
+                      <Table.Tr key={item.id}>
+                        <Table.Td>
+                          <Text size="xs" c="dimmed">
+                            {item.position}
+                          </Text>
+                        </Table.Td>
+                        <Table.Td>
+                          <Text size="sm">{item.title}</Text>
+                        </Table.Td>
+                        <Table.Td>
+                          <Badge variant="light" color="gray" size="sm">
+                            {item.ownerSide}
+                          </Badge>
+                        </Table.Td>
+                        <Table.Td>
+                          <Text size="xs" c="dimmed">
+                            {item.dueDate ?? "—"}
+                          </Text>
+                        </Table.Td>
+                        <Table.Td>
+                          <Switch size="xs" checked={item.done} readOnly aria-label={t`Done`} />
+                        </Table.Td>
+                        <Table.Td>
+                          <Group gap={4} wrap="nowrap" justify="flex-end">
+                            <Tooltip label={t`Edit`}>
+                              <ActionIcon
+                                variant="subtle"
+                                size="sm"
+                                onClick={() => setEditPlanItem(item)}
+                                data-testid={TestSelectors.BUTTON.SALESROOM_PLAN_ITEM_EDIT(item.id)}
+                              >
+                                <IconEdit size={14} />
+                              </ActionIcon>
+                            </Tooltip>
+                            <Tooltip label={t`Delete`}>
+                              <ActionIcon
+                                variant="subtle"
+                                color="red"
+                                size="sm"
+                                onClick={() => setDeletePlanItem(item)}
+                                data-testid={TestSelectors.BUTTON.SALESROOM_PLAN_ITEM_DELETE(
+                                  item.id,
+                                )}
+                              >
+                                <IconTrash size={14} />
+                              </ActionIcon>
+                            </Tooltip>
+                          </Group>
+                        </Table.Td>
+                      </Table.Tr>
+                    ))
+                  )}
                 </Table.Tbody>
               </Table>
             </Paper>
@@ -553,44 +836,72 @@ function SalesroomBoardDetailPage() {
               <Table highlightOnHover verticalSpacing="sm" horizontalSpacing="md">
                 <Table.Thead>
                   <Table.Tr>
-                    <Table.Th><Trans>Participant</Trans></Table.Th>
-                    <Table.Th><Trans>Board venue</Trans></Table.Th>
-                    <Table.Th><Trans>State</Trans></Table.Th>
-                    <Table.Th><Trans>Updated</Trans></Table.Th>
+                    <Table.Th>
+                      <Trans>Participant</Trans>
+                    </Table.Th>
+                    <Table.Th>
+                      <Trans>Board venue</Trans>
+                    </Table.Th>
+                    <Table.Th>
+                      <Trans>State</Trans>
+                    </Table.Th>
+                    <Table.Th>
+                      <Trans>Updated</Trans>
+                    </Table.Th>
                   </Table.Tr>
                 </Table.Thead>
                 <Table.Tbody>
-                  {selectionsLoading
-                    ? Array.from({ length: 3 }).map((_, i) => (
+                  {selectionsLoading ? (
+                    Array.from({ length: 3 }).map((_, i) => (
                       <Table.Tr key={i}>
                         {[25, 25, 15, 20].map((w, j) => (
-                          <Table.Td key={j}><Skeleton height={14} width={`${w}%`} radius="sm" /></Table.Td>
+                          <Table.Td key={j}>
+                            <Skeleton height={14} width={`${w}%`} radius="sm" />
+                          </Table.Td>
                         ))}
                       </Table.Tr>
                     ))
-                    : selections.length === 0
-                      ? <Table.Tr><Table.Td colSpan={4} p={0}><EmptyTabState message={<Trans>No selections recorded yet.</Trans>} /></Table.Td></Table.Tr>
-                      : selections.map((sel) => {
-                        const participant = participantById(sel.participantId);
-                        const venue = venueById(sel.boardVenueId);
-                        return (
-                          <Table.Tr key={sel.id}>
-                            <Table.Td>
-                              <Stack gap={0}>
-                                <Text size="sm">{participant?.name ?? sel.participantId.slice(0, 8) + "…"}</Text>
-                                {participant && <Text size="xs" c="dimmed">{participant.email}</Text>}
-                              </Stack>
-                            </Table.Td>
-                            <Table.Td>
-                              <Text size="xs" ff="monospace">
-                                {venue ? `pos ${venue.position}` : sel.boardVenueId.slice(0, 8) + "…"}
+                  ) : selections.length === 0 ? (
+                    <Table.Tr>
+                      <Table.Td colSpan={4} p={0}>
+                        <EmptyTabState message={<Trans>No selections recorded yet.</Trans>} />
+                      </Table.Td>
+                    </Table.Tr>
+                  ) : (
+                    selections.map((sel) => {
+                      const participant = participantById(sel.participantId);
+                      const venue = venueById(sel.boardVenueId);
+                      return (
+                        <Table.Tr key={sel.id}>
+                          <Table.Td>
+                            <Stack gap={0}>
+                              <Text size="sm">
+                                {participant?.name ?? sel.participantId.slice(0, 8) + "…"}
                               </Text>
-                            </Table.Td>
-                            <Table.Td><SelectionStateBadge state={sel.state} /></Table.Td>
-                            <Table.Td><Text size="xs" c="dimmed">{dayjs(sel.updatedAt).format("DD MMM YYYY HH:mm")}</Text></Table.Td>
-                          </Table.Tr>
-                        );
-                      })}
+                              {participant && (
+                                <Text size="xs" c="dimmed">
+                                  {participant.email}
+                                </Text>
+                              )}
+                            </Stack>
+                          </Table.Td>
+                          <Table.Td>
+                            <Text size="xs" ff="monospace">
+                              {venue ? `pos ${venue.position}` : sel.boardVenueId.slice(0, 8) + "…"}
+                            </Text>
+                          </Table.Td>
+                          <Table.Td>
+                            <SelectionStateBadge state={sel.state} />
+                          </Table.Td>
+                          <Table.Td>
+                            <Text size="xs" c="dimmed">
+                              {dayjs(sel.updatedAt).format("DD MMM YYYY HH:mm")}
+                            </Text>
+                          </Table.Td>
+                        </Table.Tr>
+                      );
+                    })
+                  )}
                 </Table.Tbody>
               </Table>
             </Paper>

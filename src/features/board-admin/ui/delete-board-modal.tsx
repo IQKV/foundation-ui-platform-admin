@@ -12,8 +12,17 @@ interface DeleteBoardModalProps {
   onDeleted?: () => void;
 }
 
-export function DeleteBoardModal({ tenantKey, board, opened, onClose, onDeleted }: DeleteBoardModalProps) {
-  const mutation = useDeleteBoard(tenantKey, () => { onDeleted?.(); onClose(); });
+export function DeleteBoardModal({
+  tenantKey,
+  board,
+  opened,
+  onClose,
+  onDeleted,
+}: DeleteBoardModalProps) {
+  const mutation = useDeleteBoard(tenantKey, () => {
+    onDeleted?.();
+    onClose();
+  });
 
   function handleClose() {
     mutation.reset();
@@ -24,13 +33,22 @@ export function DeleteBoardModal({ tenantKey, board, opened, onClose, onDeleted 
     <Modal
       opened={opened}
       onClose={handleClose}
-      title={<Text fw={600} size="md"><Trans>Delete Board</Trans></Text>}
+      title={
+        <Text fw={600} size="md">
+          <Trans>Delete Board</Trans>
+        </Text>
+      }
       size="sm"
       centered
     >
       <Stack gap="md" data-testid={TestSelectors.MODAL.DELETE_SALESROOM_BOARD}>
         {mutation.isError && (
-          <Alert icon={<IconAlertCircle size={16} />} color="red" variant="light" title={<Trans>Delete failed</Trans>}>
+          <Alert
+            icon={<IconAlertCircle size={16} />}
+            color="red"
+            variant="light"
+            title={<Trans>Delete failed</Trans>}
+          >
             <Trans>Could not delete the board. Please try again.</Trans>
           </Alert>
         )}
@@ -41,10 +59,21 @@ export function DeleteBoardModal({ tenantKey, board, opened, onClose, onDeleted 
           </Trans>
         </Text>
         <Group justify="flex-end" gap="sm">
-          <Button variant="subtle" color="gray" onClick={handleClose} disabled={mutation.isPending} data-testid={TestSelectors.BUTTON.CANCEL}>
+          <Button
+            variant="subtle"
+            color="gray"
+            onClick={handleClose}
+            disabled={mutation.isPending}
+            data-testid={TestSelectors.BUTTON.CANCEL}
+          >
             <Trans>Cancel</Trans>
           </Button>
-          <Button color="red" loading={mutation.isPending} onClick={() => board && mutation.mutate(board.id)} data-testid={TestSelectors.BUTTON.SALESROOM_BOARD_DELETE_CONFIRM}>
+          <Button
+            color="red"
+            loading={mutation.isPending}
+            onClick={() => board && mutation.mutate(board.id)}
+            data-testid={TestSelectors.BUTTON.SALESROOM_BOARD_DELETE_CONFIRM}
+          >
             <Trans>Delete</Trans>
           </Button>
         </Group>

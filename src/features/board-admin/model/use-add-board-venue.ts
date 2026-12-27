@@ -12,12 +12,22 @@ export function useAddBoardVenue(tenantKey: string, boardId: string, onSuccess: 
     mutationFn: (values: BoardVenueFormValues) =>
       salesroomApi.addBoardVenue(tenantKey, boardId, toBoardVenueAddRequest(values)),
     onSuccess: () => {
-      notifications.show({ title: "Venue added", message: "Venue has been added to the board.", color: "green", icon: createElement(IconCheck, { size: 16 }) });
+      notifications.show({
+        title: "Venue added",
+        message: "Venue has been added to the board.",
+        color: "green",
+        icon: createElement(IconCheck, { size: 16 }),
+      });
       void qc.invalidateQueries({ queryKey: ["admin", "salesroom-venues", tenantKey, boardId] });
       onSuccess();
     },
     onError: () => {
-      notifications.show({ title: "Failed", message: "Could not add venue to board.", color: "red", icon: createElement(IconX, { size: 16 }) });
+      notifications.show({
+        title: "Failed",
+        message: "Could not add venue to board.",
+        color: "red",
+        icon: createElement(IconX, { size: 16 }),
+      });
     },
   });
 }

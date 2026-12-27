@@ -12,12 +12,24 @@ export function useUpsertSelection(tenantKey: string, boardId: string, onSuccess
     mutationFn: (values: SelectionFormValues) =>
       salesroomApi.upsertSelection(tenantKey, boardId, toSelectionUpsertRequest(values)),
     onSuccess: () => {
-      notifications.show({ title: "Selection saved", message: "Selection has been recorded.", color: "green", icon: createElement(IconCheck, { size: 16 }) });
-      void qc.invalidateQueries({ queryKey: ["admin", "salesroom-selections", tenantKey, boardId] });
+      notifications.show({
+        title: "Selection saved",
+        message: "Selection has been recorded.",
+        color: "green",
+        icon: createElement(IconCheck, { size: 16 }),
+      });
+      void qc.invalidateQueries({
+        queryKey: ["admin", "salesroom-selections", tenantKey, boardId],
+      });
       onSuccess();
     },
     onError: () => {
-      notifications.show({ title: "Failed", message: "Could not save selection.", color: "red", icon: createElement(IconX, { size: 16 }) });
+      notifications.show({
+        title: "Failed",
+        message: "Could not save selection.",
+        color: "red",
+        icon: createElement(IconX, { size: 16 }),
+      });
     },
   });
 }

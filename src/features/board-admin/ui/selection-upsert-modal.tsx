@@ -52,7 +52,9 @@ export function SelectionUpsertModal({
 
   const venueOptions = boardVenues.map((bv) => ({
     value: bv.id,
-    label: bv.venueId ? `Venue ${bv.venueId.slice(0, 8)}… (pos ${bv.position})` : `Board venue pos ${bv.position}`,
+    label: bv.venueId
+      ? `Venue ${bv.venueId.slice(0, 8)}… (pos ${bv.position})`
+      : `Board venue pos ${bv.position}`,
   }));
 
   const participantOptions = participants.map((p) => ({
@@ -64,14 +66,23 @@ export function SelectionUpsertModal({
     <Modal
       opened={opened}
       onClose={handleClose}
-      title={<Text fw={600} size="md"><Trans>Record Selection</Trans></Text>}
+      title={
+        <Text fw={600} size="md">
+          <Trans>Record Selection</Trans>
+        </Text>
+      }
       size="md"
       centered
     >
       <form onSubmit={handleSubmit} data-testid={TestSelectors.MODAL.UPSERT_SALESROOM_SELECTION}>
         <Stack gap="md">
           {mutation.isError && (
-            <Alert icon={<IconAlertCircle size={16} />} color="red" variant="light" title={<Trans>Failed to save selection</Trans>}>
+            <Alert
+              icon={<IconAlertCircle size={16} />}
+              color="red"
+              variant="light"
+              title={<Trans>Failed to save selection</Trans>}
+            >
               <Trans>Please check the form and try again.</Trans>
             </Alert>
           )}
@@ -96,10 +107,20 @@ export function SelectionUpsertModal({
             {...form.getInputProps("state")}
           />
           <Group justify="flex-end" gap="sm">
-            <Button variant="subtle" color="gray" onClick={handleClose} disabled={mutation.isPending} data-testid={TestSelectors.BUTTON.CANCEL}>
+            <Button
+              variant="subtle"
+              color="gray"
+              onClick={handleClose}
+              disabled={mutation.isPending}
+              data-testid={TestSelectors.BUTTON.CANCEL}
+            >
               <Trans>Cancel</Trans>
             </Button>
-            <Button type="submit" loading={mutation.isPending} data-testid={TestSelectors.BUTTON.SALESROOM_SELECTION_UPSERT_SUBMIT}>
+            <Button
+              type="submit"
+              loading={mutation.isPending}
+              data-testid={TestSelectors.BUTTON.SALESROOM_SELECTION_UPSERT_SUBMIT}
+            >
               <Trans>Save selection</Trans>
             </Button>
           </Group>

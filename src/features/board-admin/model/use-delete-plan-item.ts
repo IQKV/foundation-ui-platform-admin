@@ -9,12 +9,22 @@ export function useDeletePlanItem(tenantKey: string, boardId: string, onSuccess?
   return useMutation({
     mutationFn: (itemId: string) => salesroomApi.deletePlanItem(tenantKey, boardId, itemId),
     onSuccess: () => {
-      notifications.show({ title: "Plan item deleted", message: "Plan item has been removed.", color: "green", icon: createElement(IconCheck, { size: 16 }) });
+      notifications.show({
+        title: "Plan item deleted",
+        message: "Plan item has been removed.",
+        color: "green",
+        icon: createElement(IconCheck, { size: 16 }),
+      });
       void qc.invalidateQueries({ queryKey: ["admin", "salesroom-plan", tenantKey, boardId] });
       onSuccess?.();
     },
     onError: () => {
-      notifications.show({ title: "Failed", message: "Could not delete plan item.", color: "red", icon: createElement(IconX, { size: 16 }) });
+      notifications.show({
+        title: "Failed",
+        message: "Could not delete plan item.",
+        color: "red",
+        icon: createElement(IconX, { size: 16 }),
+      });
     },
   });
 }

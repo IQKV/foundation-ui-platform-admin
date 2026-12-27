@@ -9,12 +9,22 @@ export function useDeleteBoard(tenantKey: string, onSuccess?: () => void) {
   return useMutation({
     mutationFn: (boardId: string) => salesroomApi.deleteBoard(tenantKey, boardId),
     onSuccess: () => {
-      notifications.show({ title: "Board deleted", message: "The board has been deleted.", color: "green", icon: createElement(IconCheck, { size: 16 }) });
+      notifications.show({
+        title: "Board deleted",
+        message: "The board has been deleted.",
+        color: "green",
+        icon: createElement(IconCheck, { size: 16 }),
+      });
       void qc.invalidateQueries({ queryKey: ["admin", "salesroom-boards", tenantKey] });
       onSuccess?.();
     },
     onError: () => {
-      notifications.show({ title: "Delete failed", message: "Could not delete the board.", color: "red", icon: createElement(IconX, { size: 16 }) });
+      notifications.show({
+        title: "Delete failed",
+        message: "Could not delete the board.",
+        color: "red",
+        icon: createElement(IconX, { size: 16 }),
+      });
     },
   });
 }

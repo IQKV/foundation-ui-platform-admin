@@ -22,7 +22,13 @@ interface PatchFormValues {
   position: number | "";
 }
 
-export function EditBoardVenueModal({ tenantKey, boardId, boardVenue, opened, onClose }: EditBoardVenueModalProps) {
+export function EditBoardVenueModal({
+  tenantKey,
+  boardId,
+  boardVenue,
+  opened,
+  onClose,
+}: EditBoardVenueModalProps) {
   const { t } = useLingui();
   const form = useForm<PatchFormValues>({ initialValues: { annotation: "", position: "" } });
 
@@ -55,8 +61,14 @@ export function EditBoardVenueModal({ tenantKey, boardId, boardVenue, opened, on
       onClose={handleClose}
       title={
         <Stack gap={2}>
-          <Text fw={600} size="md"><Trans>Edit Board Venue</Trans></Text>
-          {boardVenue && <Text size="xs" c="dimmed"><Trans>Position {boardVenue.position}</Trans></Text>}
+          <Text fw={600} size="md">
+            <Trans>Edit Board Venue</Trans>
+          </Text>
+          {boardVenue && (
+            <Text size="xs" c="dimmed">
+              <Trans>Position {boardVenue.position}</Trans>
+            </Text>
+          )}
         </Stack>
       }
       size="md"
@@ -65,7 +77,12 @@ export function EditBoardVenueModal({ tenantKey, boardId, boardVenue, opened, on
       <form onSubmit={handleSubmit} data-testid={TestSelectors.MODAL.EDIT_SALESROOM_BOARD_VENUE}>
         <Stack gap="md">
           {mutation.isError && (
-            <Alert icon={<IconAlertCircle size={16} />} color="red" variant="light" title={<Trans>Update failed</Trans>}>
+            <Alert
+              icon={<IconAlertCircle size={16} />}
+              color="red"
+              variant="light"
+              title={<Trans>Update failed</Trans>}
+            >
               <Trans>Could not update the board venue. Please try again.</Trans>
             </Alert>
           )}
@@ -83,10 +100,20 @@ export function EditBoardVenueModal({ tenantKey, boardId, boardVenue, opened, on
             onChange={(value) => form.setFieldValue("position", value === "" ? "" : Number(value))}
           />
           <Group justify="flex-end" gap="sm">
-            <Button variant="subtle" color="gray" onClick={handleClose} disabled={mutation.isPending} data-testid={TestSelectors.BUTTON.CANCEL}>
+            <Button
+              variant="subtle"
+              color="gray"
+              onClick={handleClose}
+              disabled={mutation.isPending}
+              data-testid={TestSelectors.BUTTON.CANCEL}
+            >
               <Trans>Cancel</Trans>
             </Button>
-            <Button type="submit" loading={mutation.isPending} data-testid={TestSelectors.BUTTON.SALESROOM_VENUE_EDIT_SAVE}>
+            <Button
+              type="submit"
+              loading={mutation.isPending}
+              data-testid={TestSelectors.BUTTON.SALESROOM_VENUE_EDIT_SAVE}
+            >
               <Trans>Save changes</Trans>
             </Button>
           </Group>

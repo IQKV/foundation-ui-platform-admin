@@ -10,12 +10,24 @@ export function useDeleteParticipant(tenantKey: string, boardId: string, onSucce
     mutationFn: (participantId: string) =>
       salesroomApi.deleteParticipant(tenantKey, boardId, participantId),
     onSuccess: () => {
-      notifications.show({ title: "Participant removed", message: "Participant has been removed.", color: "green", icon: createElement(IconCheck, { size: 16 }) });
-      void qc.invalidateQueries({ queryKey: ["admin", "salesroom-participants", tenantKey, boardId] });
+      notifications.show({
+        title: "Participant removed",
+        message: "Participant has been removed.",
+        color: "green",
+        icon: createElement(IconCheck, { size: 16 }),
+      });
+      void qc.invalidateQueries({
+        queryKey: ["admin", "salesroom-participants", tenantKey, boardId],
+      });
       onSuccess?.();
     },
     onError: () => {
-      notifications.show({ title: "Failed", message: "Could not remove participant.", color: "red", icon: createElement(IconX, { size: 16 }) });
+      notifications.show({
+        title: "Failed",
+        message: "Could not remove participant.",
+        color: "red",
+        icon: createElement(IconX, { size: 16 }),
+      });
     },
   });
 }
