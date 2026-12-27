@@ -1,7 +1,4 @@
-import { notifications } from "@mantine/notifications";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { IconCheck, IconX } from "@tabler/icons-react";
-import { createElement } from "react";
+import { useFormMutation } from "@/shared/lib/use-form-mutation";
 import { cmsApi } from "@/shared/api";
 import type { PageFormValues } from "./types";
 
@@ -11,9 +8,7 @@ interface UseCreatePageOptions {
 }
 
 export function useCreatePage({ tenantKey, onSuccess }: UseCreatePageOptions) {
-  const queryClient = useQueryClient();
-
-  return useMutation({
+  return useFormMutation({
     mutationFn: (values: PageFormValues) =>
       cmsApi.createPage(tenantKey, {
         slug: values.slug.trim(),
@@ -31,23 +26,15 @@ export function useCreatePage({ tenantKey, onSuccess }: UseCreatePageOptions) {
           seoCanonicalUrl: tr.seoCanonicalUrl?.trim() || null,
         })),
       }),
-    onSuccess: () => {
-      notifications.show({
-        title: "Page created",
-        message: "The CMS page has been created successfully.",
-        color: "green",
-        icon: createElement(IconCheck, { size: 16 }),
-      });
-      void queryClient.invalidateQueries({ queryKey: ["admin", "cms-pages", tenantKey] });
-      onSuccess();
+    invalidateKeys: [["admin", "cms-pages", tenantKey]],
+    onSuccess,
+    successNotification: {
+      title: "Page created",
+      message: "The CMS page has been created successfully.",
     },
-    onError: () => {
-      notifications.show({
-        title: "Creation failed",
-        message: "Could not create the page. Please try again.",
-        color: "red",
-        icon: createElement(IconX, { size: 16 }),
-      });
+    errorNotification: {
+      title: "Creation failed",
+      message: "Could not create the page. Please try again.",
     },
   });
 }

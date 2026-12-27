@@ -13,6 +13,9 @@ interface UseGrantPlatformAdminOptions {
 /**
  * Grants PLATFORM_ADMIN authority to the target user.
  * Self-application is blocked on the backend; the UI additionally prevents it.
+ *
+ * Uses onSettled (not onSuccess) so the modal closes whether or not the mutation
+ * succeeded — the notification already communicates the outcome.
  */
 export function useGrantPlatformAdmin({
   userId,

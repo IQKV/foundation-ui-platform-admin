@@ -1,7 +1,4 @@
-import { notifications } from "@mantine/notifications";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { IconCheck, IconX } from "@tabler/icons-react";
-import { createElement } from "react";
+import { useFormMutation } from "@/shared/lib/use-form-mutation";
 import { cmsApi } from "@/shared/api";
 import type { PageFormValues } from "./types";
 
@@ -12,9 +9,7 @@ interface UseUpdatePageOptions {
 }
 
 export function useUpdatePage({ tenantKey, pageId, onSuccess }: UseUpdatePageOptions) {
-  const queryClient = useQueryClient();
-
-  return useMutation({
+  return useFormMutation({
     mutationFn: (values: PageFormValues) =>
       cmsApi.updatePage(tenantKey, pageId, {
         slug: values.slug.trim(),
@@ -32,24 +27,18 @@ export function useUpdatePage({ tenantKey, pageId, onSuccess }: UseUpdatePageOpt
           seoCanonicalUrl: tr.seoCanonicalUrl?.trim() || null,
         })),
       }),
-    onSuccess: () => {
-      notifications.show({
-        title: "Page saved",
-        message: "The CMS page has been updated successfully.",
-        color: "green",
-        icon: createElement(IconCheck, { size: 16 }),
-      });
-      void queryClient.invalidateQueries({ queryKey: ["admin", "cms-pages", tenantKey] });
-      void queryClient.invalidateQueries({ queryKey: ["admin", "cms-page", tenantKey, pageId] });
-      onSuccess();
+    invalidateKeys: [
+      ["admin", "cms-pages", tenantKey],
+      ["admin", "cms-page", tenantKey, pageId],
+    ],
+    onSuccess,
+    successNotification: {
+      title: "Page saved",
+      message: "The CMS page has been updated successfully.",
     },
-    onError: () => {
-      notifications.show({
-        title: "Save failed",
-        message: "Could not save the page. Please try again.",
-        color: "red",
-        icon: createElement(IconX, { size: 16 }),
-      });
+    errorNotification: {
+      title: "Save failed",
+      message: "Could not save the page. Please try again.",
     },
   });
 }

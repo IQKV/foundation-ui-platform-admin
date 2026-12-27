@@ -1,7 +1,4 @@
-import { notifications } from "@mantine/notifications";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { IconCheck, IconX } from "@tabler/icons-react";
-import { createElement } from "react";
+import { useFormMutation } from "@/shared/lib/use-form-mutation";
 import { iamApi } from "@/shared/api";
 import type { EditUserFormValues } from "./types";
 
@@ -16,27 +13,17 @@ interface UseEditUserOptions {
  * Handles success/error notifications and query invalidation.
  */
 export function useEditUser({ userId, displayName, onSuccess }: UseEditUserOptions) {
-  const queryClient = useQueryClient();
-
-  return useMutation({
+  return useFormMutation({
     mutationFn: (values: EditUserFormValues) => iamApi.updateUser(userId, values),
-    onSuccess: () => {
-      notifications.show({
-        title: "User updated",
-        message: `${displayName} has been updated.`,
-        color: "green",
-        icon: createElement(IconCheck, { size: 16 }),
-      });
-      void queryClient.invalidateQueries({ queryKey: ["admin", "users"] });
-      onSuccess();
+    invalidateKeys: [["admin", "users"]],
+    onSuccess,
+    successNotification: {
+      title: "User updated",
+      message: `${displayName} has been updated.`,
     },
-    onError: () => {
-      notifications.show({
-        title: "Update failed",
-        message: "Could not update the user. Please try again.",
-        color: "red",
-        icon: createElement(IconX, { size: 16 }),
-      });
+    errorNotification: {
+      title: "Update failed",
+      message: "Could not update the user. Please try again.",
     },
   });
 }

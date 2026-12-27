@@ -1,7 +1,4 @@
-import { notifications } from "@mantine/notifications";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { IconCheck, IconX } from "@tabler/icons-react";
-import { createElement } from "react";
+import { useFormMutation } from "@/shared/lib/use-form-mutation";
 import { iamApi } from "@/shared/api";
 
 interface UseRevokeInvitationOptions {
@@ -15,27 +12,17 @@ export function useRevokeInvitation({
   email,
   onSuccess,
 }: UseRevokeInvitationOptions) {
-  const queryClient = useQueryClient();
-
-  return useMutation({
+  return useFormMutation({
     mutationFn: () => iamApi.revokeInvitation(invitationId),
-    onSuccess: () => {
-      notifications.show({
-        title: "Invitation revoked",
-        message: `Invitation for ${email} has been revoked.`,
-        color: "green",
-        icon: createElement(IconCheck, { size: 16 }),
-      });
-      void queryClient.invalidateQueries({ queryKey: ["admin", "invitations"] });
-      onSuccess();
+    invalidateKeys: [["admin", "invitations"]],
+    onSuccess,
+    successNotification: {
+      title: "Invitation revoked",
+      message: `Invitation for ${email} has been revoked.`,
     },
-    onError: () => {
-      notifications.show({
-        title: "Revoke failed",
-        message: "Could not revoke the invitation. Please try again.",
-        color: "red",
-        icon: createElement(IconX, { size: 16 }),
-      });
+    errorNotification: {
+      title: "Revoke failed",
+      message: "Could not revoke the invitation. Please try again.",
     },
   });
 }

@@ -34,6 +34,7 @@ import { PageTitle } from "@/shared/lib/page-title";
 import { iamApi } from "@/shared/api";
 import type { Announcement, AnnouncementStatus } from "@/entities";
 import { AnnouncementStatusBadge, PageHeader } from "@/shared/ui";
+import { useModalState } from "@/shared/lib/use-modal-state";
 import {
   CreateAnnouncementModal,
   EditAnnouncementModal,
@@ -75,9 +76,8 @@ function AdminAnnouncementsPage() {
 
   // ─── Modal state ────────────────────────────────────────────────────────────
   const [createOpened, { open: openCreate, close: closeCreate }] = useDisclosure(false);
-  const [editOpened, { open: openEdit, close: closeEdit }] = useDisclosure(false);
-  const [deleteOpened, { open: openDelete, close: closeDelete }] = useDisclosure(false);
-  const [selectedAnnouncement, setSelectedAnnouncement] = useState<Announcement | null>(null);
+  const editModal = useModalState<Announcement>();
+  const deleteModal = useModalState<Announcement>();
 
   const hasActiveFilters = statusFilter !== null || typeFilter !== null;
 
@@ -102,23 +102,11 @@ function AdminAnnouncementsPage() {
   const rangeEnd = Math.min(offset + PAGE_SIZE, totalElements);
 
   const handleEdit = (announcement: Announcement) => {
-    setSelectedAnnouncement(announcement);
-    openEdit();
+    editModal.open(announcement);
   };
 
   const handleDelete = (announcement: Announcement) => {
-    setSelectedAnnouncement(announcement);
-    openDelete();
-  };
-
-  const handleCloseEdit = () => {
-    closeEdit();
-    setTimeout(() => setSelectedAnnouncement(null), 300);
-  };
-
-  const handleCloseDelete = () => {
-    closeDelete();
-    setTimeout(() => setSelectedAnnouncement(null), 300);
+    deleteModal.open(announcement);
   };
 
   const handleStatusChange = (value: string | null) => {
@@ -451,14 +439,14 @@ function AdminAnnouncementsPage() {
 
       <CreateAnnouncementModal opened={createOpened} onClose={closeCreate} />
       <EditAnnouncementModal
-        announcement={selectedAnnouncement}
-        opened={editOpened}
-        onClose={handleCloseEdit}
+        announcement={editModal.item}
+        opened={editModal.opened}
+        onClose={editModal.close}
       />
       <DeleteAnnouncementModal
-        announcement={selectedAnnouncement}
-        opened={deleteOpened}
-        onClose={handleCloseDelete}
+        announcement={deleteModal.item}
+        opened={deleteModal.opened}
+        onClose={deleteModal.close}
       />
     </Container>
   );

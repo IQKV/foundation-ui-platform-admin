@@ -1,7 +1,4 @@
-import { notifications } from "@mantine/notifications";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { IconCheck, IconX } from "@tabler/icons-react";
-import { createElement } from "react";
+import { useFormMutation } from "@/shared/lib/use-form-mutation";
 import { iamApi } from "@/shared/api";
 import type { AnnouncementFormValues } from "./types";
 
@@ -11,9 +8,7 @@ interface UseUpdateAnnouncementOptions {
 }
 
 export function useUpdateAnnouncement({ announcementId, onSuccess }: UseUpdateAnnouncementOptions) {
-  const queryClient = useQueryClient();
-
-  return useMutation({
+  return useFormMutation({
     mutationFn: (values: AnnouncementFormValues) =>
       iamApi.updateAnnouncement(announcementId, {
         type: values.type.trim(),
@@ -24,23 +19,15 @@ export function useUpdateAnnouncement({ announcementId, onSuccess }: UseUpdateAn
           message: t.message.trim(),
         })),
       }),
-    onSuccess: () => {
-      notifications.show({
-        title: "Announcement updated",
-        message: "The announcement has been updated successfully.",
-        color: "green",
-        icon: createElement(IconCheck, { size: 16 }),
-      });
-      void queryClient.invalidateQueries({ queryKey: ["admin", "announcements"] });
-      onSuccess();
+    invalidateKeys: [["admin", "announcements"]],
+    onSuccess,
+    successNotification: {
+      title: "Announcement updated",
+      message: "The announcement has been updated successfully.",
     },
-    onError: () => {
-      notifications.show({
-        title: "Update failed",
-        message: "Could not update the announcement. Please try again.",
-        color: "red",
-        icon: createElement(IconX, { size: 16 }),
-      });
+    errorNotification: {
+      title: "Update failed",
+      message: "Could not update the announcement. Please try again.",
     },
   });
 }

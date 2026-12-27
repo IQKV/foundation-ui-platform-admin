@@ -2,6 +2,7 @@ import { Modal, Stack, Group, Button, Text, Divider, Alert } from "@mantine/core
 import { Trans } from "@lingui/react/macro";
 import { IconShieldOff } from "@tabler/icons-react";
 import type { User } from "@/entities";
+import { formatName } from "@/shared/lib/user-utils";
 import { useRevokePlatformAdmin } from "../model";
 
 interface RevokePlatformAdminModalProps {
@@ -11,7 +12,7 @@ interface RevokePlatformAdminModalProps {
 }
 
 export function RevokePlatformAdminModal({ user, opened, onClose }: RevokePlatformAdminModalProps) {
-  const displayName = user ? `${user.firstName} ${user.lastName}`.trim() : "";
+  const displayName = user ? formatName(user.firstName, user.lastName) : "";
 
   const mutation = useRevokePlatformAdmin({
     userId: user?.id ?? "",
