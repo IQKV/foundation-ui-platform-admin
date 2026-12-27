@@ -1,5 +1,6 @@
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { notificationApi } from "@/shared/api";
+import { useFormMutation } from "@/shared/lib/use-form-mutation";
 import { useSessionStore } from "@/processes/session";
 import { useNotificationStore } from "./notification.store";
 
@@ -47,48 +48,32 @@ export function useUnreadCount() {
 
 /** Mark a single notification as read. */
 export function useMarkAsRead() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
+  return useFormMutation({
     mutationFn: (id: string) => notificationApi.patch(id, { isRead: true }),
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: NOTIFICATIONS_KEY });
-    },
+    invalidateKeys: [NOTIFICATIONS_KEY],
   });
 }
 
 /** Mark all notifications as read. */
 export function useMarkAllAsRead() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
+  return useFormMutation({
     mutationFn: () => notificationApi.patchAll({ isRead: true }),
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: NOTIFICATIONS_KEY });
-    },
+    invalidateKeys: [NOTIFICATIONS_KEY],
   });
 }
 
 /** Delete a single notification. */
 export function useDeleteNotification() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
+  return useFormMutation({
     mutationFn: (id: string) => notificationApi.deleteOne(id),
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: NOTIFICATIONS_KEY });
-    },
+    invalidateKeys: [NOTIFICATIONS_KEY],
   });
 }
 
 /** Delete all notifications. */
 export function useDeleteAllNotifications() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
+  return useFormMutation({
     mutationFn: () => notificationApi.deleteAll(),
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: NOTIFICATIONS_KEY });
-    },
+    invalidateKeys: [NOTIFICATIONS_KEY],
   });
 }

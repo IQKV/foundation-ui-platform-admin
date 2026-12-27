@@ -18,7 +18,7 @@ import {
   CloseButton,
   Code,
 } from "@mantine/core";
-import { useDisclosure, useDebouncedValue } from "@mantine/hooks";
+import { useDebouncedValue } from "@mantine/hooks";
 import { useQuery } from "@tanstack/react-query";
 import { DataTable, type DataTableSortStatus } from "mantine-datatable";
 import {
@@ -40,6 +40,7 @@ import type { TenantSortField, SortDirection } from "@/shared/api";
 import { TenantStatusBadge, PageHeader } from "@/shared/ui";
 import { EditTenantModal } from "@/features/edit-tenant";
 import { TestSelectors } from "@/shared/lib/test-selectors";
+import { useModalState } from "@/shared/lib/use-modal-state";
 import classes from "./organizations.index.module.css";
 
 export const Route = createFileRoute("/admin/organizations/")({
@@ -73,8 +74,7 @@ function AdminOrganizationsPage() {
     direction: "desc",
   });
 
-  const [editModalOpened, { open: openEditModal, close: closeEditModal }] = useDisclosure(false);
-  const [selectedTenant, setSelectedTenant] = useState<Tenant | null>(null);
+  const editModal = useModalState<Tenant>();
 
   const sortBy = SORT_FIELD_MAP[sortStatus.columnAccessor as string] ?? "createdAt";
   const sortDir = sortStatus.direction as SortDirection;
@@ -116,13 +116,7 @@ function AdminOrganizationsPage() {
   };
 
   const handleEdit = (tenant: Tenant) => {
-    setSelectedTenant(tenant);
-    openEditModal();
-  };
-
-  const handleCloseEdit = () => {
-    closeEditModal();
-    setTimeout(() => setSelectedTenant(null), 300);
+    editModal.open(tenant);
   };
 
   const totalElements = data?.totalElements ?? 0;
@@ -393,7 +387,11 @@ function AdminOrganizationsPage() {
         )}
       </Stack>
 
-      <EditTenantModal tenant={selectedTenant} opened={editModalOpened} onClose={handleCloseEdit} />
+      <EditTenantModal
+        tenant={editModal.item}
+        opened={editModal.opened}
+        onClose={editModal.close}
+      />
     </Container>
   );
 }

@@ -15,21 +15,13 @@ import {
 } from "@mantine/core";
 import { useForm } from "@mantine/form";
 import { useDisclosure } from "@mantine/hooks";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { notifications } from "@mantine/notifications";
-import {
-  IconAlertCircle,
-  IconCheck,
-  IconExternalLink,
-  IconPlus,
-  IconTrash,
-  IconX,
-} from "@tabler/icons-react";
-import { createElement } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { IconAlertCircle, IconExternalLink, IconPlus, IconTrash } from "@tabler/icons-react";
 import { isAxiosError } from "axios";
 import dayjs from "dayjs";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { billingApi } from "@/shared/api";
+import { useFormMutation } from "@/shared/lib/use-form-mutation";
 import { GatewayTypeBadge } from "@/shared/ui";
 import type {
   AdminBillingSettings,
@@ -92,7 +84,6 @@ export interface TenantBillingSettingsTabProps {
 
 export function TenantBillingSettingsTab({ tenantKey }: TenantBillingSettingsTabProps) {
   const { t } = useLingui();
-  const queryClient = useQueryClient();
   const [createOpened, { open: openCreate, close: closeCreate }] = useDisclosure(false);
   const [deleteOpened, { open: openDelete, close: closeDelete }] = useDisclosure(false);
 
@@ -174,99 +165,57 @@ export function TenantBillingSettingsTab({ tenantKey }: TenantBillingSettingsTab
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [settings]);
 
-  const invalidate = () => {
-    void queryClient.invalidateQueries({ queryKey: ["admin", "billing-settings", tenantKey] });
-  };
-
-  const createMutation = useMutation({
+  const createMutation = useFormMutation({
     mutationFn: (body: AdminCreateBillingSettingsRequest) =>
       billingApi.createAdminTenantBillingSettings(tenantKey, body),
+    invalidateKeys: [["admin", "billing-settings", tenantKey]],
     onSuccess: () => {
-      notifications.show({
-        title: "Billing settings created",
-        message: "The tenant now has billing settings.",
-        color: "green",
-        icon: createElement(IconCheck, { size: 16 }),
-      });
-      invalidate();
       createForm.reset();
       closeCreate();
     },
-    onError: (err: unknown) => {
-      if (isAxiosError(err) && err.response?.status === 409) {
-        notifications.show({
-          title: "Already exists",
-          message: "Billing settings already exist for this tenant.",
-          color: "red",
-          icon: createElement(IconX, { size: 16 }),
-        });
-        return;
-      }
-      notifications.show({
-        title: "Create failed",
-        message: "Could not create billing settings.",
-        color: "red",
-        icon: createElement(IconX, { size: 16 }),
-      });
+    successNotification: {
+      title: t`Billing settings created`,
+      message: t`The tenant now has billing settings.`,
+    },
+    errorNotification: {
+      title: t`Create failed`,
+      message: (error) =>
+        isAxiosError(error) && error.response?.status === 409
+          ? t`Billing settings already exist for this tenant.`
+          : t`Could not create billing settings.`,
     },
   });
 
-  const replaceMutation = useMutation({
+  const replaceMutation = useFormMutation({
     mutationFn: (body: AdminReplaceBillingSettingsRequest) =>
       billingApi.replaceAdminTenantBillingSettings(tenantKey, body),
-    onSuccess: () => {
-      notifications.show({
-        title: "Billing settings saved",
-        message: "Changes have been saved.",
-        color: "green",
-        icon: createElement(IconCheck, { size: 16 }),
-      });
-      invalidate();
-    },
-    onError: () => {
-      notifications.show({
-        title: "Save failed",
-        message: "Could not save billing settings.",
-        color: "red",
-        icon: createElement(IconX, { size: 16 }),
-      });
-    },
+    invalidateKeys: [["admin", "billing-settings", tenantKey]],
+    successNotification: { title: t`Billing settings saved`, message: t`Changes have been saved.` },
+    errorNotification: { title: t`Save failed`, message: t`Could not save billing settings.` },
   });
 
-  const deleteMutation = useMutation({
+  const deleteMutation = useFormMutation({
     mutationFn: () => billingApi.deleteAdminTenantBillingSettings(tenantKey),
+    invalidateKeys: [["admin", "billing-settings", tenantKey]],
     onSuccess: () => {
-      notifications.show({
-        title: "Billing settings deleted",
-        message: "The billing profile row has been removed.",
-        color: "teal",
-        icon: createElement(IconCheck, { size: 16 }),
-      });
-      invalidate();
       closeDelete();
     },
-    onError: () => {
-      notifications.show({
-        title: "Delete failed",
-        message: "Could not delete billing settings.",
-        color: "red",
-        icon: createElement(IconX, { size: 16 }),
-      });
+    successNotification: {
+      title: t`Billing settings deleted`,
+      message: t`The billing profile row has been removed.`,
+      color: "teal",
     },
+    errorNotification: { title: t`Delete failed`, message: t`Could not delete billing settings.` },
   });
 
-  const portalMutation = useMutation({
+  const portalMutation = useFormMutation({
     mutationFn: () => billingApi.createPortalSession(tenantKey),
     onSuccess: (res) => {
       window.location.href = res.url;
     },
-    onError: () => {
-      notifications.show({
-        title: t`Portal error`,
-        message: t`Could not open the billing portal. Please try again.`,
-        color: "red",
-        icon: createElement(IconX, { size: 16 }),
-      });
+    errorNotification: {
+      title: t`Portal error`,
+      message: t`Could not open the billing portal. Please try again.`,
     },
   });
 
