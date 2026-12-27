@@ -2,6 +2,7 @@ import { Modal, Stack, Group, Button, Text, Divider, Alert } from "@mantine/core
 import { Trans } from "@lingui/react/macro";
 import { IconShieldCheck } from "@tabler/icons-react";
 import type { User } from "@/entities";
+import { formatName } from "@/shared/lib/user-utils";
 import { useGrantPlatformAdmin } from "../model";
 
 interface GrantPlatformAdminModalProps {
@@ -11,7 +12,7 @@ interface GrantPlatformAdminModalProps {
 }
 
 export function GrantPlatformAdminModal({ user, opened, onClose }: GrantPlatformAdminModalProps) {
-  const displayName = user ? `${user.firstName} ${user.lastName}`.trim() : "";
+  const displayName = user ? formatName(user.firstName, user.lastName) : "";
 
   const mutation = useGrantPlatformAdmin({
     userId: user?.id ?? "",

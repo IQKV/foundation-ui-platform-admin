@@ -13,6 +13,9 @@ interface UseRevokePlatformAdminOptions {
 /**
  * Revokes PLATFORM_ADMIN authority from the target user.
  * Self-revocation is blocked on the backend; the UI additionally prevents it.
+ *
+ * Uses onSettled (not onSuccess) so the modal closes whether or not the mutation
+ * succeeded — the notification already communicates the outcome.
  */
 export function useRevokePlatformAdmin({
   userId,

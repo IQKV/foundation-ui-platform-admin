@@ -1,7 +1,4 @@
-import { notifications } from "@mantine/notifications";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { IconCheck, IconX } from "@tabler/icons-react";
-import { createElement } from "react";
+import { useFormMutation } from "@/shared/lib/use-form-mutation";
 import { iamApi } from "@/shared/api";
 
 interface UseDeleteAnnouncementOptions {
@@ -9,27 +6,17 @@ interface UseDeleteAnnouncementOptions {
 }
 
 export function useDeleteAnnouncement({ onSuccess }: UseDeleteAnnouncementOptions) {
-  const queryClient = useQueryClient();
-
-  return useMutation({
+  return useFormMutation({
     mutationFn: (id: string) => iamApi.deleteAnnouncement(id),
-    onSuccess: () => {
-      notifications.show({
-        title: "Announcement deleted",
-        message: "The announcement has been deleted.",
-        color: "green",
-        icon: createElement(IconCheck, { size: 16 }),
-      });
-      void queryClient.invalidateQueries({ queryKey: ["admin", "announcements"] });
-      onSuccess();
+    invalidateKeys: [["admin", "announcements"]],
+    onSuccess,
+    successNotification: {
+      title: "Announcement deleted",
+      message: "The announcement has been deleted.",
     },
-    onError: () => {
-      notifications.show({
-        title: "Delete failed",
-        message: "Could not delete the announcement. Please try again.",
-        color: "red",
-        icon: createElement(IconX, { size: 16 }),
-      });
+    errorNotification: {
+      title: "Delete failed",
+      message: "Could not delete the announcement. Please try again.",
     },
   });
 }

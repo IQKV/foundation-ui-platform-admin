@@ -15,6 +15,7 @@ import { useForm } from "@mantine/form";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { IconAlertTriangle, IconCircleCheck } from "@tabler/icons-react";
 import type { User } from "@/entities";
+import { formatName } from "@/shared/lib/user-utils";
 import { useSetUserPassword, buildSetPasswordSchema } from "../model";
 import type { SetPasswordFormValues } from "../model";
 import { validateWithZod } from "@/shared/lib/zod-form-validation";
@@ -44,7 +45,7 @@ export function SetUserPasswordModal({ user, opened, onClose }: SetUserPasswordM
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [opened]);
 
-  const displayName = user ? `${user.firstName} ${user.lastName}`.trim() : "";
+  const displayName = user ? formatName(user.firstName, user.lastName) : "";
 
   const mutation = useSetUserPassword({
     userId: user?.id ?? "",

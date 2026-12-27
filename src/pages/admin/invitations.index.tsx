@@ -37,6 +37,7 @@ import { iamApi } from "@/shared/api";
 import type { Invitation, InvitationStatus } from "@/entities";
 import type { InvitationSortField, SortDirection } from "@/shared/api";
 import { InvitationStatusBadge, PageHeader } from "@/shared/ui";
+import { useModalState } from "@/shared/lib/use-modal-state";
 import { EditInvitationModal, ProposeInvitationModal } from "@/features/invitation-admin";
 import { TestSelectors } from "@/shared/lib/test-selectors";
 import classes from "./invitations.index.module.css";
@@ -77,10 +78,9 @@ function AdminInvitationsPage() {
     direction: "desc",
   });
 
-  const [editModalOpened, { open: openEditModal, close: closeEditModal }] = useDisclosure(false);
   const [proposeModalOpened, { open: openProposeModal, close: closeProposeModal }] =
     useDisclosure(false);
-  const [selectedInvitation, setSelectedInvitation] = useState<Invitation | null>(null);
+  const editModal = useModalState<Invitation>();
 
   const sortBy = SORT_FIELD_MAP[sortStatus.columnAccessor] ?? "createdAt";
   const sortDir = sortStatus.direction as SortDirection;
@@ -139,13 +139,7 @@ function AdminInvitationsPage() {
   };
 
   const handleEdit = (invitation: Invitation) => {
-    setSelectedInvitation(invitation);
-    openEditModal();
-  };
-
-  const handleCloseEdit = () => {
-    closeEditModal();
-    setTimeout(() => setSelectedInvitation(null), 300);
+    editModal.open(invitation);
   };
 
   const totalElements = data?.totalElements ?? 0;
@@ -424,9 +418,9 @@ function AdminInvitationsPage() {
       </Stack>
 
       <EditInvitationModal
-        invitation={selectedInvitation}
-        opened={editModalOpened}
-        onClose={handleCloseEdit}
+        invitation={editModal.item}
+        opened={editModal.opened}
+        onClose={editModal.close}
       />
       <ProposeInvitationModal opened={proposeModalOpened} onClose={closeProposeModal} />
     </Container>

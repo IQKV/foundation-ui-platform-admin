@@ -9,6 +9,8 @@ interface UseProposeInvitationOptions {
   onSuccess: () => void;
 }
 
+// shortcut: success message uses the returned invitation.email, so useFormMutation
+// (which builds the message upfront) cannot be used here without an extra callback indirection.
 export function useProposeInvitation({ onSuccess }: UseProposeInvitationOptions) {
   const queryClient = useQueryClient();
 

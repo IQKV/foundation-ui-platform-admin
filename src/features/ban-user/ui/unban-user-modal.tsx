@@ -2,6 +2,7 @@ import { Modal, Stack, Group, Button, Text, Divider, Alert } from "@mantine/core
 import { Trans, useLingui } from "@lingui/react/macro";
 import { IconUserCheck } from "@tabler/icons-react";
 import type { User } from "@/entities";
+import { formatName } from "@/shared/lib/user-utils";
 import { useUnbanUser } from "../model";
 
 interface UnbanUserModalProps {
@@ -13,7 +14,7 @@ interface UnbanUserModalProps {
 export function UnbanUserModal({ user, opened, onClose }: UnbanUserModalProps) {
   const { t: _t } = useLingui();
 
-  const displayName = user ? `${user.firstName} ${user.lastName}`.trim() : "";
+  const displayName = user ? formatName(user.firstName, user.lastName) : "";
 
   const mutation = useUnbanUser({
     userId: user?.id ?? "",

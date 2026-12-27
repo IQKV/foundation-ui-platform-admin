@@ -5,6 +5,7 @@ import { useForm } from "@mantine/form";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { IconAlertTriangle } from "@tabler/icons-react";
 import type { User } from "@/entities";
+import { formatName } from "@/shared/lib/user-utils";
 import { useBanUser } from "../model";
 
 interface BanUserModalProps {
@@ -34,7 +35,7 @@ export function BanUserModal({ user, opened, onClose }: BanUserModalProps) {
     }
   }, [opened, form]);
 
-  const displayName = user ? `${user.firstName} ${user.lastName}`.trim() : "";
+  const displayName = user ? formatName(user.firstName, user.lastName) : "";
 
   const mutation = useBanUser({
     userId: user?.id ?? "",

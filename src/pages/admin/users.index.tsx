@@ -20,7 +20,7 @@ import {
   Anchor,
   Menu,
 } from "@mantine/core";
-import { useDisclosure, useDebouncedValue } from "@mantine/hooks";
+import { useDebouncedValue } from "@mantine/hooks";
 import { useQuery } from "@tanstack/react-query";
 import { DataTable, type DataTableSortStatus } from "mantine-datatable";
 import {
@@ -40,6 +40,7 @@ import dayjs from "dayjs";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { PageTitle } from "@/shared/lib/page-title";
 import { avatarColor, initials, formatName } from "@/shared/lib/user-utils";
+import { useModalState } from "@/shared/lib/use-modal-state";
 import { iamApi } from "@/shared/api";
 import type { User, UserStatus } from "@/entities";
 import type { UserSortField, SortDirection } from "@/shared/api";
@@ -83,21 +84,11 @@ function AdminUsersPage() {
     direction: "desc",
   });
 
-  const [editModalOpened, { open: openEditModal, close: closeEditModal }] = useDisclosure(false);
-  const [selectedUser, setSelectedUser] = useState<User | null>(null);
-
-  const [pwModalOpened, { open: openPwModal, close: closePwModal }] = useDisclosure(false);
-  const [pwUser, setPwUser] = useState<User | null>(null);
-
-  const [banModalOpened, { open: openBanModal, close: closeBanModal }] = useDisclosure(false);
-  const [banUser, setBanUser] = useState<User | null>(null);
-
-  const [unbanModalOpened, { open: openUnbanModal, close: closeUnbanModal }] = useDisclosure(false);
-  const [unbanUser, setUnbanUser] = useState<User | null>(null);
-
-  const [unlockModalOpened, { open: openUnlockModal, close: closeUnlockModal }] =
-    useDisclosure(false);
-  const [unlockUser, setUnlockUser] = useState<User | null>(null);
+  const editModal = useModalState<User>();
+  const pwModal = useModalState<User>();
+  const banModal = useModalState<User>();
+  const unbanModal = useModalState<User>();
+  const unlockModal = useModalState<User>();
 
   const sortBy = SORT_FIELD_MAP[sortStatus.columnAccessor] ?? "createdAt";
   const sortDir = sortStatus.direction as SortDirection;
@@ -138,53 +129,23 @@ function AdminUsersPage() {
   };
 
   const handleEdit = (user: User) => {
-    setSelectedUser(user);
-    openEditModal();
-  };
-
-  const handleCloseEdit = () => {
-    closeEditModal();
-    setTimeout(() => setSelectedUser(null), 300);
+    editModal.open(user);
   };
 
   const handleSetPassword = (user: User) => {
-    setPwUser(user);
-    openPwModal();
-  };
-
-  const handleClosePw = () => {
-    closePwModal();
-    setTimeout(() => setPwUser(null), 300);
+    pwModal.open(user);
   };
 
   const handleBan = (user: User) => {
-    setBanUser(user);
-    openBanModal();
-  };
-
-  const handleCloseBan = () => {
-    closeBanModal();
-    setTimeout(() => setBanUser(null), 300);
+    banModal.open(user);
   };
 
   const handleUnban = (user: User) => {
-    setUnbanUser(user);
-    openUnbanModal();
-  };
-
-  const handleCloseUnban = () => {
-    closeUnbanModal();
-    setTimeout(() => setUnbanUser(null), 300);
+    unbanModal.open(user);
   };
 
   const handleUnlock = (user: User) => {
-    setUnlockUser(user);
-    openUnlockModal();
-  };
-
-  const handleCloseUnlock = () => {
-    closeUnlockModal();
-    setTimeout(() => setUnlockUser(null), 300);
+    unlockModal.open(user);
   };
 
   const totalElements = data?.totalElements ?? 0;
@@ -543,11 +504,11 @@ function AdminUsersPage() {
         )}
       </Stack>
 
-      <EditUserModal user={selectedUser} opened={editModalOpened} onClose={handleCloseEdit} />
-      <SetUserPasswordModal user={pwUser} opened={pwModalOpened} onClose={handleClosePw} />
-      <BanUserModal user={banUser} opened={banModalOpened} onClose={handleCloseBan} />
-      <UnbanUserModal user={unbanUser} opened={unbanModalOpened} onClose={handleCloseUnban} />
-      <UnlockUserModal user={unlockUser} opened={unlockModalOpened} onClose={handleCloseUnlock} />
+      <EditUserModal user={editModal.item} opened={editModal.opened} onClose={editModal.close} />
+      <SetUserPasswordModal user={pwModal.item} opened={pwModal.opened} onClose={pwModal.close} />
+      <BanUserModal user={banModal.item} opened={banModal.opened} onClose={banModal.close} />
+      <UnbanUserModal user={unbanModal.item} opened={unbanModal.opened} onClose={unbanModal.close} />
+      <UnlockUserModal user={unlockModal.item} opened={unlockModal.opened} onClose={unlockModal.close} />
     </Container>
   );
 }

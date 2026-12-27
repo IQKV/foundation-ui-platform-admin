@@ -1,7 +1,4 @@
-import { notifications } from "@mantine/notifications";
-import { useMutation } from "@tanstack/react-query";
-import { IconCheck, IconX } from "@tabler/icons-react";
-import { createElement } from "react";
+import { useFormMutation } from "@/shared/lib/use-form-mutation";
 import { iamApi } from "@/shared/api";
 
 interface UseSetUserPasswordOptions {
@@ -12,28 +9,19 @@ interface UseSetUserPasswordOptions {
 
 /**
  * Encapsulates the POST /v1/iam/admin/users/{id}/password mutation.
- * Handles success/error notifications.
  * No query invalidation needed — password change does not affect any cached user data.
  */
 export function useSetUserPassword({ userId, displayName, onSuccess }: UseSetUserPasswordOptions) {
-  return useMutation({
+  return useFormMutation({
     mutationFn: (newPassword: string) => iamApi.setUserPassword(userId, newPassword),
-    onSuccess: () => {
-      notifications.show({
-        title: "Password updated",
-        message: `Password for ${displayName} has been changed. All their sessions have been invalidated.`,
-        color: "green",
-        icon: createElement(IconCheck, { size: 16 }),
-      });
-      onSuccess();
+    onSuccess,
+    successNotification: {
+      title: "Password updated",
+      message: `Password for ${displayName} has been changed. All their sessions have been invalidated.`,
     },
-    onError: () => {
-      notifications.show({
-        title: "Password update failed",
-        message: "Could not set the new password. Please try again.",
-        color: "red",
-        icon: createElement(IconX, { size: 16 }),
-      });
+    errorNotification: {
+      title: "Password update failed",
+      message: "Could not set the new password. Please try again.",
     },
   });
 }
