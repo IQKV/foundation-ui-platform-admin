@@ -75,22 +75,33 @@ The project follows Feature-Sliced Design methodology with strict layer hierarch
 
 ```
 src/
-├── app/                  # Application layer (providers, config, theme, main.tsx)
-│   ├── config/          # Runtime env vars, app config
-│   ├── app.tsx         # Root component
-│   ├── theme.ts        # Mantine theme
+├── addons/               # Self-contained UI addons (runtime-enabled islands, outside FSD layers)
+│   ├── platform-ai-chat-sessions/   # api/ · model/ · types/ · ui/ · index.tsx (Addon manifest)
+│   └── platform-health-notes/       # api/ · model/ · types/ · ui/ · index.tsx (Addon manifest)
+├── app/                  # Application layer (providers, config, theme, addon runtime)
+│   ├── addons/           # Addon runtime: registry, loader, extension points, types
+│   │   ├── extension-points/   # Navigation & widget extension points
+│   │   ├── addon-registry.ts
+│   │   ├── addon-loader.ts
+│   │   └── types.ts
+│   ├── config/           # Runtime env vars, app config, addon enablement
+│   ├── app.tsx           # Root component
+│   ├── theme.ts          # Mantine theme
 │   └── index.ts
-├── processes/           # Process layer (cross-feature business processes)
+├── processes/            # Process layer (cross-feature business processes)
 │   ├── inactivity-timer/
-│   ├── session/         # Session store (Zustand)
+│   ├── session/          # Session store (Zustand)
 │   └── theme/
-├── pages/             # Page layer (route components)
-│   ├── admin/         # Admin routes
-│   ├── __root.tsx     # Root route
-│   ├── index.tsx     # Home route
+├── pages/                # Page layer (TanStack file-based routes)
+│   ├── admin/            # Admin routes: account, users, organizations, plans,
+│   │                     #   subscriptions, refunds, invitations, announcements,
+│   │                     #   cms-pages, webhook-logs, audit-logs, notifications, addons
+│   ├── __root.tsx        # Root route
+│   ├── index.tsx         # Home route
 │   ├── sign-in.tsx
+│   ├── 404.tsx / 500.tsx / unauthorized.tsx / loading-demo.tsx
 │   └── ...
-├── widgets/           # Widget layer (complex UI blocks)
+├── widgets/              # Widget layer (complex UI blocks)
 │   ├── dashboard-card-group/
 │   ├── dashboard-recent-critical-audit/
 │   ├── dashboard-recent-refunds/
@@ -100,7 +111,7 @@ src/
 │   ├── dashboard-suspended-tenants/
 │   ├── dashboard-tenant-signup-chart/
 │   └── index.ts
-├── features/          # Feature layer (user scenarios, business logic)
+├── features/             # Feature layer (user scenarios, business logic)
 │   ├── announcement-admin/
 │   ├── ban-user/
 │   ├── change-admin-password/
@@ -117,7 +128,7 @@ src/
 │   ├── sign-out/
 │   ├── tenant-billing-settings/
 │   └── unlock-user/
-├── entities/          # Entity layer (business entities, data models)
+├── entities/             # Entity layer (business entities, data models)
 │   ├── announcement/
 │   ├── audit-record/
 │   ├── cms-page/
@@ -130,15 +141,19 @@ src/
 │   ├── user/
 │   ├── webhook-log/
 │   └── index.ts
-├── shared/            # Shared layer (reusable code, UI kit, utilities)
-│   ├── api/           # API client, auth interceptor
-│   ├── lib/           # utilities, validation
-│   ├── locales/
-│   ├── mocks/
-│   ├── types/
-│   └── ui/            # shared UI components
+├── shared/               # Shared layer (reusable code, UI kit, utilities)
+│   ├── api/              # HTTP client, API modules, auth interceptor, dashboard hooks
+│   ├── lib/              # utilities, validation (design-tokens/, motion/, page-title/)
+│   ├── locales/          # Lingui i18n setup
+│   ├── mocks/            # MSW handlers and data (handlers/, data/)
+│   ├── types/            # Global type declarations
+│   └── ui/               # shared UI components (admin-layout, app-layout, auth-layout,
+│                         #   status badges, page-header, page-transition, …)
+├── types/                # Ambient .d.ts (locales, reset)
 ├── architecture.test.ts  # Automated FSD compliance tests
 ├── main.tsx
+├── routeTree.gen.ts      # TanStack Router generated route tree (do not edit)
+├── setupTests.ts
 └── ...
 ```
 
