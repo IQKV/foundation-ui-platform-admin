@@ -1,4 +1,5 @@
 export * from "./announcement";
+export * from "./salesroom";
 export * from "./audit-record";
 export * from "./cms-page";
 export * from "./invitation";

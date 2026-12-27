@@ -171,6 +171,41 @@ export const TestSelectors = {
     TENANT_VENUE_DETAIL_REFRESH: "button-tenant-venue-detail-refresh",
     TENANT_VENUE_DETAIL_ERROR_RETRY: "button-tenant-venue-detail-error-retry",
     TENANT_VENUE_DETAIL_ASSET_UPLOAD: "button-tenant-venue-detail-asset-upload",
+    // Salesroom Boards
+    SALESROOM_BOARDS_CREATE: "button-salesroom-boards-create",
+    SALESROOM_BOARDS_REFRESH: "button-salesroom-boards-refresh",
+    SALESROOM_BOARD_VIEW: (id: string) => `button-salesroom-board-view--${id}`,
+    SALESROOM_BOARD_DELETE: (id: string) => `button-salesroom-board-delete--${id}`,
+    SALESROOM_BOARD_CREATE_SUBMIT: "button--create-salesroom-board",
+    SALESROOM_BOARD_DELETE_CONFIRM: "button--delete-salesroom-board",
+    SALESROOM_BOARD_DETAIL_BACK: "button-salesroom-board-detail-back",
+    SALESROOM_BOARD_DETAIL_SAVE: "button-salesroom-board-detail-save",
+    SALESROOM_BOARD_DETAIL_DELETE: "button-salesroom-board-detail-delete",
+    SALESROOM_BOARD_DETAIL_REFRESH: "button-salesroom-board-detail-refresh",
+    // Salesroom Participants
+    SALESROOM_PARTICIPANT_ADD: "button-salesroom-participant-add",
+    SALESROOM_PARTICIPANT_EDIT: (id: string) => `button-salesroom-participant-edit--${id}`,
+    SALESROOM_PARTICIPANT_DELETE: (id: string) => `button-salesroom-participant-delete--${id}`,
+    SALESROOM_PARTICIPANT_CREATE_SUBMIT: "button--create-salesroom-participant",
+    SALESROOM_PARTICIPANT_EDIT_SAVE: "button--save-salesroom-participant",
+    SALESROOM_PARTICIPANT_DELETE_CONFIRM: "button--delete-salesroom-participant",
+    // Salesroom Plan Items
+    SALESROOM_PLAN_ITEM_ADD: "button-salesroom-plan-item-add",
+    SALESROOM_PLAN_ITEM_EDIT: (id: string) => `button-salesroom-plan-item-edit--${id}`,
+    SALESROOM_PLAN_ITEM_DELETE: (id: string) => `button-salesroom-plan-item-delete--${id}`,
+    SALESROOM_PLAN_ITEM_CREATE_SUBMIT: "button--create-salesroom-plan-item",
+    SALESROOM_PLAN_ITEM_EDIT_SAVE: "button--save-salesroom-plan-item",
+    SALESROOM_PLAN_ITEM_DELETE_CONFIRM: "button--delete-salesroom-plan-item",
+    // Salesroom Venues
+    SALESROOM_VENUE_ADD: "button-salesroom-venue-add",
+    SALESROOM_VENUE_EDIT: (id: string) => `button-salesroom-venue-edit--${id}`,
+    SALESROOM_VENUE_REMOVE: (id: string) => `button-salesroom-venue-remove--${id}`,
+    SALESROOM_VENUE_ADD_SUBMIT: "button--add-salesroom-venue",
+    SALESROOM_VENUE_EDIT_SAVE: "button--save-salesroom-venue",
+    SALESROOM_VENUE_REMOVE_CONFIRM: "button--remove-salesroom-venue",
+    // Salesroom Selections
+    SALESROOM_SELECTION_UPSERT: "button-salesroom-selection-upsert",
+    SALESROOM_SELECTION_UPSERT_SUBMIT: "button--upsert-salesroom-selection",
   },
   LINK: (name: string) => `link--${name}`,
   INPUT: {
@@ -254,6 +289,18 @@ export const TestSelectors = {
     TENANT_VENUE_CONFIDENCE: "input--confidence",
     TENANT_VENUE_SOURCE: "input--source",
     TENANT_VENUE_METADATA: "input--metadata",
+    // Salesroom Boards
+    SALESROOM_BOARDS_SEARCH: "input-salesroom-boards-search",
+    SALESROOM_BOARD_TITLE: "input--salesroom-board-title",
+    SALESROOM_BOARD_EVENT_CONTEXT: "input--salesroom-board-event-context",
+    // Salesroom Participants
+    SALESROOM_PARTICIPANT_NAME: "input--salesroom-participant-name",
+    SALESROOM_PARTICIPANT_EMAIL: "input--salesroom-participant-email",
+    SALESROOM_PARTICIPANT_ROLE: "input--salesroom-participant-role",
+    // Salesroom Plan Items
+    SALESROOM_PLAN_ITEM_TITLE: "input--salesroom-plan-item-title",
+    SALESROOM_PLAN_ITEM_OWNER_SIDE: "input--salesroom-plan-item-owner-side",
+    SALESROOM_PLAN_ITEM_DUE_DATE: "input--salesroom-plan-item-due-date",
   },
   FORM: {
     SUB_DETAIL: "form-sub-detail",
@@ -284,6 +331,19 @@ export const TestSelectors = {
     CREATE_TENANT_VENUE: "modal--create-tenant-venue",
     EDIT_TENANT_VENUE: "modal--edit-tenant-venue",
     DELETE_TENANT_VENUE: "modal--delete-tenant-venue",
+    // Salesroom
+    CREATE_SALESROOM_BOARD: "modal--create-salesroom-board",
+    DELETE_SALESROOM_BOARD: "modal--delete-salesroom-board",
+    CREATE_SALESROOM_PARTICIPANT: "modal--create-salesroom-participant",
+    EDIT_SALESROOM_PARTICIPANT: "modal--edit-salesroom-participant",
+    DELETE_SALESROOM_PARTICIPANT: "modal--delete-salesroom-participant",
+    CREATE_SALESROOM_PLAN_ITEM: "modal--create-salesroom-plan-item",
+    EDIT_SALESROOM_PLAN_ITEM: "modal--edit-salesroom-plan-item",
+    DELETE_SALESROOM_PLAN_ITEM: "modal--delete-salesroom-plan-item",
+    ADD_SALESROOM_BOARD_VENUE: "modal--add-salesroom-board-venue",
+    EDIT_SALESROOM_BOARD_VENUE: "modal--edit-salesroom-board-venue",
+    REMOVE_SALESROOM_BOARD_VENUE: "modal--remove-salesroom-board-venue",
+    UPSERT_SALESROOM_SELECTION: "modal--upsert-salesroom-selection",
   },
   ALERT: {
     SESSION_TIMEOUT: "alert--session-timeout",
@@ -380,6 +440,7 @@ export const TestSelectors = {
     CMS_PAGES_TOTAL_COUNT: "badge-cms-pages-total-count",
     MASTER_VENUE_TOTAL_COUNT: "badge-master-venue-total-count",
     TENANT_VENUES_TOTAL_COUNT: "badge-tenant-venues-total-count",
+    SALESROOM_BOARDS_TOTAL_COUNT: "badge-salesroom-boards-total-count",
   },
 
   // Menu Items
@@ -460,6 +521,8 @@ export const TestSelectors = {
     MASTER_VENUE_CITY_FILTER: "select-master-venue-city-filter",
     TENANT_VENUES_TENANT: "select-tenant-venues-tenant",
     TENANT_VENUES_CITY_FILTER: "select-tenant-venues-city-filter",
+    SALESROOM_BOARDS_TENANT: "select-salesroom-boards-tenant",
+    SALESROOM_BOARDS_STATUS_FILTER: "select-salesroom-boards-status-filter",
   },
 
   // Checkboxes

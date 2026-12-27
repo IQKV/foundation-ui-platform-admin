@@ -139,18 +139,46 @@ msgstr "Informations sur l'acteur"
 msgid "Actor Type"
 msgstr "Type d'acteur"
 
+#: src/features/board-admin/ui/create-plan-item-modal.tsx
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "Add item"
+msgstr ""
+
 #: src/features/announcement-admin/ui/translation-fields.tsx
 #: src/features/page-admin/ui/page-translation-fields.tsx
 msgid "Add locale"
 msgstr "Ajouter une langue"
 
+#: src/features/board-admin/ui/create-participant-modal.tsx
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "Add participant"
+msgstr ""
+
+#: src/features/board-admin/ui/create-participant-modal.tsx
+msgid "Add Participant"
+msgstr ""
+
+#: src/features/board-admin/ui/create-plan-item-modal.tsx
+msgid "Add Plan Item"
+msgstr ""
+
 #: src/features/master-venue-admin/ui/section-fields-form.tsx
 msgid "Add price line"
 msgstr ""
 
+#: src/features/board-admin/ui/add-board-venue-modal.tsx
 #: src/pages/admin/master-venue.index.tsx
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
 #: src/pages/admin/venues.index.tsx
 msgid "Add venue"
+msgstr ""
+
+#: src/features/board-admin/ui/add-board-venue-modal.tsx
+msgid "Add Venue to Board"
+msgstr ""
+
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "Added"
 msgstr ""
 
 #: src/pages/admin/addons/$addonPath.tsx
@@ -175,6 +203,10 @@ msgstr ""
 #: src/pages/admin/master-venue.$venueId.tsx
 #: src/pages/admin/venues.$tenantKey.$venueId.tsx
 msgid "Address & coordinates"
+msgstr ""
+
+#: src/features/board-admin/ui/add-board-venue-modal.tsx
+msgid "Admin note visible in the board."
 msgstr ""
 
 #: src/features/set-user-password/ui/set-user-password-modal.tsx
@@ -260,6 +292,12 @@ msgstr "Montant"
 msgid "An English (en-US) translation is required."
 msgstr "Une traduction en anglais (en-US) est requise."
 
+#: src/features/board-admin/ui/add-board-venue-modal.tsx
+#: src/features/board-admin/ui/edit-board-venue-modal.tsx
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "Annotation"
+msgstr ""
+
 #: src/pages/admin/announcements.index.tsx
 msgid "Announcement"
 msgstr "Annonce"
@@ -295,6 +333,15 @@ msgstr ""
 msgid "Apply"
 msgstr ""
 
+#: src/features/board-admin/ui/board-status-badge.tsx
+msgid "Approved"
+msgstr ""
+
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "Approved:"
+msgstr ""
+
+#: src/features/board-admin/ui/board-status-badge.tsx
 #: src/features/page-admin/model/types.ts
 #: src/pages/admin/cms-pages.index.tsx
 msgid "Archived"
@@ -309,6 +356,11 @@ msgstr "Êtes-vous sûr de vouloir annuler l'abonnement pour <0>{0}</0> ?"
 #: src/features/master-venue-admin/ui/delete-master-venue-modal.tsx
 #: src/features/tenant-venue-admin/ui/delete-tenant-venue-modal.tsx
 msgid "Are you sure you want to delete <0>{0}</0>? This action cannot be undone."
+msgstr ""
+
+#. placeholder {0}: board?.title ?? ""
+#: src/features/board-admin/ui/delete-board-modal.tsx
+msgid "Are you sure you want to delete <0>{0}</0>? This permanently removes the board and all its venues. This action cannot be undone."
 msgstr ""
 
 #: src/features/master-venue-admin/ui/bulk-delete-master-venues-modal.tsx
@@ -399,6 +451,10 @@ msgstr "Renouvellement automatique"
 msgid "Automatic router integration via <0>router.subscribe()</0>"
 msgstr "Intégration automatique du routeur via <0>router.subscribe()</0>"
 
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "Back"
+msgstr ""
+
 #: src/pages/admin/cms-pages.$tenantKey.$pageId.tsx
 #: src/pages/admin/cms-pages.$tenantKey.create.tsx
 #: src/pages/admin/master-venue.$venueId.tsx
@@ -466,6 +522,32 @@ msgstr "Paramètres de facturation"
 msgid "Billing Settings"
 msgstr "Paramètres de facturation"
 
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "Board"
+msgstr ""
+
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "Board details"
+msgstr ""
+
+#: src/features/board-admin/ui/selection-upsert-modal.tsx
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "Board venue"
+msgstr ""
+
+#: src/features/board-admin/model/types.ts
+msgid "Board venue is required"
+msgstr ""
+
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+#: src/pages/admin/salesrooms.index.tsx
+msgid "Boards"
+msgstr ""
+
+#: src/features/board-admin/ui/board-fields.tsx
+msgid "Branding"
+msgstr ""
+
 #: src/features/edit-tenant/ui/edit-tenant-modal.tsx
 #: src/pages/admin/-organization-tenant-panels.tsx
 msgid "Business registration number"
@@ -480,6 +562,18 @@ msgstr ""
 #: src/features/announcement-admin/ui/edit-announcement-modal.tsx
 #: src/features/ban-user/ui/ban-user-modal.tsx
 #: src/features/ban-user/ui/unban-user-modal.tsx
+#: src/features/board-admin/ui/add-board-venue-modal.tsx
+#: src/features/board-admin/ui/create-board-modal.tsx
+#: src/features/board-admin/ui/create-participant-modal.tsx
+#: src/features/board-admin/ui/create-plan-item-modal.tsx
+#: src/features/board-admin/ui/delete-board-modal.tsx
+#: src/features/board-admin/ui/delete-participant-modal.tsx
+#: src/features/board-admin/ui/delete-plan-item-modal.tsx
+#: src/features/board-admin/ui/edit-board-venue-modal.tsx
+#: src/features/board-admin/ui/edit-participant-modal.tsx
+#: src/features/board-admin/ui/edit-plan-item-modal.tsx
+#: src/features/board-admin/ui/remove-board-venue-modal.tsx
+#: src/features/board-admin/ui/selection-upsert-modal.tsx
 #: src/features/change-admin-password/ui/change-admin-password-modal.tsx
 #: src/features/edit-account/ui/edit-account-modal.tsx
 #: src/features/edit-tenant/ui/edit-tenant-modal.tsx
@@ -728,6 +822,10 @@ msgstr "Impossible de supprimer l'annonce. Veuillez réessayer."
 msgid "Could not delete the asset."
 msgstr ""
 
+#: src/features/board-admin/ui/delete-board-modal.tsx
+msgid "Could not delete the board. Please try again."
+msgstr ""
+
 #: src/features/master-venue-admin/ui/delete-master-venue-modal.tsx
 msgid "Could not delete the master venue. Please try again."
 msgstr ""
@@ -735,6 +833,10 @@ msgstr ""
 #: src/features/page-admin/ui/delete-page-modal.tsx
 msgid "Could not delete the page. It may be published."
 msgstr "Impossible de supprimer la page. Elle est peut-être publiée."
+
+#: src/features/board-admin/ui/delete-plan-item-modal.tsx
+msgid "Could not delete the plan item. Please try again."
+msgstr ""
 
 #: src/features/master-venue-admin/ui/bulk-delete-master-venues-modal.tsx
 msgid "Could not delete the selected master venues. Please try again."
@@ -755,6 +857,10 @@ msgstr "Impossible de récupérer les enregistrements d'audit depuis l'API."
 #: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
 msgid "Could not fetch billing settings."
 msgstr "Impossible de récupérer les paramètres de facturation."
+
+#: src/pages/admin/salesrooms.index.tsx
+msgid "Could not fetch boards from the API."
+msgstr ""
 
 #: src/pages/admin/invitations.index.tsx
 msgid "Could not fetch invitations from the API."
@@ -816,6 +922,10 @@ msgstr "Impossible de récupérer les abonnements pour cette organisation."
 msgid "Could not fetch subscriptions from the API."
 msgstr "Impossible de récupérer les abonnements depuis l'API."
 
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "Could not fetch the board."
+msgstr ""
+
 #: src/pages/admin/cms-pages.$tenantKey.$pageId.tsx
 msgid "Could not fetch the page details."
 msgstr "Impossible de récupérer les détails de la page."
@@ -856,9 +966,21 @@ msgstr ""
 msgid "Could not open the billing portal. Please try again."
 msgstr "Impossible d'ouvrir le portail de facturation. Veuillez réessayer."
 
+#: src/features/board-admin/ui/delete-participant-modal.tsx
+msgid "Could not remove the participant. Please try again."
+msgstr ""
+
+#: src/features/board-admin/ui/remove-board-venue-modal.tsx
+msgid "Could not remove the venue. Please try again."
+msgstr ""
+
 #: src/pages/admin/cms-pages.$tenantKey.$pageId.tsx
 msgid "Could not save the page. Please check the form and try again."
 msgstr "Impossible d'enregistrer la page. Veuillez vérifier le formulaire et réessayer."
+
+#: src/features/board-admin/ui/edit-board-venue-modal.tsx
+msgid "Could not update the board venue. Please try again."
+msgstr ""
 
 #: src/pages/admin/venues.$tenantKey.$venueId.tsx
 msgid "Could not upload the asset. Please try again."
@@ -884,6 +1006,14 @@ msgstr "Créer une annonce"
 #: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
 msgid "Create billing settings"
 msgstr "Créer les paramètres de facturation"
+
+#: src/features/board-admin/ui/create-board-modal.tsx
+msgid "Create board"
+msgstr ""
+
+#: src/features/board-admin/ui/create-board-modal.tsx
+msgid "Create Board"
+msgstr ""
 
 #: src/features/master-venue-admin/ui/create-master-venue-modal.tsx
 msgid "Create Master Venue"
@@ -919,7 +1049,16 @@ msgstr ""
 msgid "Created"
 msgstr "Créé"
 
+#: src/pages/admin/salesrooms.index.tsx
+msgid "Created by"
+msgstr ""
+
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "Created by:"
+msgstr ""
+
 #: src/pages/admin/refunds.$refundId.tsx
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
 #: src/pages/admin/subscriptions.$subscriptionId.tsx
 msgid "Created:"
 msgstr "Créé :"
@@ -978,6 +1117,8 @@ msgid "Default locale — required"
 msgstr "Langue par défaut — requise"
 
 #: src/features/announcement-admin/ui/delete-announcement-modal.tsx
+#: src/features/board-admin/ui/delete-board-modal.tsx
+#: src/features/board-admin/ui/delete-plan-item-modal.tsx
 #: src/features/master-venue-admin/ui/bulk-delete-master-venues-modal.tsx
 #: src/features/master-venue-admin/ui/delete-master-venue-modal.tsx
 #: src/features/page-admin/ui/delete-page-modal.tsx
@@ -986,6 +1127,7 @@ msgstr "Langue par défaut — requise"
 #: src/pages/admin/cms-pages.index.tsx
 #: src/pages/admin/master-venue.$venueId.tsx
 #: src/pages/admin/master-venue.index.tsx
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
 #: src/pages/admin/venues.$tenantKey.$venueId.tsx
 #: src/pages/admin/venues.index.tsx
 msgid "Delete"
@@ -1015,7 +1157,17 @@ msgstr "Supprimer les paramètres de facturation"
 msgid "Delete billing settings?"
 msgstr "Supprimer les paramètres de facturation ?"
 
+#: src/pages/admin/salesrooms.index.tsx
+msgid "Delete board"
+msgstr ""
+
+#: src/features/board-admin/ui/delete-board-modal.tsx
+msgid "Delete Board"
+msgstr ""
+
 #: src/features/announcement-admin/ui/delete-announcement-modal.tsx
+#: src/features/board-admin/ui/delete-board-modal.tsx
+#: src/features/board-admin/ui/delete-plan-item-modal.tsx
 #: src/features/master-venue-admin/ui/bulk-delete-master-venues-modal.tsx
 #: src/features/master-venue-admin/ui/delete-master-venue-modal.tsx
 #: src/features/page-admin/ui/delete-page-modal.tsx
@@ -1034,6 +1186,15 @@ msgstr ""
 #: src/features/page-admin/ui/delete-page-modal.tsx
 msgid "Delete Page"
 msgstr "Supprimer la page"
+
+#: src/features/board-admin/ui/delete-plan-item-modal.tsx
+msgid "Delete Plan Item"
+msgstr ""
+
+#. placeholder {0}: item?.title ?? ""
+#: src/features/board-admin/ui/delete-plan-item-modal.tsx
+msgid "Delete plan item <0>{0}</0>?"
+msgstr ""
 
 #: src/pages/admin/subscriptions.$subscriptionId.tsx
 msgid "Delete record"
@@ -1083,12 +1244,27 @@ msgstr ""
 msgid "Display name"
 msgstr "Nom d'affichage"
 
+#: src/features/board-admin/ui/add-board-venue-modal.tsx
+msgid "Display order (0-based)."
+msgstr ""
+
+#: src/features/board-admin/ui/plan-item-fields.tsx
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "Done"
+msgstr ""
+
 #: src/features/announcement-admin/model/types.ts
+#: src/features/board-admin/ui/board-status-badge.tsx
 #: src/features/page-admin/model/types.ts
 #: src/pages/admin/cms-pages.index.tsx
 #: src/shared/ui/announcement-status-badge/announcement-status-badge.tsx
 msgid "Draft"
 msgstr "Brouillon"
+
+#: src/features/board-admin/ui/plan-item-fields.tsx
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "Due date"
+msgstr ""
 
 #: src/features/master-venue-semantic-search/ui/MasterVenueSemanticSearchWidget.tsx
 #: src/features/tenant-venue-semantic-search/ui/TenantVenueSemanticSearchWidget.tsx
@@ -1111,6 +1287,7 @@ msgstr ""
 #: src/pages/admin/cms-pages.$tenantKey.$pageId.tsx
 #: src/pages/admin/cms-pages.index.tsx
 #: src/pages/admin/master-venue.$venueId.tsx
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
 #: src/pages/admin/venues.$tenantKey.$venueId.tsx
 msgid "Edit"
 msgstr "Modifier"
@@ -1139,6 +1316,10 @@ msgstr "Modifier l'annonce"
 msgid "Edit Announcement"
 msgstr "Modifier l'annonce"
 
+#: src/features/board-admin/ui/edit-board-venue-modal.tsx
+msgid "Edit Board Venue"
+msgstr ""
+
 #: src/features/master-venue-admin/ui/edit-master-venue-modal.tsx
 msgid "Edit Master Venue"
 msgstr ""
@@ -1163,6 +1344,14 @@ msgstr "Modifier l'organisation"
 #: src/pages/admin/cms-pages.$tenantKey.$pageId.tsx
 msgid "Edit Page"
 msgstr "Modifier la page"
+
+#: src/features/board-admin/ui/edit-participant-modal.tsx
+msgid "Edit Participant"
+msgstr ""
+
+#: src/features/board-admin/ui/edit-plan-item-modal.tsx
+msgid "Edit Plan Item"
+msgstr ""
 
 #: src/pages/admin/account.tsx
 msgid "Edit profile"
@@ -1190,6 +1379,7 @@ msgstr "Modifier l'utilisateur"
 msgid "Edit Venue"
 msgstr ""
 
+#: src/features/board-admin/ui/participant-fields.tsx
 #: src/features/edit-account/ui/edit-account-modal.tsx
 #: src/features/edit-tenant/ui/edit-tenant-modal.tsx
 #: src/features/edit-user/ui/edit-user-modal.tsx
@@ -1198,11 +1388,18 @@ msgstr ""
 #: src/features/sign-in/ui/sign-in-form.tsx
 #: src/pages/admin/-organization-tenant-panels.tsx
 #: src/pages/admin/account.tsx
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
 #: src/pages/admin/users.$userId.tsx
 #: src/pages/admin/users.index.tsx
 msgid "Email"
 msgstr "E-mail"
 
+#: src/features/board-admin/ui/participant-fields.tsx
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "Email gate"
+msgstr ""
+
+#: src/features/board-admin/model/types.ts
 #: src/features/sign-in/model/use-sign-in.ts
 msgid "Email is required"
 msgstr "L'e-mail est requis"
@@ -1228,6 +1425,7 @@ msgstr "E-mail vérifié :"
 msgid "Email: <0>{0}</0>"
 msgstr "E-mail : <0>{0}</0>"
 
+#: src/features/board-admin/model/types.ts
 #: src/features/sign-in/model/use-sign-in.ts
 msgid "Enter a valid email address"
 msgstr "Saisir une adresse e-mail valide"
@@ -1261,6 +1459,10 @@ msgstr "Détails de l'erreur (développement)"
 #: src/pages/admin/webhook-logs.$webhookLogId.tsx
 msgid "Error Message"
 msgstr "Message d'erreur"
+
+#: src/features/board-admin/ui/board-fields.tsx
+msgid "Event context"
+msgstr ""
 
 #: src/pages/admin/audit-logs.tsx
 msgid "Event Payload"
@@ -1329,6 +1531,18 @@ msgstr "ID de remboursement externe"
 msgid "Failed"
 msgstr "Échoué"
 
+#: src/features/board-admin/ui/create-participant-modal.tsx
+msgid "Failed to add participant"
+msgstr ""
+
+#: src/features/board-admin/ui/create-plan-item-modal.tsx
+msgid "Failed to add plan item"
+msgstr ""
+
+#: src/features/board-admin/ui/add-board-venue-modal.tsx
+msgid "Failed to add venue"
+msgstr ""
+
 #: src/pages/admin/subscriptions.index.tsx
 msgid "Failed to cancel subscription"
 msgstr "Échec de l'annulation de l'abonnement"
@@ -1336,6 +1550,10 @@ msgstr "Échec de l'annulation de l'abonnement"
 #: src/features/announcement-admin/ui/create-announcement-modal.tsx
 msgid "Failed to create announcement"
 msgstr "Échec de la création de l'annonce"
+
+#: src/features/board-admin/ui/create-board-modal.tsx
+msgid "Failed to create board"
+msgstr ""
 
 #: src/features/master-venue-admin/ui/create-master-venue-modal.tsx
 #: src/features/tenant-venue-admin/ui/create-tenant-venue-modal.tsx
@@ -1365,6 +1583,14 @@ msgstr "Échec du chargement des journaux d'audit"
 #: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
 msgid "Failed to load billing settings"
 msgstr "Échec du chargement des paramètres de facturation"
+
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "Failed to load board"
+msgstr ""
+
+#: src/pages/admin/salesrooms.index.tsx
+msgid "Failed to load boards"
+msgstr ""
 
 #: src/pages/admin/users.$userId.tsx
 msgid "Failed to load identities"
@@ -1473,6 +1699,10 @@ msgstr "Échec de la mise en pause de l'abonnement"
 msgid "Failed to reactivate subscription"
 msgstr "Échec de la réactivation de l'abonnement"
 
+#: src/features/board-admin/ui/selection-upsert-modal.tsx
+msgid "Failed to save selection"
+msgstr ""
+
 #: src/pages/admin/users.$userId.tsx
 msgid "Failed to unmerge identity"
 msgstr "Échec de la dissociation de l'identité"
@@ -1534,6 +1764,10 @@ msgstr "Le prénom est requis"
 
 #: src/pages/admin/plans.$planCode.tsx
 msgid "Flat"
+msgstr ""
+
+#: src/features/board-admin/ui/board-fields.tsx
+msgid "Form fields"
 msgstr ""
 
 #: src/pages/loading-demo.tsx
@@ -1606,6 +1840,8 @@ msgstr "Hiérarchie"
 #: src/pages/admin/plans.index.tsx
 #: src/pages/admin/refunds.$refundId.tsx
 #: src/pages/admin/refunds.index.tsx
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+#: src/pages/admin/salesrooms.index.tsx
 #: src/pages/admin/subscriptions.$subscriptionId.tsx
 #: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.$userId.tsx
@@ -1630,6 +1866,7 @@ msgid "ID / Email"
 msgstr "ID / E-mail"
 
 #: src/features/invitation-admin/ui/edit-invitation-modal.tsx
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
 msgid "ID:"
 msgstr "ID :"
 
@@ -1642,6 +1879,10 @@ msgstr "ID :"
 #: src/features/tenant-venue-admin/ui/edit-tenant-venue-modal.tsx
 msgid "ID: {0}"
 msgstr "ID : {0}"
+
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "Identifiers"
+msgstr ""
 
 #: src/features/master-venue-admin/ui/venue-fields.tsx
 #: src/features/tenant-venue-admin/ui/venue-fields.tsx
@@ -1723,6 +1964,10 @@ msgstr "invite@exemple.fr"
 msgid "IP Address"
 msgstr "Adresse IP"
 
+#: src/features/board-admin/ui/plan-item-fields.tsx
+msgid "ISO date, e.g. 2026-03-15"
+msgstr ""
+
 #: src/pages/admin/-organization-tenant-panels.tsx
 #: src/pages/admin/account.tsx
 #: src/pages/admin/users.$userId.tsx
@@ -1733,6 +1978,18 @@ msgstr "Rejoint"
 #: src/pages/admin/users.$userId.tsx
 msgid "Joined Organizations"
 msgstr "Organisations rejointes"
+
+#: src/features/board-admin/ui/board-fields.tsx
+msgid "JSON branding overrides shown in the shared board view."
+msgstr ""
+
+#: src/features/board-admin/ui/board-fields.tsx
+msgid "JSON or free text describing the event (optional)."
+msgstr ""
+
+#: src/features/board-admin/ui/board-fields.tsx
+msgid "JSON schema for custom form fields on this board."
+msgstr ""
 
 #: src/pages/admin/subscriptions.index.tsx
 msgid "Keep Subscription"
@@ -1996,9 +2253,11 @@ msgstr "Doit être un UUID valide"
 msgid "My Account"
 msgstr "Mon compte"
 
+#: src/features/board-admin/ui/participant-fields.tsx
 #: src/features/master-venue-admin/ui/venue-fields.tsx
 #: src/features/tenant-venue-admin/ui/venue-fields.tsx
 #: src/pages/admin/plans.index.tsx
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
 msgid "Name"
 msgstr "Nom"
 
@@ -2007,6 +2266,7 @@ msgstr "Nom"
 msgid "Name A → Z"
 msgstr ""
 
+#: src/features/board-admin/model/types.ts
 #: src/features/master-venue-admin/model/types.ts
 #: src/features/tenant-venue-admin/model/types.ts
 msgid "Name is required"
@@ -2033,6 +2293,10 @@ msgstr "Nouvelle annonce"
 #: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
 msgid "New billing settings"
 msgstr "Nouveaux paramètres de facturation"
+
+#: src/pages/admin/salesrooms.index.tsx
+msgid "New board"
+msgstr ""
 
 #: src/pages/admin/cms-pages.$tenantKey.create.tsx
 msgid "New CMS Page — {tenantKey}"
@@ -2084,6 +2348,14 @@ msgstr ""
 #: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
 msgid "No billing settings"
 msgstr "Aucun paramètre de facturation"
+
+#: src/pages/admin/salesrooms.index.tsx
+msgid "No boards match the current filter."
+msgstr ""
+
+#: src/pages/admin/salesrooms.index.tsx
+msgid "No boards yet. Create the first one."
+msgstr ""
 
 #: src/pages/admin/venues.index.tsx
 msgid "No city on record"
@@ -2157,9 +2429,17 @@ msgstr "Aucune page trouvée pour ce locataire"
 msgid "No pages match the current filter"
 msgstr "Aucune page ne correspond au filtre actuel"
 
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "No participants on this board yet."
+msgstr ""
+
 #: src/pages/admin/master-venue.$venueId.tsx
 #: src/pages/admin/venues.$tenantKey.$venueId.tsx
 msgid "No photos for this venue."
+msgstr ""
+
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "No plan items yet."
 msgstr ""
 
 #: src/pages/admin/plans.index.tsx
@@ -2185,6 +2465,10 @@ msgstr "Aucun remboursement enregistré pour l'instant"
 #: src/shared/ui/admin-layout/admin-nav.tsx
 msgid "No results"
 msgstr "Aucun résultat"
+
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "No selections recorded yet."
+msgstr ""
 
 #: src/pages/admin/venues.$tenantKey.$venueId.tsx
 msgid "No sources for this venue."
@@ -2229,6 +2513,10 @@ msgstr "Aucun utilisateur ne correspond aux filtres actuels"
 #: src/pages/admin/master-venue.index.tsx
 #: src/pages/admin/venues.index.tsx
 msgid "No venues match your filters"
+msgstr ""
+
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "No venues on this board yet."
 msgstr ""
 
 #: src/pages/admin/master-venue.index.tsx
@@ -2290,6 +2578,10 @@ msgstr "Description Open Graph"
 msgid "Open Graph title"
 msgstr "Titre Open Graph"
 
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "Opened"
+msgstr ""
+
 #: src/features/announcement-admin/ui/edit-announcement-modal.tsx
 msgid "Operation failed"
 msgstr "Opération échouée"
@@ -2302,6 +2594,10 @@ msgstr "Opération échouée"
 #: src/pages/admin/cms-pages.$tenantKey.create.tsx
 msgid "Optional — makes this a child page"
 msgstr "Facultatif — fait de cette page une sous-page"
+
+#: src/features/board-admin/ui/participant-fields.tsx
+msgid "Optional label shown on the board (e.g. \"Lead\", \"Guest\")."
+msgstr ""
 
 #: src/pages/admin/cms-pages.$tenantKey.$pageId.tsx
 #: src/pages/admin/cms-pages.$tenantKey.create.tsx
@@ -2324,6 +2620,7 @@ msgstr "UUID facultatif de l'utilisateur propriétaire du profil de facturation.
 #: src/pages/admin/cms-pages.index.tsx
 #: src/pages/admin/organizations.$tenantKey.tsx
 #: src/pages/admin/organizations.index.tsx
+#: src/pages/admin/salesrooms.index.tsx
 #: src/pages/admin/users.index.tsx
 #: src/pages/admin/venues.index.tsx
 msgid "Organization"
@@ -2358,10 +2655,20 @@ msgid "Override page title for search engines"
 msgstr "Remplacer le titre de la page pour les moteurs de recherche"
 
 #: src/pages/admin/organizations.$tenantKey.tsx
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
 #: src/pages/admin/users.$userId.tsx
 #: src/shared/ui/admin-layout/nav-config.tsx
 msgid "Overview"
 msgstr "Vue d'ensemble"
+
+#: src/features/board-admin/ui/plan-item-fields.tsx
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "Owner side"
+msgstr ""
+
+#: src/features/board-admin/model/types.ts
+msgid "Owner side is required"
+msgstr ""
 
 #: src/pages/admin/cms-pages.index.tsx
 msgid "Page"
@@ -2397,6 +2704,19 @@ msgstr "Les pages avec le statut <0>{0}</0> ne peuvent pas être modifiées."
 #: src/pages/admin/cms-pages.$tenantKey.create.tsx
 msgid "Parent page"
 msgstr "Page parente"
+
+#: src/features/board-admin/ui/selection-upsert-modal.tsx
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "Participant"
+msgstr ""
+
+#: src/features/board-admin/model/types.ts
+msgid "Participant is required"
+msgstr ""
+
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "Participants"
+msgstr ""
 
 #: src/features/sign-in/ui/sign-in-form.tsx
 msgid "Password"
@@ -2491,6 +2811,7 @@ msgstr "Choisir une date et une heure"
 
 #: src/pages/admin/organizations.$tenantKey.subscriptions.tsx
 #: src/pages/admin/plans.$planCode.tsx
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
 #: src/pages/admin/subscriptions.index.tsx
 msgid "Plan"
 msgstr "Forfait"
@@ -2550,6 +2871,13 @@ msgid "Platform Overview"
 msgstr "Vue d'ensemble de la plateforme"
 
 #: src/features/announcement-admin/ui/create-announcement-modal.tsx
+#: src/features/board-admin/ui/add-board-venue-modal.tsx
+#: src/features/board-admin/ui/create-board-modal.tsx
+#: src/features/board-admin/ui/create-participant-modal.tsx
+#: src/features/board-admin/ui/create-plan-item-modal.tsx
+#: src/features/board-admin/ui/edit-participant-modal.tsx
+#: src/features/board-admin/ui/edit-plan-item-modal.tsx
+#: src/features/board-admin/ui/selection-upsert-modal.tsx
 #: src/features/master-venue-admin/ui/create-master-venue-modal.tsx
 #: src/features/master-venue-admin/ui/edit-master-venue-modal.tsx
 #: src/features/tenant-venue-admin/ui/create-tenant-venue-modal.tsx
@@ -2564,6 +2892,22 @@ msgstr "Veuillez réessayer."
 #: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
 msgid "Portal error"
 msgstr "Erreur du portail"
+
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "Pos"
+msgstr ""
+
+#: src/features/board-admin/ui/add-board-venue-modal.tsx
+#: src/features/board-admin/ui/edit-board-venue-modal.tsx
+#: src/features/board-admin/ui/plan-item-fields.tsx
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "Position"
+msgstr ""
+
+#. placeholder {0}: boardVenue.position
+#: src/features/board-admin/ui/edit-board-venue-modal.tsx
+msgid "Position {0}"
+msgstr ""
 
 #: src/pages/admin/venues.$tenantKey.$venueId.tsx
 msgid "Preparing the preview…"
@@ -2709,6 +3053,14 @@ msgstr "Remboursements récents"
 msgid "Recently Added"
 msgstr ""
 
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "Record selection"
+msgstr ""
+
+#: src/features/board-admin/ui/selection-upsert-modal.tsx
+msgid "Record Selection"
+msgstr ""
+
 #: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
 #: src/pages/admin/-organization-tenant-panels.tsx
 #: src/pages/admin/account.tsx
@@ -2722,6 +3074,8 @@ msgstr ""
 #: src/pages/admin/organizations.index.tsx
 #: src/pages/admin/plans.$planCode.tsx
 #: src/pages/admin/plans.index.tsx
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+#: src/pages/admin/salesrooms.index.tsx
 #: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.$userId.tsx
 #: src/pages/admin/users.index.tsx
@@ -2746,8 +3100,37 @@ msgstr "ID de remboursement"
 msgid "Refunds"
 msgstr "Remboursements"
 
+#: src/features/board-admin/ui/delete-participant-modal.tsx
+#: src/features/board-admin/ui/remove-board-venue-modal.tsx
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "Remove"
+msgstr ""
+
+#. placeholder {0}: participant?.name ?? ""
+#: src/features/board-admin/ui/delete-participant-modal.tsx
+msgid "Remove <0>{0}</0> from this board?"
+msgstr ""
+
+#: src/features/board-admin/ui/delete-participant-modal.tsx
+#: src/features/board-admin/ui/remove-board-venue-modal.tsx
+msgid "Remove failed"
+msgstr ""
+
+#: src/features/board-admin/ui/delete-participant-modal.tsx
+msgid "Remove Participant"
+msgstr ""
+
 #: src/features/master-venue-admin/ui/section-fields-form.tsx
 msgid "Remove price line"
+msgstr ""
+
+#. placeholder {0}: boardVenue?.position ?? "?"
+#: src/features/board-admin/ui/remove-board-venue-modal.tsx
+msgid "Remove this venue (position {0}) from the board?"
+msgstr ""
+
+#: src/features/board-admin/ui/remove-board-venue-modal.tsx
+msgid "Remove Venue"
 msgstr ""
 
 #: src/pages/admin/-organization-tenant-panels.tsx
@@ -2758,6 +3141,10 @@ msgstr "Se renouvelle"
 #: src/features/set-user-password/ui/set-user-password-modal.tsx
 msgid "Repeat new password"
 msgstr "Répéter le nouveau mot de passe"
+
+#: src/features/board-admin/ui/participant-fields.tsx
+msgid "Require email verification before the participant can open the board."
+msgstr ""
 
 #: src/features/announcement-admin/ui/translation-fields.tsx
 msgid "Required"
@@ -2790,6 +3177,8 @@ msgstr "Restaurer l'accès"
 #: src/pages/admin/plans.index.tsx
 #: src/pages/admin/refunds.$refundId.tsx
 #: src/pages/admin/refunds.index.tsx
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+#: src/pages/admin/salesrooms.index.tsx
 #: src/pages/admin/subscriptions.$subscriptionId.tsx
 #: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.$userId.tsx
@@ -2825,11 +3214,28 @@ msgstr "Révoqué"
 msgid "Revoking Platform Admin from <0>{displayName}</0> will remove their full administrative access. They will no longer be able to manage users, tenants, or any other admin-only resources."
 msgstr "Révoquer les droits d'administrateur plateforme de <0>{displayName}</0> supprimera son accès administratif complet. Il ne pourra plus gérer les utilisateurs, les locataires ou toute autre ressource réservée aux administrateurs."
 
+#: src/features/board-admin/ui/participant-fields.tsx
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "Role"
+msgstr ""
+
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+#: src/pages/admin/salesrooms.index.tsx
+msgid "Salesroom"
+msgstr ""
+
+#: src/pages/admin/salesrooms.index.tsx
+msgid "Salesroom Boards"
+msgstr ""
+
 #: src/pages/admin/addons/$addonPath.tsx
 #~ msgid "Sample"
 #~ msgstr ""
 
 #: src/features/announcement-admin/ui/edit-announcement-modal.tsx
+#: src/features/board-admin/ui/edit-board-venue-modal.tsx
+#: src/features/board-admin/ui/edit-participant-modal.tsx
+#: src/features/board-admin/ui/edit-plan-item-modal.tsx
 #: src/features/edit-account/ui/edit-account-modal.tsx
 #: src/features/edit-tenant/ui/edit-tenant-modal.tsx
 #: src/features/edit-user/ui/edit-user-modal.tsx
@@ -2837,6 +3243,7 @@ msgstr "Révoquer les droits d'administrateur plateforme de <0>{displayName}</0>
 #: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
 #: src/features/tenant-venue-admin/ui/edit-tenant-venue-modal.tsx
 #: src/pages/admin/cms-pages.$tenantKey.$pageId.tsx
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
 #: src/pages/admin/subscriptions.$subscriptionId.tsx
 msgid "Save changes"
 msgstr "Enregistrer les modifications"
@@ -2848,6 +3255,10 @@ msgstr "Enregistrer les modifications"
 #: src/pages/admin/cms-pages.$tenantKey.$pageId.tsx
 msgid "Save failed"
 msgstr "Échec de l'enregistrement"
+
+#: src/features/board-admin/ui/selection-upsert-modal.tsx
+msgid "Save selection"
+msgstr ""
 
 #: src/pages/admin/plans.$planCode.tsx
 #: src/pages/admin/plans.index.tsx
@@ -2896,6 +3307,10 @@ msgstr "Sécurité"
 msgid "See all notifications"
 msgstr "Voir toutes les notifications"
 
+#: src/pages/admin/salesrooms.index.tsx
+msgid "Select a tenant to view its boards"
+msgstr ""
+
 #: src/pages/admin/cms-pages.index.tsx
 msgid "Select a tenant to view its pages"
 msgstr "Sélectionner un locataire pour voir ses pages"
@@ -2915,6 +3330,10 @@ msgstr "Sélectionner une organisation"
 #: src/widgets/dashboard-tenant-signup-chart/ui/tenant-signup-chart.tsx
 msgid "Select an organization above to view its member signup trend."
 msgstr "Sélectionnez une organisation ci-dessus pour voir la tendance d'inscription de ses membres."
+
+#: src/pages/admin/salesrooms.index.tsx
+msgid "Select an organization to manage its boards."
+msgstr ""
 
 #: src/pages/admin/cms-pages.index.tsx
 msgid "Select an organization to manage its CMS pages."
@@ -2939,6 +3358,10 @@ msgstr "Sélectionnez les autorisations que vous souhaitez attribuer à ce membr
 
 #: src/pages/admin/master-venue.index.tsx
 msgid "Select venue"
+msgstr ""
+
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "Selections"
 msgstr ""
 
 #: src/features/master-venue-semantic-search/ui/MasterVenueSemanticSearchWidget.tsx
@@ -2988,6 +3411,18 @@ msgstr "Définit votre langue préférée pour les notifications et les e-mails.
 #: src/pages/admin/audit-logs.tsx
 msgid "Severity"
 msgstr "Gravité"
+
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "Share token:"
+msgstr ""
+
+#: src/features/board-admin/ui/board-status-badge.tsx
+msgid "Shared"
+msgstr ""
+
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "Shared:"
+msgstr ""
 
 #: src/features/tenant-venue-admin/ui/venue-metadata-history.tsx
 msgid "Show history"
@@ -3087,6 +3522,7 @@ msgstr "Barre de progression fine en haut pour la navigation entre les pages (au
 
 #: src/pages/admin/cms-pages.$tenantKey.$pageId.tsx
 #: src/pages/admin/cms-pages.$tenantKey.create.tsx
+#: src/pages/admin/salesrooms.index.tsx
 msgid "Slug"
 msgstr "Slug"
 
@@ -3097,6 +3533,10 @@ msgstr "Le slug est requis"
 #: src/features/page-admin/model/types.ts
 msgid "Slug must be lowercase alphanumeric with hyphens (e.g. about-us or blog/post-title)"
 msgstr "Le slug doit être en minuscules alphanumériques avec des tirets (ex. a-propos ou blog/titre-article)"
+
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "Slug:"
+msgstr ""
 
 #: src/pages/admin/plans.$planCode.tsx
 msgid "Smallest currency unit (e.g. cents)."
@@ -3110,6 +3550,10 @@ msgstr ""
 #: src/shared/ui/error-boundary.tsx
 msgid "Something went wrong"
 msgstr "Une erreur s'est produite"
+
+#: src/features/board-admin/ui/plan-item-fields.tsx
+msgid "Sort order within the plan (0-based)."
+msgstr ""
 
 #: src/features/master-venue-admin/ui/venue-fields.tsx
 #: src/features/tenant-venue-admin/ui/venue-fields.tsx
@@ -3132,9 +3576,18 @@ msgstr ""
 msgid "Start"
 msgstr "Démarrer"
 
+#: src/features/board-admin/ui/selection-upsert-modal.tsx
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "State"
+msgstr ""
+
 #: src/features/edit-tenant/ui/edit-tenant-modal.tsx
 #: src/pages/admin/-organization-tenant-panels.tsx
 msgid "State / Province"
+msgstr ""
+
+#: src/features/board-admin/model/types.ts
+msgid "State is required"
 msgstr ""
 
 #: src/features/announcement-admin/ui/edit-announcement-modal.tsx
@@ -3153,6 +3606,7 @@ msgstr ""
 #: src/pages/admin/plans.index.tsx
 #: src/pages/admin/refunds.$refundId.tsx
 #: src/pages/admin/refunds.index.tsx
+#: src/pages/admin/salesrooms.index.tsx
 #: src/pages/admin/subscriptions.$subscriptionId.tsx
 #: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.index.tsx
@@ -3333,6 +3787,11 @@ msgstr ""
 msgid "Theme-aware (respects dark mode and color scheme)"
 msgstr "Adapté au thème (respecte le mode sombre et le schéma de couleurs)"
 
+#. placeholder {0}: board?.status.toLowerCase()
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "This board is {0} and cannot be edited."
+msgstr ""
+
 #: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
 msgid "This organization does not have a billing settings row yet. Create one to attach gateway customer data and invoicing details."
 msgstr "Cette organisation n'a pas encore de paramètres de facturation. Créez-en un pour associer les données client de la passerelle de paiement et les détails de facturation."
@@ -3365,6 +3824,10 @@ msgstr "Cela supprimera de force la méthode de connexion externe du compte util
 msgid "This will immediately change the user's password and invalidate all their active sessions. The user will need to sign in again with the new password."
 msgstr "Cela modifiera immédiatement le mot de passe de l'utilisateur et invalidera toutes ses sessions actives. L'utilisateur devra se reconnecter avec le nouveau mot de passe."
 
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "Timeline"
+msgstr ""
+
 #: src/pages/admin/audit-logs.tsx
 msgid "Timestamp"
 msgstr "Horodatage"
@@ -3379,17 +3842,26 @@ msgid "Timezone"
 msgstr ""
 
 #: src/features/announcement-admin/ui/translation-fields.tsx
+#: src/features/board-admin/ui/board-fields.tsx
+#: src/features/board-admin/ui/plan-item-fields.tsx
 #: src/features/page-admin/ui/page-translation-fields.tsx
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+#: src/pages/admin/salesrooms.index.tsx
 msgid "Title"
 msgstr "Titre"
 
 #: src/features/announcement-admin/model/types.ts
+#: src/features/board-admin/model/types.ts
 msgid "Title is required"
 msgstr "Le titre est requis"
 
 #: src/features/page-admin/model/types.ts
 msgid "Title is required for the default locale"
 msgstr "Le titre est requis pour la langue par défaut"
+
+#: src/features/board-admin/model/types.ts
+msgid "Title must be 255 characters or less"
+msgstr ""
 
 #: src/features/sign-in/model/use-sign-in.ts
 msgid "Too many sign-in attempts. Please try again later."
@@ -3504,6 +3976,12 @@ msgstr ""
 msgid "Update"
 msgstr "Mettre à jour"
 
+#: src/features/board-admin/ui/edit-board-venue-modal.tsx
+#: src/features/board-admin/ui/edit-participant-modal.tsx
+#: src/features/board-admin/ui/edit-plan-item-modal.tsx
+msgid "Update failed"
+msgstr ""
+
 #: src/pages/admin/subscriptions.index.tsx
 msgid "Update Quantity"
 msgstr "Mettre à jour la quantité"
@@ -3517,12 +3995,20 @@ msgstr "Mettre à jour la quantité de l'abonnement"
 #: src/pages/admin/master-venue.index.tsx
 #: src/pages/admin/plans.$planCode.tsx
 #: src/pages/admin/plans.index.tsx
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+#: src/pages/admin/salesrooms.index.tsx
 #: src/pages/admin/venues.$tenantKey.$venueId.tsx
 #: src/pages/admin/venues.index.tsx
 msgid "Updated"
 msgstr "Mis à jour"
 
+#. placeholder {0}: dayjs(board?.updatedAt).format("DD MMM YYYY HH:mm")
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "Updated {0}"
+msgstr ""
+
 #: src/pages/admin/refunds.$refundId.tsx
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
 #: src/pages/admin/subscriptions.$subscriptionId.tsx
 msgid "Updated:"
 msgstr "Mis à jour :"
@@ -3580,6 +4066,10 @@ msgstr "Utilise <0>@mantine/nprogress</0> pour la barre de chargement supérieur
 msgid "Uses <0>LoadingOverlay</0> component for full-screen loading"
 msgstr "Utilise le composant <0>LoadingOverlay</0> pour le chargement plein écran"
 
+#: src/features/board-admin/ui/add-board-venue-modal.tsx
+msgid "UUID of the catalog venue to link."
+msgstr ""
+
 #: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
 msgid "UUID or leave empty to clear."
 msgstr "UUID ou laisser vide pour effacer."
@@ -3589,6 +4079,12 @@ msgstr "UUID ou laisser vide pour effacer."
 msgid "Venue"
 msgstr ""
 
+#: src/features/board-admin/ui/add-board-venue-modal.tsx
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
+msgid "Venue ID"
+msgstr ""
+
+#: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
 #: src/pages/admin/venues.$tenantKey.$venueId.tsx
 #: src/pages/admin/venues.index.tsx
 #: src/shared/ui/admin-layout/nav-config.tsx
@@ -3615,6 +4111,10 @@ msgstr "Voir / gérer l'invitation"
 #: src/widgets/dashboard-recent-critical-audit/ui/recent-critical-audit.tsx
 msgid "View all audit logs"
 msgstr "Voir tous les journaux d'audit"
+
+#: src/pages/admin/salesrooms.index.tsx
+msgid "View board"
+msgstr ""
 
 #: src/pages/admin/audit-logs.tsx
 #: src/pages/admin/organizations.$tenantKey.refunds.tsx

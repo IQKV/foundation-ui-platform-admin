@@ -112,6 +112,24 @@ export type {
 
 export { notificationApi } from "./iam";
 
+export { salesroomApi } from "./salesroom";
+export type {
+  BoardCreateRequest,
+  BoardPatchRequest,
+  BoardVenueAddRequest,
+  BoardVenuePatchRequest,
+  ParticipantCreateRequest,
+  ParticipantPatchRequest,
+  PlanItemCreateRequest,
+  PlanItemPatchRequest,
+  SelectionUpsertRequest,
+  BoardVenueListResponse,
+  ParticipantListResponse,
+  PlanItemListResponse,
+  SelectionListResponse,
+  ListBoardsParams,
+} from "./salesroom";
+
 // Re-export all entity types for convenience
 export type {
   User,
@@ -147,4 +165,12 @@ export type {
   AuditSeverity,
   AuditActionCount,
   WebhookLog,
+  Board,
+  BoardStatus,
+  BoardListResponse,
+  BoardVenue,
+  Participant,
+  PlanItem,
+  Selection,
+  SelectionState,
 } from "../../entities";
