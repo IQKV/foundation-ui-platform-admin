@@ -23,9 +23,6 @@ msgstr "(no title)"
 #: src/pages/admin/announcements.index.tsx
 #: src/pages/admin/invitations.index.tsx
 #: src/pages/admin/organizations.$tenantKey.subscriptions.tsx
-#: src/pages/admin/organizations.index.tsx
-#: src/pages/admin/subscriptions.$subscriptionId.tsx
-#: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.index.tsx
 #: src/shared/locales/index.ts
 msgid "{0}"
@@ -113,8 +110,10 @@ msgstr "Actions"
 
 #: src/features/edit-tenant/model/types.ts
 #: src/features/edit-user/model/types.ts
+#: src/pages/admin/organizations.index.tsx
 #: src/pages/admin/plans.$planCode.tsx
 #: src/pages/admin/plans.index.tsx
+#: src/pages/admin/subscriptions.$subscriptionId.tsx
 #: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.$userId.tsx
 #: src/shared/ui/tenant-status-badge/tenant-status-badge.tsx
@@ -638,6 +637,11 @@ msgstr "Cancel Immediately"
 #: src/pages/admin/subscriptions.index.tsx
 msgid "Cancel Subscription"
 msgstr "Cancel Subscription"
+
+#: src/pages/admin/subscriptions.$subscriptionId.tsx
+#: src/pages/admin/subscriptions.index.tsx
+msgid "Canceled"
+msgstr "Canceled"
 
 #: src/pages/admin/subscriptions.index.tsx
 msgid "Canceling"
@@ -1287,6 +1291,7 @@ msgstr "Delete subscription record"
 msgid "Delete Venue"
 msgstr "Delete Venue"
 
+#: src/pages/admin/organizations.index.tsx
 #: src/shared/ui/tenant-status-badge/tenant-status-badge.tsx
 #: src/shared/ui/user-status-badge/user-status-badge.tsx
 msgid "Deleted"
@@ -2855,6 +2860,11 @@ msgstr "Password requirements:"
 msgid "Passwords do not match"
 msgstr "Passwords do not match"
 
+#: src/pages/admin/subscriptions.$subscriptionId.tsx
+#: src/pages/admin/subscriptions.index.tsx
+msgid "Past Due"
+msgstr "Past Due"
+
 #: src/pages/admin/index.tsx
 msgid "Past-Due Subscriptions"
 msgstr "Past-Due Subscriptions"
@@ -2866,6 +2876,11 @@ msgstr "Pause"
 #: src/pages/admin/subscriptions.index.tsx
 msgid "Pause Subscription"
 msgstr "Pause Subscription"
+
+#: src/pages/admin/subscriptions.$subscriptionId.tsx
+#: src/pages/admin/subscriptions.index.tsx
+msgid "Paused"
+msgstr "Paused"
 
 #: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
 msgid "Payment gateway customer identifier (e.g. Stripe cus_…)."
@@ -3815,6 +3830,7 @@ msgstr "Successful"
 
 #: src/features/edit-tenant/model/types.ts
 #: src/features/edit-user/model/types.ts
+#: src/pages/admin/organizations.index.tsx
 #: src/shared/ui/tenant-status-badge/tenant-status-badge.tsx
 #: src/shared/ui/user-status-badge/user-status-badge.tsx
 #: src/widgets/dashboard-tenant-signup-chart/ui/tenant-signup-chart.tsx
@@ -4042,6 +4058,11 @@ msgstr "Trial period (days)"
 msgid "Trial Start"
 msgstr "Trial Start"
 
+#: src/pages/admin/subscriptions.$subscriptionId.tsx
+#: src/pages/admin/subscriptions.index.tsx
+msgid "Trialing"
+msgstr "Trialing"
+
 #: src/shared/ui/error-boundary.tsx
 msgid "Try Again"
 msgstr "Try Again"
@@ -4095,6 +4116,11 @@ msgstr "Unmerge"
 #: src/pages/admin/users.$userId.tsx
 msgid "Unmerge linked identity"
 msgstr "Unmerge linked identity"
+
+#: src/pages/admin/subscriptions.$subscriptionId.tsx
+#: src/pages/admin/subscriptions.index.tsx
+msgid "Unpaid"
+msgstr "Unpaid"
 
 #: src/features/edit-account/ui/edit-account-modal.tsx
 #: src/features/edit-user/ui/edit-user-modal.tsx

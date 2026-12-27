@@ -63,15 +63,6 @@ const SORT_FIELD_MAP: Record<string, SubscriptionSortField> = {
   createdAt: "createdAt",
 };
 
-const STATUS_OPTIONS: { value: string; label: string }[] = [
-  { value: "active", label: "Active" },
-  { value: "trialing", label: "Trialing" },
-  { value: "past_due", label: "Past Due" },
-  { value: "canceled", label: "Canceled" },
-  { value: "unpaid", label: "Unpaid" },
-  { value: "paused", label: "Paused" },
-];
-
 function getStatusColor(status: string): string {
   switch (status.toLowerCase()) {
     case "active":
@@ -93,6 +84,14 @@ function getStatusColor(status: string): string {
 
 function AdminSubscriptionsPage() {
   const { t } = useLingui();
+  const statusOptions: { value: string; label: string }[] = [
+    { value: "active", label: t`Active` },
+    { value: "trialing", label: t`Trialing` },
+    { value: "past_due", label: t`Past Due` },
+    { value: "canceled", label: t`Canceled` },
+    { value: "unpaid", label: t`Unpaid` },
+    { value: "paused", label: t`Paused` },
+  ];
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const [debouncedSearch] = useDebouncedValue(search, 300);
@@ -325,7 +324,7 @@ function AdminSubscriptionsPage() {
                 data-testid="select-subs-status-filter"
                 placeholder={t`All statuses`}
                 leftSection={<IconFilter size={14} />}
-                data={STATUS_OPTIONS.map((o) => ({ value: o.value, label: t`${o.label}` }))}
+                data={statusOptions}
                 value={statusFilter}
                 onChange={handleStatusChange}
                 clearable
