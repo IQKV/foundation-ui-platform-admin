@@ -1,9 +1,7 @@
-import { notifications } from "@mantine/notifications";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { IconCheck, IconX } from "@tabler/icons-react";
-import { createElement } from "react";
+import { t } from "@lingui/core/macro";
 import { adminAccountApi } from "@/shared/api";
 import { dynamicActivateLocale } from "@/shared/locales";
+import { useFormMutation } from "@/shared/lib/use-form-mutation";
 import type { EditAccountFormValues } from "./types";
 
 interface UseEditAccountOptions {
@@ -20,38 +18,29 @@ interface UseEditAccountOptions {
  * switches in the same interaction without a page reload.
  */
 export function useEditAccount({ onSuccess }: UseEditAccountOptions) {
-  const queryClient = useQueryClient();
-
-  return useMutation({
+  return useFormMutation({
     mutationFn: (values: EditAccountFormValues) =>
       adminAccountApi.updateAccount({
         firstName: values.firstName,
         lastName: values.lastName,
         locale: values.locale ?? undefined,
       }),
-    onSuccess: async (_, variables) => {
+    invalidateKeys: [["admin", "account"]],
+    onSuccess: async (_data, variables) => {
       // Activate the new locale in Lingui if it changed
       if (variables.locale) {
         await dynamicActivateLocale(variables.locale);
         document.cookie = `locale=${variables.locale};path=/;max-age=31536000;SameSite=Lax`;
       }
-
-      notifications.show({
-        title: "Profile updated",
-        message: "Your account details have been saved.",
-        color: "green",
-        icon: createElement(IconCheck, { size: 16 }),
-      });
-      void queryClient.invalidateQueries({ queryKey: ["admin", "account"] });
       onSuccess();
     },
-    onError: () => {
-      notifications.show({
-        title: "Update failed",
-        message: "Could not update your profile. Please try again.",
-        color: "red",
-        icon: createElement(IconX, { size: 16 }),
-      });
+    successNotification: {
+      title: t`Profile updated`,
+      message: t`Your account details have been saved.`,
+    },
+    errorNotification: {
+      title: t`Update failed`,
+      message: t`Could not update your profile. Please try again.`,
     },
   });
 }

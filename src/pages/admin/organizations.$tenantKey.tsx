@@ -16,7 +16,6 @@ import {
   Badge,
 } from "@mantine/core";
 import { useQuery } from "@tanstack/react-query";
-import { useDisclosure } from "@mantine/hooks";
 import {
   IconBuilding,
   IconAlertCircle,
@@ -37,6 +36,7 @@ import { TenantStatusBadge, PageHeader } from "@/shared/ui";
 import { useState } from "react";
 import type { Tenant } from "@/entities";
 import { EditTenantModal } from "@/features/edit-tenant";
+import { useModalState } from "@/shared/lib/use-modal-state";
 import { organizationTenantSubtab } from "./-organization-tenant-subtab";
 import classes from "./organizations.$tenantKey.module.css";
 
@@ -50,8 +50,7 @@ function OrganizationTenantLayout() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const activeTab = organizationTenantSubtab(pathname);
 
-  const [editOpened, { open: openEdit, close: closeEdit }] = useDisclosure(false);
-  const [editTarget, setEditTarget] = useState<Tenant | null>(null);
+  const editModal = useModalState<Tenant>();
 
   const {
     data: tenant,
@@ -80,14 +79,8 @@ function OrganizationTenantLayout() {
 
   const handleEdit = () => {
     if (tenant) {
-      setEditTarget(tenant);
-      openEdit();
+      editModal.open(tenant);
     }
-  };
-
-  const handleCloseEdit = () => {
-    closeEdit();
-    setTimeout(() => setEditTarget(null), 300);
   };
 
   if (isError) {
@@ -347,7 +340,11 @@ function OrganizationTenantLayout() {
 
       <Outlet />
 
-      <EditTenantModal tenant={editTarget} opened={editOpened} onClose={handleCloseEdit} />
+      <EditTenantModal
+        tenant={editModal.item}
+        opened={editModal.opened}
+        onClose={editModal.close}
+      />
     </Container>
   );
 }

@@ -19,21 +19,13 @@ import {
 } from "@mantine/core";
 import { useForm } from "@mantine/form";
 import { useDisclosure } from "@mantine/hooks";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { notifications } from "@mantine/notifications";
-import {
-  IconAlertCircle,
-  IconArrowLeft,
-  IconRefresh,
-  IconTrash,
-  IconCheck,
-  IconX,
-} from "@tabler/icons-react";
-import { createElement } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { IconAlertCircle, IconArrowLeft, IconRefresh, IconTrash } from "@tabler/icons-react";
 import { isAxiosError } from "axios";
 import dayjs from "dayjs";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { PageTitle } from "@/shared/lib/page-title";
+import { useFormMutation } from "@/shared/lib/use-form-mutation";
 import { billingApi } from "@/shared/api";
 import type { UpdateSubscriptionRequest } from "@/shared/api";
 import { PageHeader } from "@/shared/ui";
@@ -81,7 +73,6 @@ function getStatusColor(status: string): string {
 function SubscriptionDetailPage() {
   const { t } = useLingui();
   const { subscriptionId: id } = Route.useParams();
-  const queryClient = useQueryClient();
   const [confirmDelete, { open: openDelete, close: closeDelete }] = useDisclosure(false);
 
   const form = useForm<SubscriptionFormValues>({
@@ -123,50 +114,38 @@ function SubscriptionDetailPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [subscription]);
 
-  const updateMutation = useMutation({
+  const updateMutation = useFormMutation({
     mutationFn: (body: UpdateSubscriptionRequest) => billingApi.updateSubscription(id, body),
-    onSuccess: () => {
-      notifications.show({
-        title: "Subscription updated",
-        message: "Changes have been saved.",
-        color: "green",
-        icon: createElement(IconCheck, { size: 16 }),
-      });
-      void queryClient.invalidateQueries({ queryKey: ["admin", "subscriptions"] });
-      void queryClient.invalidateQueries({ queryKey: ["admin", "subscriptions", id] });
-    },
-    onError: (err: unknown) => {
-      const msg = isAxiosError(err)
-        ? (err.response?.data as { message?: string } | undefined)?.message
-        : undefined;
-      notifications.show({
-        title: "Update failed",
-        message: msg ?? "Could not save changes. Please try again.",
-        color: "red",
-        icon: createElement(IconX, { size: 16 }),
-      });
+    invalidateKeys: [
+      ["admin", "subscriptions"],
+      ["admin", "subscriptions", id],
+    ],
+    successNotification: { title: t`Subscription updated`, message: t`Changes have been saved.` },
+    errorNotification: {
+      title: t`Update failed`,
+      message: (error) => {
+        const msg = isAxiosError(error)
+          ? (error.response?.data as { message?: string } | undefined)?.message
+          : undefined;
+        return msg ?? t`Could not save changes. Please try again.`;
+      },
     },
   });
 
-  const deleteMutation = useMutation({
+  const deleteMutation = useFormMutation({
     mutationFn: () => billingApi.deleteSubscription(id),
+    invalidateKeys: [["admin", "subscriptions"]],
     onSuccess: () => {
-      notifications.show({
-        title: "Subscription deleted",
-        message: "The record has been permanently removed.",
-        color: "teal",
-        icon: createElement(IconCheck, { size: 16 }),
-      });
-      void queryClient.invalidateQueries({ queryKey: ["admin", "subscriptions"] });
       window.history.back();
     },
-    onError: () => {
-      notifications.show({
-        title: "Deletion failed",
-        message: "Could not delete this subscription.",
-        color: "red",
-        icon: createElement(IconX, { size: 16 }),
-      });
+    successNotification: {
+      title: t`Subscription deleted`,
+      message: t`The record has been permanently removed.`,
+      color: "teal",
+    },
+    errorNotification: {
+      title: t`Deletion failed`,
+      message: t`Could not delete this subscription.`,
     },
   });
 

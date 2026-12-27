@@ -31,6 +31,14 @@ msgstr "(без заглавие)"
 msgid "{0}"
 msgstr "{0}"
 
+#: src/features/manage-platform-authority/model/use-revoke-platform-admin.ts
+msgid "{displayName} is no longer a Platform Admin."
+msgstr ""
+
+#: src/features/manage-platform-authority/model/use-grant-platform-admin.ts
+msgid "{displayName} is now a Platform Admin."
+msgstr ""
+
 #: src/features/master-venue-semantic-search/ui/SemanticSearchFiltersSummary.tsx
 #: src/features/tenant-venue-semantic-search/ui/SemanticSearchFiltersSummary.tsx
 msgid "{min}–{max} guests"
@@ -522,6 +530,22 @@ msgstr "Настройки за фактуриране"
 msgid "Billing Settings"
 msgstr "Настройки за фактуриране"
 
+#: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
+msgid "Billing settings already exist for this tenant."
+msgstr ""
+
+#: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
+msgid "Billing settings created"
+msgstr ""
+
+#: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
+msgid "Billing settings deleted"
+msgstr ""
+
+#: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
+msgid "Billing settings saved"
+msgstr ""
+
 #: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
 msgid "Board"
 msgstr ""
@@ -657,6 +681,11 @@ msgstr "Промяна на парола"
 #: src/features/change-admin-password/ui/change-admin-password-modal.tsx
 msgid "Change Password"
 msgstr "Промяна на парола"
+
+#: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
+#: src/pages/admin/subscriptions.$subscriptionId.tsx
+msgid "Changes have been saved."
+msgstr ""
 
 #: src/pages/admin/venues.$tenantKey.$venueId.tsx
 msgid "characters"
@@ -810,8 +839,20 @@ msgstr "Копирай"
 msgid "Correlation ID"
 msgstr "Корелационен ID"
 
+#: src/features/change-admin-password/model/use-change-admin-password.ts
+msgid "Could not change your password. Please try again."
+msgstr ""
+
+#: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
+msgid "Could not create billing settings."
+msgstr ""
+
 #: src/pages/admin/cms-pages.$tenantKey.create.tsx
 msgid "Could not create the page. Please check the form and try again."
+msgstr ""
+
+#: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
+msgid "Could not delete billing settings."
 msgstr ""
 
 #: src/features/announcement-admin/ui/delete-announcement-modal.tsx
@@ -844,6 +885,10 @@ msgstr ""
 
 #: src/features/tenant-venue-admin/ui/delete-tenant-venue-modal.tsx
 msgid "Could not delete the venue. Please try again."
+msgstr ""
+
+#: src/pages/admin/subscriptions.$subscriptionId.tsx
+msgid "Could not delete this subscription."
 msgstr ""
 
 #: src/pages/admin/announcements.index.tsx
@@ -974,12 +1019,33 @@ msgstr ""
 msgid "Could not remove the venue. Please try again."
 msgstr ""
 
+#: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
+msgid "Could not save billing settings."
+msgstr ""
+
+#: src/pages/admin/subscriptions.$subscriptionId.tsx
+msgid "Could not save changes. Please try again."
+msgstr ""
+
 #: src/pages/admin/cms-pages.$tenantKey.$pageId.tsx
 msgid "Could not save the page. Please check the form and try again."
 msgstr "Не може да се запази страницата. Моля, проверете формуляра и опитайте отново."
 
+#: src/features/invitation-admin/model/use-propose-invitation.ts
+msgid "Could not send the invitation. Please try again."
+msgstr ""
+
+#: src/features/manage-platform-authority/model/use-grant-platform-admin.ts
+#: src/features/manage-platform-authority/model/use-revoke-platform-admin.ts
+msgid "Could not update platform authority. Please try again."
+msgstr ""
+
 #: src/features/board-admin/ui/edit-board-venue-modal.tsx
 msgid "Could not update the board venue. Please try again."
+msgstr ""
+
+#: src/features/edit-account/model/use-edit-account.ts
+msgid "Could not update your profile. Please try again."
 msgstr ""
 
 #: src/pages/admin/venues.$tenantKey.$venueId.tsx
@@ -1013,6 +1079,10 @@ msgstr ""
 
 #: src/features/board-admin/ui/create-board-modal.tsx
 msgid "Create Board"
+msgstr ""
+
+#: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
+msgid "Create failed"
 msgstr ""
 
 #: src/features/master-venue-admin/ui/create-master-venue-modal.tsx
@@ -1088,6 +1158,10 @@ msgstr "Валутата трябва да е 3-буквен ISO код"
 #: src/features/change-admin-password/ui/change-admin-password-modal.tsx
 msgid "Current password"
 msgstr "Текуща парола"
+
+#: src/features/change-admin-password/model/use-change-admin-password.ts
+msgid "Current password is incorrect. Please try again."
+msgstr ""
 
 #: src/features/change-admin-password/model/types.ts
 msgid "Current password is required"
@@ -1171,6 +1245,7 @@ msgstr ""
 #: src/features/master-venue-admin/ui/bulk-delete-master-venues-modal.tsx
 #: src/features/master-venue-admin/ui/delete-master-venue-modal.tsx
 #: src/features/page-admin/ui/delete-page-modal.tsx
+#: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
 #: src/features/tenant-venue-admin/ui/delete-tenant-venue-modal.tsx
 msgid "Delete failed"
 msgstr "Изтриването не успя"
@@ -1216,6 +1291,10 @@ msgstr ""
 #: src/shared/ui/user-status-badge/user-status-badge.tsx
 msgid "Deleted"
 msgstr "Изтрито"
+
+#: src/pages/admin/subscriptions.$subscriptionId.tsx
+msgid "Deletion failed"
+msgstr ""
 
 #: src/features/sign-in/ui/demo-credentials-hint.tsx
 msgid "Demo environment"
@@ -1560,6 +1639,10 @@ msgstr ""
 msgid "Failed to create venue"
 msgstr ""
 
+#: src/features/manage-platform-authority/model/use-grant-platform-admin.ts
+msgid "Failed to grant Platform Admin"
+msgstr ""
+
 #: src/widgets/dashboard-stat-value/ui/stat-value.tsx
 msgid "Failed to load"
 msgstr "Зареждането не успя"
@@ -1698,6 +1781,10 @@ msgstr "Неуспешно поставяне на абонамент на па�
 #: src/pages/admin/subscriptions.index.tsx
 msgid "Failed to reactivate subscription"
 msgstr "Неуспешно повторно активиране на абонамент"
+
+#: src/features/manage-platform-authority/model/use-revoke-platform-admin.ts
+msgid "Failed to revoke Platform Admin"
+msgstr ""
 
 #: src/features/board-admin/ui/selection-upsert-modal.tsx
 msgid "Failed to save selection"
@@ -1942,6 +2029,15 @@ msgstr "Невалиден имейл или парола"
 #: src/features/invitation-admin/ui/edit-invitation-modal.tsx
 msgid "Invitation Details"
 msgstr "Детайли на поканата"
+
+#. placeholder {0}: invitation.email
+#: src/features/invitation-admin/model/use-propose-invitation.ts
+msgid "Invitation proposed for {0}."
+msgstr ""
+
+#: src/features/invitation-admin/model/use-propose-invitation.ts
+msgid "Invitation sent"
+msgstr ""
 
 #: src/pages/admin/invitations.index.tsx
 #: src/shared/ui/admin-layout/nav-config.tsx
@@ -2722,6 +2818,14 @@ msgstr ""
 msgid "Password"
 msgstr "Парола"
 
+#: src/features/change-admin-password/model/use-change-admin-password.ts
+msgid "Password change failed"
+msgstr ""
+
+#: src/features/change-admin-password/model/use-change-admin-password.ts
+msgid "Password changed"
+msgstr ""
+
 #: src/features/sign-in/model/use-sign-in.ts
 msgid "Password is required"
 msgstr "Паролата е задължителна"
@@ -2850,6 +2954,14 @@ msgstr "Платформа"
 msgid "Platform Admin"
 msgstr "Платформен администратор"
 
+#: src/features/manage-platform-authority/model/use-grant-platform-admin.ts
+msgid "Platform Admin granted"
+msgstr ""
+
+#: src/features/manage-platform-authority/model/use-revoke-platform-admin.ts
+msgid "Platform Admin revoked"
+msgstr ""
+
 #: src/pages/sign-in.tsx
 msgid "Platform administration"
 msgstr "Администрация на платформата"
@@ -2961,6 +3073,14 @@ msgstr "ID на собственика на профила трябва да е 
 #: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
 msgid "Profile owner user id"
 msgstr "ID на потребителя — собственик на профила"
+
+#: src/features/edit-account/model/use-edit-account.ts
+msgid "Profile updated"
+msgstr ""
+
+#: src/features/invitation-admin/model/use-propose-invitation.ts
+msgid "Proposal failed"
+msgstr ""
 
 #: src/pages/admin/invitations.index.tsx
 msgid "Propose invitation"
@@ -3252,6 +3372,7 @@ msgstr "Запази промените"
 msgid "Save Changes"
 msgstr "Запази промените"
 
+#: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
 #: src/pages/admin/cms-pages.$tenantKey.$pageId.tsx
 msgid "Save failed"
 msgstr "Запазването не успя"
@@ -3650,6 +3771,10 @@ msgid "Subscription cancellation processed"
 msgstr "Отмяната на абонамент е обработена"
 
 #: src/pages/admin/subscriptions.$subscriptionId.tsx
+msgid "Subscription deleted"
+msgstr ""
+
+#: src/pages/admin/subscriptions.$subscriptionId.tsx
 msgid "Subscription ID"
 msgstr "ID на абонамент"
 
@@ -3661,6 +3786,7 @@ msgstr "Абонаментът е поставен на пауза"
 msgid "Subscription reactivated"
 msgstr "Абонаментът е реактивиран"
 
+#: src/pages/admin/subscriptions.$subscriptionId.tsx
 #: src/pages/admin/subscriptions.index.tsx
 msgid "Subscription updated"
 msgstr "Абонаментът е актуализиран"
@@ -3771,6 +3897,18 @@ msgstr "Наемателят е актуализиран"
 
 #: src/pages/admin/venues.$tenantKey.$venueId.tsx
 msgid "Text"
+msgstr ""
+
+#: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
+msgid "The billing profile row has been removed."
+msgstr ""
+
+#: src/pages/admin/subscriptions.$subscriptionId.tsx
+msgid "The record has been permanently removed."
+msgstr ""
+
+#: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
+msgid "The tenant now has billing settings."
 msgstr ""
 
 #: src/pages/admin/master-venue.$venueId.tsx
@@ -3979,6 +4117,8 @@ msgstr "Актуализирай"
 #: src/features/board-admin/ui/edit-board-venue-modal.tsx
 #: src/features/board-admin/ui/edit-participant-modal.tsx
 #: src/features/board-admin/ui/edit-plan-item-modal.tsx
+#: src/features/edit-account/model/use-edit-account.ts
+#: src/pages/admin/subscriptions.$subscriptionId.tsx
 msgid "Update failed"
 msgstr ""
 
@@ -4202,6 +4342,10 @@ msgstr "Нямате необходимото право <0>PLATFORM_ADMIN</0> �
 msgid "you@example.com"
 msgstr "you@example.com"
 
+#: src/features/edit-account/model/use-edit-account.ts
+msgid "Your account details have been saved."
+msgstr ""
+
 #: src/features/sign-in/model/use-sign-in.ts
 msgid "Your account does not have admin access"
 msgstr "Вашият акаунт няма администраторски достъп"
@@ -4209,6 +4353,10 @@ msgstr "Вашият акаунт няма администраторски до
 #: src/features/sign-in/ui/sign-in-form.tsx
 msgid "Your password"
 msgstr "Вашата парола"
+
+#: src/features/change-admin-password/model/use-change-admin-password.ts
+msgid "Your password has been updated. All other sessions have been invalidated."
+msgstr ""
 
 #: src/pages/sign-in.tsx
 msgid "Your session expired due to inactivity."

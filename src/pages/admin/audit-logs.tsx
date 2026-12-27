@@ -25,7 +25,7 @@ import {
   ThemeIcon,
   Flex,
 } from "@mantine/core";
-import { useDisclosure, useDebouncedValue } from "@mantine/hooks";
+import { useDebouncedValue } from "@mantine/hooks";
 import { useQuery } from "@tanstack/react-query";
 import { DataTable, type DataTableSortStatus } from "mantine-datatable";
 import {
@@ -50,6 +50,7 @@ import {
 import dayjs from "dayjs";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { PageTitle } from "@/shared/lib/page-title";
+import { useModalState } from "@/shared/lib/use-modal-state";
 import { auditApi } from "@/shared/api";
 import type { AuditRecord, AuditSeverity, AuditActionCount } from "@/entities";
 import type {
@@ -177,8 +178,7 @@ function AdminAuditLogsPage() {
     direction: "desc",
   });
 
-  const [detailsOpened, { open: openDetails, close: closeDetails }] = useDisclosure(false);
-  const [selectedRecord, setSelectedRecord] = useState<AuditRecord | null>(null);
+  const detailsModal = useModalState<AuditRecord>();
 
   const sortBy = sortStatus.columnAccessor as string;
   const sortDir = sortStatus.direction as SortDirection;
@@ -231,8 +231,7 @@ function AdminAuditLogsPage() {
   };
 
   const handleViewDetails = (record: AuditRecord) => {
-    setSelectedRecord(record);
-    openDetails();
+    detailsModal.open(record);
   };
 
   const handleTabChange = (value: string | null) => {
@@ -599,8 +598,8 @@ function AdminAuditLogsPage() {
       </Stack>
 
       <Modal
-        opened={detailsOpened}
-        onClose={closeDetails}
+        opened={detailsModal.opened}
+        onClose={detailsModal.close}
         title={
           <Group gap="xs">
             <IconActivity size={18} />
@@ -609,7 +608,7 @@ function AdminAuditLogsPage() {
         }
         size="lg"
       >
-        {selectedRecord && (
+        {detailsModal.item && (
           <Stack gap="md">
             <Paper p="md" bg="var(--mantine-color-default-hover)">
               <Grid gap="md">
@@ -618,21 +617,21 @@ function AdminAuditLogsPage() {
                     <Trans>Action</Trans>
                   </Text>
                   <Text size="sm" fw={600}>
-                    {selectedRecord.action}
+                    {detailsModal.item.action}
                   </Text>
                 </Grid.Col>
                 <Grid.Col span={6}>
                   <Text size="xs" c="dimmed" tt="uppercase" fw={700}>
                     <Trans>Severity</Trans>
                   </Text>
-                  <SeverityBadge severity={selectedRecord.severity} />
+                  <SeverityBadge severity={detailsModal.item.severity} />
                 </Grid.Col>
                 <Grid.Col span={6}>
                   <Text size="xs" c="dimmed" tt="uppercase" fw={700}>
                     <Trans>Timestamp</Trans>
                   </Text>
                   <Text size="sm">
-                    {dayjs(selectedRecord.occurredAt).format("YYYY-MM-DD HH:mm:ss.SSS")}
+                    {dayjs(detailsModal.item.occurredAt).format("YYYY-MM-DD HH:mm:ss.SSS")}
                   </Text>
                 </Grid.Col>
                 <Grid.Col span={6}>
@@ -640,7 +639,7 @@ function AdminAuditLogsPage() {
                     <Trans>Tenant Key</Trans>
                   </Text>
                   <Code color="blue.0" c="blue.8">
-                    {selectedRecord.tenantKey || "PLATFORM"}
+                    {detailsModal.item.tenantKey || "PLATFORM"}
                   </Code>
                 </Grid.Col>
               </Grid>
@@ -654,13 +653,15 @@ function AdminAuditLogsPage() {
                 <Text size="xs" c="dimmed" fw={700} tt="uppercase">
                   <Trans>ID / Email</Trans>
                 </Text>
-                <Text size="sm">{selectedRecord.actorEmail || selectedRecord.actorId || "—"}</Text>
+                <Text size="sm">
+                  {detailsModal.item.actorEmail || detailsModal.item.actorId || "—"}
+                </Text>
               </Stack>
               <Stack gap={4}>
                 <Text size="xs" c="dimmed" fw={700} tt="uppercase">
                   <Trans>Actor Type</Trans>
                 </Text>
-                <Text size="sm">{selectedRecord.actorType || "—"}</Text>
+                <Text size="sm">{detailsModal.item.actorType || "—"}</Text>
               </Stack>
               <Stack gap={4}>
                 <Group gap={4}>
@@ -669,7 +670,7 @@ function AdminAuditLogsPage() {
                     <Trans>IP Address</Trans>
                   </Text>
                 </Group>
-                <Text size="sm">{selectedRecord.actorIp || "—"}</Text>
+                <Text size="sm">{detailsModal.item.actorIp || "—"}</Text>
               </Stack>
               <Stack gap={4}>
                 <Group gap={4}>
@@ -679,7 +680,7 @@ function AdminAuditLogsPage() {
                   </Text>
                 </Group>
                 <Text size="sm" className={classes.breakAll}>
-                  {selectedRecord.actorUa || "—"}
+                  {detailsModal.item.actorUa || "—"}
                 </Text>
               </Stack>
             </SimpleGrid>
@@ -692,20 +693,20 @@ function AdminAuditLogsPage() {
                 <Text size="xs" c="dimmed" fw={700} tt="uppercase">
                   <Trans>Entity Type</Trans>
                 </Text>
-                <Text size="sm">{selectedRecord.entityType || "—"}</Text>
+                <Text size="sm">{detailsModal.item.entityType || "—"}</Text>
               </Stack>
               <Stack gap={4}>
                 <Text size="xs" c="dimmed" fw={700} tt="uppercase">
                   <Trans>Entity ID</Trans>
                 </Text>
-                <Text size="sm">{selectedRecord.entityId || "—"}</Text>
+                <Text size="sm">{detailsModal.item.entityId || "—"}</Text>
               </Stack>
               <Stack gap={4}>
                 <Text size="xs" c="dimmed" fw={700} tt="uppercase">
                   <Trans>Correlation ID</Trans>
                 </Text>
                 <Text size="sm" className={classes.breakAll}>
-                  {selectedRecord.correlationId || "—"}
+                  {detailsModal.item.correlationId || "—"}
                 </Text>
               </Stack>
             </SimpleGrid>
@@ -715,12 +716,12 @@ function AdminAuditLogsPage() {
             </Title>
             <ScrollArea.Autosize mah={300} type="always">
               <Code block className={classes.codeBlock}>
-                {JSON.stringify(selectedRecord.details, null, 2)}
+                {JSON.stringify(detailsModal.item.details, null, 2)}
               </Code>
             </ScrollArea.Autosize>
 
             <Group justify="flex-end" mt="md">
-              <Button data-testid="button-audit-detail-close" onClick={closeDetails}>
+              <Button data-testid="button-audit-detail-close" onClick={detailsModal.close}>
                 <Trans>Close</Trans>
               </Button>
             </Group>

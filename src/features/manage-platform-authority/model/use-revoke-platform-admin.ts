@@ -1,8 +1,6 @@
-import { notifications } from "@mantine/notifications";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { IconCheck, IconX } from "@tabler/icons-react";
-import { createElement } from "react";
+import { t } from "@lingui/core/macro";
 import { iamApi } from "@/shared/api";
+import { useFormMutation } from "@/shared/lib/use-form-mutation";
 
 interface UseRevokePlatformAdminOptions {
   userId: string;
@@ -14,37 +12,26 @@ interface UseRevokePlatformAdminOptions {
  * Revokes PLATFORM_ADMIN authority from the target user.
  * Self-revocation is blocked on the backend; the UI additionally prevents it.
  *
- * Uses onSettled (not onSuccess) so the modal closes whether or not the mutation
- * succeeded — the notification already communicates the outcome.
+ * Closes via onSettled (not onSuccess) so the modal closes whether or not the
+ * mutation succeeded — the notification already communicates the outcome.
  */
 export function useRevokePlatformAdmin({
   userId,
   displayName,
   onSuccess,
 }: UseRevokePlatformAdminOptions) {
-  const queryClient = useQueryClient();
-
-  return useMutation({
+  return useFormMutation({
     mutationFn: () => iamApi.updateUserPlatformAuthorities(userId, []),
-    onSuccess: () => {
-      notifications.show({
-        title: "Platform Admin revoked",
-        message: `${displayName} is no longer a Platform Admin.`,
-        color: "orange",
-        icon: createElement(IconCheck, { size: 16 }),
-      });
-      void queryClient.invalidateQueries({ queryKey: ["admin", "users", userId, "authorities"] });
+    invalidateKeys: [["admin", "users", userId, "authorities"]],
+    onSettled: () => onSuccess(),
+    successNotification: {
+      title: t`Platform Admin revoked`,
+      message: t`${displayName} is no longer a Platform Admin.`,
+      color: "orange",
     },
-    onError: () => {
-      notifications.show({
-        title: "Failed to revoke Platform Admin",
-        message: "Could not update platform authority. Please try again.",
-        color: "red",
-        icon: createElement(IconX, { size: 16 }),
-      });
-    },
-    onSettled: () => {
-      onSuccess();
+    errorNotification: {
+      title: t`Failed to revoke Platform Admin`,
+      message: t`Could not update platform authority. Please try again.`,
     },
   });
 }

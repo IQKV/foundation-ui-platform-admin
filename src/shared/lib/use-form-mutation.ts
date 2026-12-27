@@ -2,13 +2,25 @@ import { notifications } from "@mantine/notifications";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { IconCheck, IconX } from "@tabler/icons-react";
 import { createElement } from "react";
+import type { ReactNode } from "react";
 import type { UseMutationOptions } from "@tanstack/react-query";
 
-export interface FormMutationNotification {
+export interface FormMutationSuccessNotification<TData, TVariables> {
   title: string;
-  message: string;
-  /** Defaults to "green" for success, "red" for error. */
+  /** Static text, or a callback receiving the mutation data and variables. */
+  message: string | ((data: TData, variables: TVariables) => string);
+  /** Defaults to "green". */
   color?: string;
+}
+
+export interface FormMutationErrorNotification {
+  title: string;
+  /** Static text, or a callback receiving the thrown error. */
+  message: string | ((error: Error) => string);
+  /** Defaults to "red". */
+  color?: string;
+  /** Defaults to the Tabler IconX. */
+  icon?: ReactNode;
 }
 
 export interface UseFormMutationOptions<TData, TVariables> {
@@ -16,8 +28,14 @@ export interface UseFormMutationOptions<TData, TVariables> {
   /** Query keys to invalidate on success. Each entry is one queryKey tuple. */
   invalidateKeys?: readonly (readonly unknown[])[];
   onSuccess?: (data: TData, variables: TVariables) => void | Promise<void>;
-  successNotification: FormMutationNotification;
-  errorNotification: FormMutationNotification;
+  /** Runs on failure, after errorNotification is shown. For state cleanup. */
+  onError?: (error: Error) => void;
+  /** Runs after success or failure — e.g. to close a modal regardless of outcome. */
+  onSettled?: (data: TData | undefined, error: Error | null, variables: TVariables) => void;
+  /** Shown on success. Omit when the mutation redirects or needs no feedback. */
+  successNotification?: FormMutationSuccessNotification<TData, TVariables>;
+  /** Shown on error. Omit to stay silent on failure. */
+  errorNotification?: FormMutationErrorNotification;
 }
 
 /**
@@ -29,6 +47,8 @@ export function useFormMutation<TData, TVariables>({
   mutationFn,
   invalidateKeys,
   onSuccess,
+  onError,
+  onSettled,
   successNotification,
   errorNotification,
 }: UseFormMutationOptions<TData, TVariables>) {
@@ -37,12 +57,17 @@ export function useFormMutation<TData, TVariables>({
   return useMutation<TData, Error, TVariables>({
     mutationFn,
     onSuccess: async (data, variables) => {
-      notifications.show({
-        title: successNotification.title,
-        message: successNotification.message,
-        color: successNotification.color ?? "green",
-        icon: createElement(IconCheck, { size: 16 }),
-      });
+      if (successNotification) {
+        notifications.show({
+          title: successNotification.title,
+          message:
+            typeof successNotification.message === "function"
+              ? successNotification.message(data, variables)
+              : successNotification.message,
+          color: successNotification.color ?? "green",
+          icon: createElement(IconCheck, { size: 16 }),
+        });
+      }
       if (invalidateKeys) {
         for (const queryKey of invalidateKeys) {
           void queryClient.invalidateQueries({ queryKey: queryKey as unknown[] });
@@ -50,13 +75,22 @@ export function useFormMutation<TData, TVariables>({
       }
       await onSuccess?.(data, variables);
     },
-    onError: () => {
-      notifications.show({
-        title: errorNotification.title,
-        message: errorNotification.message,
-        color: errorNotification.color ?? "red",
-        icon: createElement(IconX, { size: 16 }),
-      });
+    onError: (error) => {
+      if (errorNotification) {
+        notifications.show({
+          title: errorNotification.title,
+          message:
+            typeof errorNotification.message === "function"
+              ? errorNotification.message(error)
+              : errorNotification.message,
+          color: errorNotification.color ?? "red",
+          icon: errorNotification.icon ?? createElement(IconX, { size: 16 }),
+        });
+      }
+      onError?.(error);
+    },
+    onSettled: (data, error, variables) => {
+      onSettled?.(data, error, variables);
     },
   });
 }

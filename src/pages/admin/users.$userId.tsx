@@ -18,7 +18,7 @@ import {
   Code,
   Button,
 } from "@mantine/core";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { useDisclosure } from "@mantine/hooks";
 import {
   IconUser,
@@ -55,7 +55,8 @@ import { useSessionStore } from "@/processes/session";
 import { decodeJwt } from "@/shared/lib/jwt";
 import { TestSelectors } from "@/shared/lib/test-selectors";
 import { modals } from "@mantine/modals";
-import { notifications } from "@mantine/notifications";
+import { useFormMutation } from "@/shared/lib/use-form-mutation";
+import { useModalState } from "@/shared/lib/use-modal-state";
 import classes from "./users.$userId.module.css";
 
 // ─── Route ────────────────────────────────────────────────────────────────────
@@ -228,7 +229,6 @@ function PlatformAuthorityTab({ user, isLoading, isSelf }: PlatformAuthorityTabP
 
 function OidcIdentitiesTab({ userId }: { userId: string }) {
   const { t } = useLingui();
-  const queryClient = useQueryClient();
 
   const {
     data: identities,
@@ -240,26 +240,12 @@ function OidcIdentitiesTab({ userId }: { userId: string }) {
     queryFn: () => iamApi.listUserOidcIdentities(userId),
   });
 
-  const unmergeMutation = useMutation({
+  const unmergeMutation = useFormMutation({
     mutationFn: ({ identityId }: { identityId: string }) =>
       iamApi.unmergeUserOidcIdentity(userId, identityId),
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: ["admin", "users", userId, "oidc-identities"],
-      });
-      notifications.show({
-        title: t`Success`,
-        message: t`Identity unmerged`,
-        color: "green",
-      });
-    },
-    onError: () => {
-      notifications.show({
-        title: t`Error`,
-        message: t`Failed to unmerge identity`,
-        color: "red",
-      });
-    },
+    invalidateKeys: [["admin", "users", userId, "oidc-identities"]],
+    successNotification: { title: t`Success`, message: t`Identity unmerged` },
+    errorNotification: { title: t`Error`, message: t`Failed to unmerge identity` },
   });
 
   const openUnmergeConfirm = (identity: AdminLinkedOidcIdentity) => {
@@ -529,8 +515,7 @@ function UserDetailPage() {
   const { userId } = Route.useParams();
   const [activeTab, setActiveTab] = useState<string | null>("overview");
 
-  const [editOpened, { open: openEdit, close: closeEdit }] = useDisclosure(false);
-  const [editTarget, setEditTarget] = useState<User | null>(null);
+  const editModal = useModalState<User>();
 
   const [pwOpened, { open: openPw, close: closePw }] = useDisclosure(false);
   const [unlockOpened, { open: openUnlock, close: closeUnlock }] = useDisclosure(false);
@@ -552,14 +537,8 @@ function UserDetailPage() {
 
   const handleEdit = () => {
     if (user) {
-      setEditTarget(user);
-      openEdit();
+      editModal.open(user);
     }
-  };
-
-  const handleCloseEdit = () => {
-    closeEdit();
-    setTimeout(() => setEditTarget(null), 300);
   };
 
   const handleClosePw = () => {
@@ -879,7 +858,7 @@ function UserDetailPage() {
         </Tabs.Panel>
       </Tabs>
 
-      <EditUserModal user={editTarget} opened={editOpened} onClose={handleCloseEdit} />
+      <EditUserModal user={editModal.item} opened={editModal.opened} onClose={editModal.close} />
       <SetUserPasswordModal user={user ?? null} opened={pwOpened} onClose={handleClosePw} />
       <UnlockUserModal user={user ?? null} opened={unlockOpened} onClose={closeUnlock} />
     </Container>

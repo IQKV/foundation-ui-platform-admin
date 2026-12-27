@@ -16,7 +16,6 @@ import {
   Select,
   Menu,
 } from "@mantine/core";
-import { useDisclosure } from "@mantine/hooks";
 import { useQuery } from "@tanstack/react-query";
 import { DataTable } from "mantine-datatable";
 import {
@@ -34,6 +33,7 @@ import dayjs from "dayjs";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { PageTitle } from "@/shared/lib/page-title";
 import { TestSelectors } from "@/shared/lib/test-selectors";
+import { useModalState } from "@/shared/lib/use-modal-state";
 import { iamApi, cmsApi } from "@/shared/api";
 import type { CmsPageSummary, CmsPageStatus } from "@/shared/api";
 import { PageHeader } from "@/shared/ui";
@@ -66,8 +66,7 @@ function AdminCmsPagesPage() {
   const [statusFilter, setStatusFilter] = useState<CmsPageStatus | null>(null);
 
   // ─── Modal state ────────────────────────────────────────────────────────────
-  const [deleteOpened, { open: openDelete, close: closeDelete }] = useDisclosure(false);
-  const [selectedPage, setSelectedPage] = useState<CmsPageSummary | null>(null);
+  const deleteModal = useModalState<CmsPageSummary>();
 
   const offset = (page - 1) * PAGE_SIZE;
 
@@ -104,13 +103,7 @@ function AdminCmsPagesPage() {
   const rangeEnd = Math.min(offset + PAGE_SIZE, totalElements);
 
   const handleDelete = (p: CmsPageSummary) => {
-    setSelectedPage(p);
-    openDelete();
-  };
-
-  const handleCloseDelete = () => {
-    closeDelete();
-    setTimeout(() => setSelectedPage(null), 300);
+    deleteModal.open(p);
   };
 
   const handleTenantChange = (value: string | null) => {
@@ -402,10 +395,10 @@ function AdminCmsPagesPage() {
       </Stack>
 
       <DeletePageModal
-        page={selectedPage}
+        page={deleteModal.item}
         tenantKey={tenantKey ?? ""}
-        opened={deleteOpened}
-        onClose={handleCloseDelete}
+        opened={deleteModal.opened}
+        onClose={deleteModal.close}
       />
     </Container>
   );

@@ -20,7 +20,7 @@ import {
   NumberInput,
 } from "@mantine/core";
 import { useDisclosure, useDebouncedValue } from "@mantine/hooks";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { DataTable, type DataTableSortStatus } from "mantine-datatable";
 import {
   IconSearch,
@@ -42,7 +42,7 @@ import type { Subscription } from "@/entities";
 import type { SubscriptionSortField, SortDirection } from "@/shared/api";
 import { PageHeader } from "@/shared/ui";
 import { modals } from "@mantine/modals";
-import { notifications } from "@mantine/notifications";
+import { useFormMutation } from "@/shared/lib/use-form-mutation";
 import classes from "./subscriptions.index.module.css";
 
 export const Route = createFileRoute("/admin/subscriptions/")({
@@ -93,7 +93,6 @@ function getStatusColor(status: string): string {
 
 function AdminSubscriptionsPage() {
   const { t } = useLingui();
-  const queryClient = useQueryClient();
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const [debouncedSearch] = useDebouncedValue(search, 300);
@@ -122,82 +121,34 @@ function AdminSubscriptionsPage() {
       }),
   });
 
-  const cancelMutation = useMutation({
+  const cancelMutation = useFormMutation({
     mutationFn: ({ id, atPeriodEnd }: { id: string; atPeriodEnd: boolean }) =>
       billingApi.cancelSubscription(id, atPeriodEnd),
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: ["admin", "subscriptions"] });
-      notifications.show({
-        title: t`Success`,
-        message: t`Subscription cancellation processed`,
-        color: "green",
-      });
-    },
-    onError: () => {
-      notifications.show({
-        title: t`Error`,
-        message: t`Failed to cancel subscription`,
-        color: "red",
-      });
-    },
+    invalidateKeys: [["admin", "subscriptions"]],
+    successNotification: { title: t`Success`, message: t`Subscription cancellation processed` },
+    errorNotification: { title: t`Error`, message: t`Failed to cancel subscription` },
   });
 
-  const pauseMutation = useMutation({
+  const pauseMutation = useFormMutation({
     mutationFn: (id: string) => billingApi.pauseSubscription(id),
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: ["admin", "subscriptions"] });
-      notifications.show({
-        title: t`Success`,
-        message: t`Subscription paused`,
-        color: "green",
-      });
-    },
-    onError: () => {
-      notifications.show({
-        title: t`Error`,
-        message: t`Failed to pause subscription`,
-        color: "red",
-      });
-    },
+    invalidateKeys: [["admin", "subscriptions"]],
+    successNotification: { title: t`Success`, message: t`Subscription paused` },
+    errorNotification: { title: t`Error`, message: t`Failed to pause subscription` },
   });
 
-  const reactivateMutation = useMutation({
+  const reactivateMutation = useFormMutation({
     mutationFn: (id: string) => billingApi.reactivateSubscription(id),
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: ["admin", "subscriptions"] });
-      notifications.show({
-        title: t`Success`,
-        message: t`Subscription reactivated`,
-        color: "green",
-      });
-    },
-    onError: () => {
-      notifications.show({
-        title: t`Error`,
-        message: t`Failed to reactivate subscription`,
-        color: "red",
-      });
-    },
+    invalidateKeys: [["admin", "subscriptions"]],
+    successNotification: { title: t`Success`, message: t`Subscription reactivated` },
+    errorNotification: { title: t`Error`, message: t`Failed to reactivate subscription` },
   });
 
-  const updateMutation = useMutation({
+  const updateMutation = useFormMutation({
     mutationFn: ({ id, quantity }: { id: string; quantity: number }) =>
       billingApi.updateSubscription(id, { quantity }),
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: ["admin", "subscriptions"] });
-      notifications.show({
-        title: t`Success`,
-        message: t`Subscription updated`,
-        color: "green",
-      });
-    },
-    onError: () => {
-      notifications.show({
-        title: t`Error`,
-        message: t`Failed to update subscription`,
-        color: "red",
-      });
-    },
+    invalidateKeys: [["admin", "subscriptions"]],
+    successNotification: { title: t`Success`, message: t`Subscription updated` },
+    errorNotification: { title: t`Error`, message: t`Failed to update subscription` },
   });
 
   const handleCancel = (subscription: Subscription) => {

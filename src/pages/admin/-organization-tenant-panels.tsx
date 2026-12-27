@@ -18,8 +18,8 @@ import {
   Button,
   Checkbox,
 } from "@mantine/core";
-import { useDebouncedValue, useDisclosure } from "@mantine/hooks";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useDebouncedValue } from "@mantine/hooks";
+import { useQuery } from "@tanstack/react-query";
 import { DataTable } from "mantine-datatable";
 import {
   IconCreditCard,
@@ -32,6 +32,8 @@ import {
 import dayjs from "dayjs";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { iamApi } from "@/shared/api";
+import { useFormMutation } from "@/shared/lib/use-form-mutation";
+import { useModalState } from "@/shared/lib/use-modal-state";
 import { avatarColor, initials, formatName } from "@/shared/lib/user-utils";
 import type { Tenant, User } from "@/entities";
 import type {
@@ -298,7 +300,6 @@ function EditMemberAuthoritiesModal({
   onClose: () => void;
 }) {
   const { t } = useLingui();
-  const queryClient = useQueryClient();
 
   const { data: authoritiesData } = useQuery({
     queryKey: ["admin", "tenants", tenantKey, "members", user?.id, "authorities"],
@@ -308,15 +309,11 @@ function EditMemberAuthoritiesModal({
 
   const [selectedAuthorities, setSelectedAuthorities] = useState<string[]>([]);
 
-  const mutation = useMutation({
+  const mutation = useFormMutation({
     mutationFn: (data: AdminUpdateMemberAuthoritiesRequest) =>
       iamApi.updateTenantMemberAuthorities(tenantKey, user!.id, data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: ["admin", "tenants", tenantKey, "members"],
-      });
-      onClose();
-    },
+    invalidateKeys: [["admin", "tenants", tenantKey, "members"]],
+    onSuccess: () => onClose(),
   });
 
   const handleSubmit = () => {
@@ -429,8 +426,7 @@ export function MembersTab({ tenantKey }: { tenantKey: string }) {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const [debouncedSearch] = useDebouncedValue(search, 300);
-  const [editingUser, setEditingUser] = useState<User | null>(null);
-  const [editModalOpened, { open: openEditModal, close: closeEditModal }] = useDisclosure(false);
+  const editModal = useModalState<User>();
 
   const { data, isLoading, isFetching, isError, refetch } = useQuery({
     queryKey: ["admin", "tenants", tenantKey, "members", page, debouncedSearch],
@@ -447,8 +443,7 @@ export function MembersTab({ tenantKey }: { tenantKey: string }) {
   const totalElements = data?.totalElements ?? 0;
 
   const handleEditMember = (user: User) => {
-    setEditingUser(user);
-    openEditModal();
+    editModal.open(user);
   };
 
   return (
@@ -678,12 +673,9 @@ export function MembersTab({ tenantKey }: { tenantKey: string }) {
 
       <EditMemberAuthoritiesModal
         tenantKey={tenantKey}
-        user={editingUser}
-        opened={editModalOpened}
-        onClose={() => {
-          closeEditModal();
-          setEditingUser(null);
-        }}
+        user={editModal.item}
+        opened={editModal.opened}
+        onClose={editModal.close}
       />
     </Stack>
   );
