@@ -50,6 +50,7 @@ import {
 import dayjs from "dayjs";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { PageTitle } from "@/shared/lib/page-title";
+import { useModalState } from "@/shared/lib/use-modal-state";
 import { catalogApi } from "@/shared/api";
 import type { SemanticSearchFilters } from "@/shared/api";
 import type { MasterVenue } from "@/entities";
@@ -674,10 +675,9 @@ function AdminMasterCatalogPage() {
         : {};
 
   const [createOpened, { open: openCreate, close: closeCreate }] = useDisclosure(false);
-  const [editOpened, { open: openEdit, close: closeEdit }] = useDisclosure(false);
-  const [deleteOpened, { open: openDelete, close: closeDelete }] = useDisclosure(false);
   const [bulkDeleteOpened, { open: openBulkDelete, close: closeBulkDelete }] = useDisclosure(false);
-  const [selectedVenue, setSelectedVenue] = useState<MasterVenue | null>(null);
+  const editModal = useModalState<MasterVenue>();
+  const deleteModal = useModalState<MasterVenue>();
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
 
   const hasActiveFilters = debouncedSearch !== "" || cityFilter !== null;
@@ -761,20 +761,10 @@ function AdminMasterCatalogPage() {
   }, [items, cityFilter]);
 
   const handleEdit = (venue: MasterVenue) => {
-    setSelectedVenue(venue);
-    openEdit();
+    editModal.open(venue);
   };
   const handleDelete = (venue: MasterVenue) => {
-    setSelectedVenue(venue);
-    openDelete();
-  };
-  const handleCloseEdit = () => {
-    closeEdit();
-    setTimeout(() => setSelectedVenue(null), 300);
-  };
-  const handleCloseDelete = () => {
-    closeDelete();
-    setTimeout(() => setSelectedVenue(null), 300);
+    deleteModal.open(venue);
   };
   const handleBulkDeleted = () => {
     setSelectedIds(new Set());
@@ -1113,11 +1103,15 @@ function AdminMasterCatalogPage() {
       </Group>
 
       <CreateMasterVenueModal opened={createOpened} onClose={closeCreate} />
-      <EditMasterVenueModal venue={selectedVenue} opened={editOpened} onClose={handleCloseEdit} />
+      <EditMasterVenueModal
+        venue={editModal.item}
+        opened={editModal.opened}
+        onClose={editModal.close}
+      />
       <DeleteMasterVenueModal
-        venue={selectedVenue}
-        opened={deleteOpened}
-        onClose={handleCloseDelete}
+        venue={deleteModal.item}
+        opened={deleteModal.opened}
+        onClose={deleteModal.close}
       />
       <BulkDeleteMasterVenuesModal
         ids={[...selectedIds]}

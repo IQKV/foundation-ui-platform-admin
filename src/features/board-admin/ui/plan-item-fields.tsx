@@ -4,12 +4,6 @@ import { useLingui } from "@lingui/react/macro";
 import { TestSelectors } from "@/shared/lib/test-selectors";
 import type { PlanItemFormValues } from "../model";
 
-const OWNER_SIDE_OPTIONS = [
-  { value: "VENDOR", label: "Vendor" },
-  { value: "CLIENT", label: "Client" },
-  { value: "SHARED", label: "Shared" },
-];
-
 interface PlanItemFieldsProps {
   form: UseFormReturnType<PlanItemFormValues>;
   showDone?: boolean;
@@ -17,6 +11,11 @@ interface PlanItemFieldsProps {
 
 export function PlanItemFields({ form, showDone }: PlanItemFieldsProps) {
   const { t } = useLingui();
+  const ownerSideOptions = [
+    { value: "VENDOR", label: t`Vendor` },
+    { value: "CLIENT", label: t`Client` },
+    { value: "SHARED", label: t`Shared` },
+  ];
   return (
     <Stack gap="md">
       <TextInput
@@ -28,7 +27,7 @@ export function PlanItemFields({ form, showDone }: PlanItemFieldsProps) {
       <Select
         label={t`Owner side`}
         withAsterisk
-        data={OWNER_SIDE_OPTIONS}
+        data={ownerSideOptions}
         data-testid={TestSelectors.INPUT.SALESROOM_PLAN_ITEM_OWNER_SIDE}
         {...form.getInputProps("ownerSide")}
       />

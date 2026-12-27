@@ -57,15 +57,14 @@ const SORT_FIELD_MAP: Record<string, InvitationSortField> = {
   createdAt: "createdAt",
 };
 
-const STATUS_OPTIONS: { value: InvitationStatus; label: string }[] = [
-  { value: "PENDING", label: "Pending" },
-  { value: "ACCEPTED", label: "Accepted" },
-  { value: "REVOKED", label: "Revoked" },
-  { value: "EXPIRED", label: "Expired" },
-];
-
 function AdminInvitationsPage() {
   const { t } = useLingui();
+  const statusOptions: { value: InvitationStatus; label: string }[] = [
+    { value: "PENDING", label: t`Pending` },
+    { value: "ACCEPTED", label: t`Accepted` },
+    { value: "REVOKED", label: t`Revoked` },
+    { value: "EXPIRED", label: t`Expired` },
+  ];
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const [debouncedSearch] = useDebouncedValue(search, 300);
@@ -250,7 +249,7 @@ function AdminInvitationsPage() {
                 data-testid={TestSelectors.SELECT.INVITATIONS_STATUS_FILTER}
                 placeholder={t`All statuses`}
                 leftSection={<IconFilter size={14} />}
-                data={STATUS_OPTIONS.map((o) => ({ value: o.value, label: t`${o.label}` }))}
+                data={statusOptions}
                 value={statusFilter}
                 onChange={handleStatusChange}
                 clearable

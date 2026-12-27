@@ -9,13 +9,6 @@ import type { BoardVenue, Participant } from "@/entities";
 import { buildSelectionSchema, emptySelectionFormValues, useUpsertSelection } from "../model";
 import type { SelectionFormValues } from "../model";
 
-const STATE_OPTIONS = [
-  { value: "FAVOURITE", label: "Favourite" },
-  { value: "MAYBE", label: "Maybe" },
-  { value: "REJECTED", label: "Rejected" },
-  { value: "CHOSEN", label: "Chosen" },
-];
-
 interface SelectionUpsertModalProps {
   tenantKey: string;
   boardId: string;
@@ -34,6 +27,12 @@ export function SelectionUpsertModal({
   onClose,
 }: SelectionUpsertModalProps) {
   const { t } = useLingui();
+  const stateOptions = [
+    { value: "FAVOURITE", label: t`Favourite` },
+    { value: "MAYBE", label: t`Maybe` },
+    { value: "REJECTED", label: t`Rejected` },
+    { value: "CHOSEN", label: t`Chosen` },
+  ];
 
   const form = useForm<SelectionFormValues>({
     initialValues: emptySelectionFormValues(),
@@ -103,7 +102,7 @@ export function SelectionUpsertModal({
           <Select
             label={t`State`}
             withAsterisk
-            data={STATE_OPTIONS}
+            data={stateOptions}
             {...form.getInputProps("state")}
           />
           <Group justify="flex-end" gap="sm">

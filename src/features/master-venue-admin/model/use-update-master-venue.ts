@@ -1,8 +1,6 @@
-import { notifications } from "@mantine/notifications";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { IconCheck, IconX } from "@tabler/icons-react";
-import { createElement } from "react";
+import { t } from "@lingui/core/macro";
 import { catalogApi } from "@/shared/api";
+import { useFormMutation } from "@/shared/lib/use-form-mutation";
 import { toWriteRequest } from "./types";
 import type { MasterVenueFormValues } from "./types";
 
@@ -12,29 +10,21 @@ interface UseUpdateMasterVenueOptions {
 }
 
 export function useUpdateMasterVenue({ venueId, onSuccess }: UseUpdateMasterVenueOptions) {
-  const queryClient = useQueryClient();
-
-  return useMutation({
+  return useFormMutation({
     mutationFn: (values: MasterVenueFormValues) =>
       catalogApi.replaceMasterVenue(venueId, toWriteRequest(values)),
-    onSuccess: () => {
-      notifications.show({
-        title: "Venue updated",
-        message: "The master venue has been updated successfully.",
-        color: "green",
-        icon: createElement(IconCheck, { size: 16 }),
-      });
-      void queryClient.invalidateQueries({ queryKey: ["admin", "master-venues"] });
-      void queryClient.invalidateQueries({ queryKey: ["admin", "master-venue", venueId] });
-      onSuccess();
+    invalidateKeys: [
+      ["admin", "master-venues"],
+      ["admin", "master-venue", venueId],
+    ],
+    onSuccess: () => onSuccess(),
+    successNotification: {
+      title: t`Venue updated`,
+      message: t`The master venue has been updated successfully.`,
     },
-    onError: () => {
-      notifications.show({
-        title: "Update failed",
-        message: "Could not update the master venue. Please try again.",
-        color: "red",
-        icon: createElement(IconX, { size: 16 }),
-      });
+    errorNotification: {
+      title: t`Update failed`,
+      message: t`Could not update the master venue. Please try again.`,
     },
   });
 }

@@ -48,14 +48,6 @@ export const Route = createFileRoute("/admin/announcements/")({
 
 const PAGE_SIZE = 20;
 
-const STATUS_OPTIONS: { value: AnnouncementStatus; label: string }[] = [
-  { value: "DRAFT", label: "Draft" },
-  { value: "PENDING", label: "Pending" },
-  { value: "PUBLISHING", label: "Publishing" },
-  { value: "PUBLISHED", label: "Published" },
-  { value: "FAILED", label: "Failed" },
-];
-
 const TYPE_COLOR: Record<string, string> = {
   INFO: "blue",
   WARNING: "orange",
@@ -66,6 +58,13 @@ const TYPE_COLOR: Record<string, string> = {
 
 function AdminAnnouncementsPage() {
   const { t } = useLingui();
+  const statusOptions: { value: AnnouncementStatus; label: string }[] = [
+    { value: "DRAFT", label: t`Draft` },
+    { value: "PENDING", label: t`Pending` },
+    { value: "PUBLISHING", label: t`Publishing` },
+    { value: "PUBLISHED", label: t`Published` },
+    { value: "FAILED", label: t`Failed` },
+  ];
 
   // ─── Pagination ─────────────────────────────────────────────────────────────
   const [page, setPage] = useState(1);
@@ -215,7 +214,7 @@ function AdminAnnouncementsPage() {
                 data-testid="select-announcements-status-filter"
                 placeholder={t`All statuses`}
                 leftSection={<IconFilter size={14} />}
-                data={STATUS_OPTIONS.map((o) => ({ value: o.value, label: t`${o.label}` }))}
+                data={statusOptions}
                 value={statusFilter}
                 onChange={handleStatusChange}
                 clearable

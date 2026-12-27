@@ -1,35 +1,23 @@
-import { notifications } from "@mantine/notifications";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { IconCheck, IconX } from "@tabler/icons-react";
-import { createElement } from "react";
+import { t } from "@lingui/core/macro";
 import { catalogApi } from "@/shared/api";
+import { useFormMutation } from "@/shared/lib/use-form-mutation";
 
 interface UseDeleteMasterVenueOptions {
   onSuccess: () => void;
 }
 
 export function useDeleteMasterVenue({ onSuccess }: UseDeleteMasterVenueOptions) {
-  const queryClient = useQueryClient();
-
-  return useMutation({
+  return useFormMutation({
     mutationFn: (id: string) => catalogApi.deleteMasterVenue(id),
-    onSuccess: () => {
-      notifications.show({
-        title: "Venue deleted",
-        message: "The master venue has been deleted.",
-        color: "green",
-        icon: createElement(IconCheck, { size: 16 }),
-      });
-      void queryClient.invalidateQueries({ queryKey: ["admin", "master-venues"] });
-      onSuccess();
+    invalidateKeys: [["admin", "master-venues"]],
+    onSuccess: () => onSuccess(),
+    successNotification: {
+      title: t`Venue deleted`,
+      message: t`The master venue has been deleted.`,
     },
-    onError: () => {
-      notifications.show({
-        title: "Delete failed",
-        message: "Could not delete the master venue. Please try again.",
-        color: "red",
-        icon: createElement(IconX, { size: 16 }),
-      });
+    errorNotification: {
+      title: t`Delete failed`,
+      message: t`Could not delete the master venue. Please try again.`,
     },
   });
 }

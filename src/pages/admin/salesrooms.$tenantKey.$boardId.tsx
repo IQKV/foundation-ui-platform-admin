@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import {
   Container,
@@ -16,7 +16,6 @@ import {
   Table,
   Divider,
   SimpleGrid,
-  ThemeIcon,
   Center,
   Switch,
 } from "@mantine/core";
@@ -39,8 +38,9 @@ import {
 import dayjs from "dayjs";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { PageTitle } from "@/shared/lib/page-title";
+import { useModalState } from "@/shared/lib/use-modal-state";
 import { salesroomApi } from "@/shared/api";
-import type { BoardVenue, Participant, PlanItem, Selection } from "@/entities";
+import type { BoardVenue, Participant, PlanItem } from "@/entities";
 import { PageHeader } from "@/shared/ui";
 import { validateWithZod } from "@/shared/lib/zod-form-validation";
 import { TestSelectors } from "@/shared/lib/test-selectors";
@@ -181,18 +181,18 @@ function SalesroomBoardDetailPage() {
   const [deleteOpened, { open: openDelete, close: closeDelete }] = useDisclosure(false);
 
   const [addVenueOpened, { open: openAddVenue, close: closeAddVenue }] = useDisclosure(false);
-  const [editVenue, setEditVenue] = useState<BoardVenue | null>(null);
-  const [removeVenue, setRemoveVenue] = useState<BoardVenue | null>(null);
+  const editVenueModal = useModalState<BoardVenue>();
+  const removeVenueModal = useModalState<BoardVenue>();
 
   const [addParticipantOpened, { open: openAddParticipant, close: closeAddParticipant }] =
     useDisclosure(false);
-  const [editParticipant, setEditParticipant] = useState<Participant | null>(null);
-  const [deleteParticipant, setDeleteParticipant] = useState<Participant | null>(null);
+  const editParticipantModal = useModalState<Participant>();
+  const deleteParticipantModal = useModalState<Participant>();
 
   const [addPlanItemOpened, { open: openAddPlanItem, close: closeAddPlanItem }] =
     useDisclosure(false);
-  const [editPlanItem, setEditPlanItem] = useState<PlanItem | null>(null);
-  const [deletePlanItem, setDeletePlanItem] = useState<PlanItem | null>(null);
+  const editPlanItemModal = useModalState<PlanItem>();
+  const deletePlanItemModal = useModalState<PlanItem>();
 
   const [selectionOpened, { open: openSelection, close: closeSelection }] = useDisclosure(false);
 
@@ -558,7 +558,7 @@ function SalesroomBoardDetailPage() {
                               <ActionIcon
                                 variant="subtle"
                                 size="sm"
-                                onClick={() => setEditVenue(bv)}
+                                onClick={() => editVenueModal.open(bv)}
                                 data-testid={TestSelectors.BUTTON.SALESROOM_VENUE_EDIT(bv.id)}
                               >
                                 <IconEdit size={14} />
@@ -570,7 +570,7 @@ function SalesroomBoardDetailPage() {
                                 color="red"
                                 size="sm"
                                 disabled={isLocked}
-                                onClick={() => setRemoveVenue(bv)}
+                                onClick={() => removeVenueModal.open(bv)}
                                 data-testid={TestSelectors.BUTTON.SALESROOM_VENUE_REMOVE(bv.id)}
                               >
                                 <IconTrash size={14} />
@@ -676,7 +676,7 @@ function SalesroomBoardDetailPage() {
                               <ActionIcon
                                 variant="subtle"
                                 size="sm"
-                                onClick={() => setEditParticipant(p)}
+                                onClick={() => editParticipantModal.open(p)}
                                 data-testid={TestSelectors.BUTTON.SALESROOM_PARTICIPANT_EDIT(p.id)}
                               >
                                 <IconEdit size={14} />
@@ -687,7 +687,7 @@ function SalesroomBoardDetailPage() {
                                 variant="subtle"
                                 color="red"
                                 size="sm"
-                                onClick={() => setDeleteParticipant(p)}
+                                onClick={() => deleteParticipantModal.open(p)}
                                 data-testid={TestSelectors.BUTTON.SALESROOM_PARTICIPANT_DELETE(
                                   p.id,
                                 )}
@@ -788,7 +788,7 @@ function SalesroomBoardDetailPage() {
                               <ActionIcon
                                 variant="subtle"
                                 size="sm"
-                                onClick={() => setEditPlanItem(item)}
+                                onClick={() => editPlanItemModal.open(item)}
                                 data-testid={TestSelectors.BUTTON.SALESROOM_PLAN_ITEM_EDIT(item.id)}
                               >
                                 <IconEdit size={14} />
@@ -799,7 +799,7 @@ function SalesroomBoardDetailPage() {
                                 variant="subtle"
                                 color="red"
                                 size="sm"
-                                onClick={() => setDeletePlanItem(item)}
+                                onClick={() => deletePlanItemModal.open(item)}
                                 data-testid={TestSelectors.BUTTON.SALESROOM_PLAN_ITEM_DELETE(
                                   item.id,
                                 )}
@@ -927,16 +927,16 @@ function SalesroomBoardDetailPage() {
       <EditBoardVenueModal
         tenantKey={tenantKey}
         boardId={boardId}
-        boardVenue={editVenue}
-        opened={!!editVenue}
-        onClose={() => setEditVenue(null)}
+        boardVenue={editVenueModal.item}
+        opened={editVenueModal.opened}
+        onClose={editVenueModal.close}
       />
       <RemoveBoardVenueModal
         tenantKey={tenantKey}
         boardId={boardId}
-        boardVenue={removeVenue}
-        opened={!!removeVenue}
-        onClose={() => setRemoveVenue(null)}
+        boardVenue={removeVenueModal.item}
+        opened={removeVenueModal.opened}
+        onClose={removeVenueModal.close}
       />
 
       <CreateParticipantModal
@@ -948,16 +948,16 @@ function SalesroomBoardDetailPage() {
       <EditParticipantModal
         tenantKey={tenantKey}
         boardId={boardId}
-        participant={editParticipant}
-        opened={!!editParticipant}
-        onClose={() => setEditParticipant(null)}
+        participant={editParticipantModal.item}
+        opened={editParticipantModal.opened}
+        onClose={editParticipantModal.close}
       />
       <DeleteParticipantModal
         tenantKey={tenantKey}
         boardId={boardId}
-        participant={deleteParticipant}
-        opened={!!deleteParticipant}
-        onClose={() => setDeleteParticipant(null)}
+        participant={deleteParticipantModal.item}
+        opened={deleteParticipantModal.opened}
+        onClose={deleteParticipantModal.close}
       />
 
       <CreatePlanItemModal
@@ -969,16 +969,16 @@ function SalesroomBoardDetailPage() {
       <EditPlanItemModal
         tenantKey={tenantKey}
         boardId={boardId}
-        item={editPlanItem}
-        opened={!!editPlanItem}
-        onClose={() => setEditPlanItem(null)}
+        item={editPlanItemModal.item}
+        opened={editPlanItemModal.opened}
+        onClose={editPlanItemModal.close}
       />
       <DeletePlanItemModal
         tenantKey={tenantKey}
         boardId={boardId}
-        item={deletePlanItem}
-        opened={!!deletePlanItem}
-        onClose={() => setDeletePlanItem(null)}
+        item={deletePlanItemModal.item}
+        opened={deletePlanItemModal.opened}
+        onClose={deletePlanItemModal.close}
       />
 
       <SelectionUpsertModal

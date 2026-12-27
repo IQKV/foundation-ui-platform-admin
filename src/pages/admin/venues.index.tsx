@@ -50,6 +50,7 @@ import {
 import dayjs from "dayjs";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { PageTitle } from "@/shared/lib/page-title";
+import { useModalState } from "@/shared/lib/use-modal-state";
 import { iamApi, tenantVenueApi } from "@/shared/api";
 import type { SemanticSearchFilters } from "@/shared/api";
 import type { TenantVenueSummary } from "@/entities";
@@ -583,7 +584,7 @@ function AdminTenantVenuesPage() {
   const [createOpened, { open: openCreate, close: closeCreate }] = useDisclosure(false);
   // The list projection is narrow, so the full venue is fetched before editing it.
   const [editVenueId, setEditVenueId] = useState<string | null>(null);
-  const [deleteVenue, setDeleteVenue] = useState<TenantVenueSummary | null>(null);
+  const deleteModal = useModalState<TenantVenueSummary>();
 
   const hasActiveFilters = debouncedSearch !== "" || cityFilter !== null;
   // Covers semantic search too, so a zero-result AI query shows "no match" copy
@@ -673,13 +674,10 @@ function AdminTenantVenuesPage() {
     setEditVenueId(venue.id);
   };
   const handleDelete = (venue: TenantVenueSummary) => {
-    setDeleteVenue(venue);
+    deleteModal.open(venue);
   };
   const handleCloseEdit = () => {
     setEditVenueId(null);
-  };
-  const handleCloseDelete = () => {
-    setDeleteVenue(null);
   };
   const handleReset = () => {
     setSearch("");
@@ -1039,9 +1037,9 @@ function AdminTenantVenuesPage() {
           />
           <DeleteTenantVenueModal
             tenantKey={tenantKey}
-            venue={deleteVenue}
-            opened={!!deleteVenue}
-            onClose={handleCloseDelete}
+            venue={deleteModal.item}
+            opened={deleteModal.opened}
+            onClose={deleteModal.close}
           />
         </>
       )}

@@ -1,8 +1,6 @@
-import { createElement } from "react";
-import { notifications } from "@mantine/notifications";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { IconCheck, IconX } from "@tabler/icons-react";
+import { t } from "@lingui/core/macro";
 import { catalogApi } from "@/shared/api";
+import { useFormMutation } from "@/shared/lib/use-form-mutation";
 import { setFieldValue } from "./metadata-utils";
 import type { MetadataDocument } from "./metadata-utils";
 import type { MetadataFieldDefinition } from "./metadata-spec";
@@ -35,9 +33,7 @@ export function useUpdateVenueMetadata({
   sectionLabel,
   onSuccess,
 }: UseUpdateVenueMetadataOptions) {
-  const queryClient = useQueryClient();
-
-  return useMutation({
+  return useFormMutation({
     mutationFn: ({ base, changes }: SaveVenueMetadataPayload) => {
       const next = changes.reduce(
         (acc, change) => setFieldValue(acc, change.field, change.value),
@@ -45,24 +41,18 @@ export function useUpdateVenueMetadata({
       );
       return catalogApi.patchMasterVenue(venueId, { metadata: JSON.stringify(next) });
     },
-    onSuccess: () => {
-      notifications.show({
-        title: "Metadata updated",
-        message: `${sectionLabel} saved.`,
-        color: "green",
-        icon: createElement(IconCheck, { size: 16 }),
-      });
-      void queryClient.invalidateQueries({ queryKey: ["admin", "master-venues"] });
-      void queryClient.invalidateQueries({ queryKey: ["admin", "master-venue", venueId] });
-      onSuccess();
+    invalidateKeys: [
+      ["admin", "master-venues"],
+      ["admin", "master-venue", venueId],
+    ],
+    onSuccess: () => onSuccess(),
+    successNotification: {
+      title: t`Metadata updated`,
+      message: t`${sectionLabel} saved.`,
     },
-    onError: () => {
-      notifications.show({
-        title: "Update failed",
-        message: "Could not save the metadata. Please try again.",
-        color: "red",
-        icon: createElement(IconX, { size: 16 }),
-      });
+    errorNotification: {
+      title: t`Update failed`,
+      message: t`Could not save the metadata. Please try again.`,
     },
   });
 }

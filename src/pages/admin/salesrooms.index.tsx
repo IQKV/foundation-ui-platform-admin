@@ -32,6 +32,7 @@ import {
 import dayjs from "dayjs";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { PageTitle } from "@/shared/lib/page-title";
+import { useModalState } from "@/shared/lib/use-modal-state";
 import { iamApi, salesroomApi } from "@/shared/api";
 import type { Board } from "@/entities";
 import { PageHeader } from "@/shared/ui";
@@ -43,14 +44,6 @@ export const Route = createFileRoute("/admin/salesrooms/")({
 });
 
 const PAGE_SIZE = 20;
-
-const STATUS_OPTIONS = [
-  { value: "", label: "All statuses" },
-  { value: "DRAFT", label: "Draft" },
-  { value: "SHARED", label: "Shared" },
-  { value: "APPROVED", label: "Approved" },
-  { value: "ARCHIVED", label: "Archived" },
-];
 
 function SkeletonRow() {
   return (
@@ -85,6 +78,13 @@ function EmptyState({ isSearching }: { isSearching: boolean }) {
 
 function AdminSalesroomBoardsPage() {
   const { t } = useLingui();
+  const statusOptions = [
+    { value: "", label: t`All statuses` },
+    { value: "DRAFT", label: t`Draft` },
+    { value: "SHARED", label: t`Shared` },
+    { value: "APPROVED", label: t`Approved` },
+    { value: "ARCHIVED", label: t`Archived` },
+  ];
   const navigate = useNavigate();
 
   const [tenantKey, setTenantKey] = useState<string | null>(null);
@@ -92,7 +92,7 @@ function AdminSalesroomBoardsPage() {
   const [page, setPage] = useState(1);
 
   const [createOpened, { open: openCreate, close: closeCreate }] = useDisclosure(false);
-  const [deleteBoard, setDeleteBoard] = useState<Board | null>(null);
+  const deleteModal = useModalState<Board>();
 
   const offset = (page - 1) * PAGE_SIZE;
 
@@ -202,7 +202,7 @@ function AdminSalesroomBoardsPage() {
                     <Trans>Status</Trans>
                   </Text>
                 }
-                data={STATUS_OPTIONS}
+                data={statusOptions}
                 value={statusFilter}
                 onChange={(v) => {
                   setStatusFilter(v ?? "");
@@ -324,7 +324,7 @@ function AdminSalesroomBoardsPage() {
                               variant="subtle"
                               color="red"
                               size="sm"
-                              onClick={() => setDeleteBoard(board)}
+                              onClick={() => deleteModal.open(board)}
                               data-testid={TestSelectors.BUTTON.SALESROOM_BOARD_DELETE(board.id)}
                             >
                               <IconTrash size={14} />
@@ -354,9 +354,9 @@ function AdminSalesroomBoardsPage() {
       {tenantKey && (
         <DeleteBoardModal
           tenantKey={tenantKey}
-          board={deleteBoard}
-          opened={!!deleteBoard}
-          onClose={() => setDeleteBoard(null)}
+          board={deleteModal.item}
+          opened={deleteModal.opened}
+          onClose={deleteModal.close}
         />
       )}
     </Container>

@@ -1,8 +1,6 @@
-import { createElement } from "react";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { notifications } from "@mantine/notifications";
-import { IconCheck, IconX } from "@tabler/icons-react";
+import { t } from "@lingui/core/macro";
 import { salesroomApi } from "@/shared/api";
+import { useFormMutation } from "@/shared/lib/use-form-mutation";
 import type { BoardVenuePatchRequest } from "@/shared/api";
 
 export function usePatchBoardVenue(
@@ -11,27 +9,18 @@ export function usePatchBoardVenue(
   boardVenueId: string,
   onSuccess: () => void,
 ) {
-  const qc = useQueryClient();
-  return useMutation({
+  return useFormMutation({
     mutationFn: (data: BoardVenuePatchRequest) =>
       salesroomApi.patchBoardVenue(tenantKey, boardId, boardVenueId, data),
-    onSuccess: () => {
-      notifications.show({
-        title: "Venue updated",
-        message: "Board venue has been updated.",
-        color: "green",
-        icon: createElement(IconCheck, { size: 16 }),
-      });
-      void qc.invalidateQueries({ queryKey: ["admin", "salesroom-venues", tenantKey, boardId] });
-      onSuccess();
+    invalidateKeys: [["admin", "salesroom-venues", tenantKey, boardId]],
+    onSuccess: () => onSuccess(),
+    successNotification: {
+      title: t`Venue updated`,
+      message: t`Board venue has been updated.`,
     },
-    onError: () => {
-      notifications.show({
-        title: "Failed",
-        message: "Could not update board venue.",
-        color: "red",
-        icon: createElement(IconX, { size: 16 }),
-      });
+    errorNotification: {
+      title: t`Failed`,
+      message: t`Could not update board venue.`,
     },
   });
 }

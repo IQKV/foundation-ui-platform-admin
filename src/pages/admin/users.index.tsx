@@ -65,15 +65,14 @@ const SORT_FIELD_MAP: Record<string, UserSortField> = {
   createdAt: "createdAt",
 };
 
-const STATUS_OPTIONS: { value: UserStatus; label: string }[] = [
-  { value: "ACTIVE", label: "Active" },
-  { value: "LOCKED", label: "Locked" },
-  { value: "SUSPENDED", label: "Suspended" },
-  { value: "DELETED", label: "Deleted" },
-];
-
 function AdminUsersPage() {
   const { t } = useLingui();
+  const statusOptions: { value: UserStatus; label: string }[] = [
+    { value: "ACTIVE", label: t`Active` },
+    { value: "LOCKED", label: t`Locked` },
+    { value: "SUSPENDED", label: t`Suspended` },
+    { value: "DELETED", label: t`Deleted` },
+  ];
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const [debouncedSearch] = useDebouncedValue(search, 300);
@@ -228,7 +227,7 @@ function AdminUsersPage() {
                 data-testid={TestSelectors.SELECT.USERS_STATUS_FILTER}
                 placeholder={t`All statuses`}
                 leftSection={<IconFilter size={14} />}
-                data={STATUS_OPTIONS.map((o) => ({ value: o.value, label: t`${o.label}` }))}
+                data={statusOptions}
                 value={statusFilter}
                 onChange={handleStatusChange}
                 clearable

@@ -1,8 +1,6 @@
-import { notifications } from "@mantine/notifications";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { IconCheck, IconX } from "@tabler/icons-react";
-import { createElement } from "react";
+import { t } from "@lingui/core/macro";
 import { tenantVenueApi } from "@/shared/api";
+import { useFormMutation } from "@/shared/lib/use-form-mutation";
 import { toWriteRequest } from "./types";
 import type { TenantVenueFormValues } from "./types";
 
@@ -12,28 +10,18 @@ interface UseCreateTenantVenueOptions {
 }
 
 export function useCreateTenantVenue({ tenantKey, onSuccess }: UseCreateTenantVenueOptions) {
-  const queryClient = useQueryClient();
-
-  return useMutation({
+  return useFormMutation({
     mutationFn: (values: TenantVenueFormValues) =>
       tenantVenueApi.createTenantVenue(tenantKey, toWriteRequest(values)),
-    onSuccess: () => {
-      notifications.show({
-        title: "Venue created",
-        message: "The venue has been created successfully.",
-        color: "green",
-        icon: createElement(IconCheck, { size: 16 }),
-      });
-      void queryClient.invalidateQueries({ queryKey: ["admin", "tenant-venues", tenantKey] });
-      onSuccess();
+    invalidateKeys: [["admin", "tenant-venues", tenantKey]],
+    onSuccess: () => onSuccess(),
+    successNotification: {
+      title: t`Venue created`,
+      message: t`The venue has been created successfully.`,
     },
-    onError: () => {
-      notifications.show({
-        title: "Creation failed",
-        message: "Could not create the venue. Please try again.",
-        color: "red",
-        icon: createElement(IconX, { size: 16 }),
-      });
+    errorNotification: {
+      title: t`Creation failed`,
+      message: t`Could not create the venue. Please try again.`,
     },
   });
 }

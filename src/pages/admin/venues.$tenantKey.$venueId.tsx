@@ -29,7 +29,7 @@ import {
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import { notifications } from "@mantine/notifications";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   IconAlertCircle,
   IconArrowLeft,
@@ -51,6 +51,8 @@ import {
 import dayjs from "dayjs";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { PageTitle } from "@/shared/lib/page-title";
+import { useModalState } from "@/shared/lib/use-modal-state";
+import { useFormMutation } from "@/shared/lib/use-form-mutation";
 import { tenantVenueApi, uploadFileToPresignedUrl } from "@/shared/api";
 import type { TenantVenue, TenantVenueAsset, TenantVenuePhoto, VenueTextContent } from "@/entities";
 import { PageHeader } from "@/shared/ui";
@@ -389,7 +391,6 @@ function AssetsTab({
   isLoading: boolean;
 }) {
   const { t } = useLingui();
-  const queryClient = useQueryClient();
   const [preview, setPreview] = useState<{
     name: string;
     url: string | null;
@@ -398,25 +399,14 @@ function AssetsTab({
   } | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
-  const deleteMutation = useMutation({
+  const deleteMutation = useFormMutation({
     mutationFn: (assetId: string) => tenantVenueApi.deleteAsset(tenantKey, venueId, assetId),
-    onSuccess: () => {
-      setDeletingId(null);
-      void queryClient.invalidateQueries({
-        queryKey: ["admin", "tenant-venues", tenantKey, "venue", venueId],
-      });
-      notifications.show({
-        message: t`Asset deleted.`,
-        color: "green",
-        icon: <IconCheck size={16} />,
-      });
-    },
-    onError: (err) => {
-      notifications.show({
-        message: err instanceof Error ? err.message : t`Could not delete the asset.`,
-        color: "red",
-        icon: <IconAlertTriangle size={16} />,
-      });
+    invalidateKeys: [["admin", "tenant-venues", tenantKey, "venue", venueId]],
+    onSuccess: () => setDeletingId(null),
+    successNotification: { title: t`Success`, message: t`Asset deleted.` },
+    errorNotification: {
+      title: t`Error`,
+      message: (error) => error.message || t`Could not delete the asset.`,
     },
   });
 
@@ -807,9 +797,8 @@ function TenantVenueDetailPage() {
   const { tenantKey, venueId } = Route.useParams();
 
   const [editOpened, { open: openEdit, close: closeEdit }] = useDisclosure(false);
-  const [deleteOpened, { open: openDelete, close: closeDelete }] = useDisclosure(false);
   const [advancedOpened, { toggle: toggleAdvanced }] = useDisclosure(false);
-  const [deletedVenue, setDeletedVenue] = useState<TenantVenue | null>(null);
+  const deleteModal = useModalState<TenantVenue>();
 
   const queryClient = useQueryClient();
   const [uploadingAsset, setUploadingAsset] = useState(false);
@@ -1011,8 +1000,7 @@ function TenantVenueDetailPage() {
               disabled={!venue}
               data-testid={TestSelectors.BUTTON.TENANT_VENUE_DETAIL_DELETE}
               onClick={() => {
-                setDeletedVenue(venue ?? null);
-                openDelete();
+                if (venue) deleteModal.open(venue);
               }}
             >
               <Trans>Delete</Trans>
@@ -1433,9 +1421,9 @@ function TenantVenueDetailPage() {
       />
       <DeleteTenantVenueModal
         tenantKey={tenantKey}
-        venue={deletedVenue}
-        opened={deleteOpened}
-        onClose={closeDelete}
+        venue={deleteModal.item}
+        opened={deleteModal.opened}
+        onClose={deleteModal.close}
         onDeleted={handleDeleteSuccess}
       />
     </Container>

@@ -1,8 +1,6 @@
-import { createElement } from "react";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { notifications } from "@mantine/notifications";
-import { IconCheck, IconX } from "@tabler/icons-react";
+import { t } from "@lingui/core/macro";
 import { salesroomApi } from "@/shared/api";
+import { useFormMutation } from "@/shared/lib/use-form-mutation";
 import { toParticipantPatchRequest } from "./types";
 import type { ParticipantFormValues } from "./types";
 
@@ -12,8 +10,7 @@ export function usePatchParticipant(
   participantId: string,
   onSuccess: () => void,
 ) {
-  const qc = useQueryClient();
-  return useMutation({
+  return useFormMutation({
     mutationFn: (values: ParticipantFormValues) =>
       salesroomApi.patchParticipant(
         tenantKey,
@@ -21,25 +18,15 @@ export function usePatchParticipant(
         participantId,
         toParticipantPatchRequest(values),
       ),
-    onSuccess: () => {
-      notifications.show({
-        title: "Participant updated",
-        message: "Changes have been saved.",
-        color: "green",
-        icon: createElement(IconCheck, { size: 16 }),
-      });
-      void qc.invalidateQueries({
-        queryKey: ["admin", "salesroom-participants", tenantKey, boardId],
-      });
-      onSuccess();
+    invalidateKeys: [["admin", "salesroom-participants", tenantKey, boardId]],
+    onSuccess: () => onSuccess(),
+    successNotification: {
+      title: t`Participant updated`,
+      message: t`Changes have been saved.`,
     },
-    onError: () => {
-      notifications.show({
-        title: "Failed",
-        message: "Could not update participant.",
-        color: "red",
-        icon: createElement(IconX, { size: 16 }),
-      });
+    errorNotification: {
+      title: t`Failed`,
+      message: t`Could not update participant.`,
     },
   });
 }

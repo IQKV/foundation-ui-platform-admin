@@ -43,14 +43,6 @@ const SORT_FIELD_MAP: Record<string, WebhookLogSortField> = {
   status: "status",
 };
 
-const STATUS_OPTIONS = [
-  { value: "", label: "All statuses" },
-  { value: "PENDING", label: "Pending" },
-  { value: "PROCESSED", label: "Processed" },
-  { value: "FAILED", label: "Failed" },
-  { value: "IGNORED", label: "Ignored" },
-];
-
 function getStatusColor(status: string): string {
   switch (status.toUpperCase()) {
     case "PROCESSED":
@@ -68,6 +60,13 @@ function getStatusColor(status: string): string {
 
 function AdminWebhookLogsPage() {
   const { t } = useLingui();
+  const statusOptions = [
+    { value: "", label: t`All statuses` },
+    { value: "PENDING", label: t`Pending` },
+    { value: "PROCESSED", label: t`Processed` },
+    { value: "FAILED", label: t`Failed` },
+    { value: "IGNORED", label: t`Ignored` },
+  ];
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const [tenantKey, setTenantKey] = useState("");
@@ -226,7 +225,7 @@ function AdminWebhookLogsPage() {
               />
               <Select
                 data-testid="select-webhook-logs-status-filter"
-                data={STATUS_OPTIONS}
+                data={statusOptions}
                 value={status}
                 onChange={handleStatusChange}
                 size="xs"

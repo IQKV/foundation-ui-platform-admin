@@ -19,14 +19,14 @@ msgid "(no title)"
 msgstr "(no title)"
 
 #. placeholder {0}: localeToNameMap[locale]
-#. placeholder {0}: o.label
-#: src/pages/admin/announcements.index.tsx
-#: src/pages/admin/invitations.index.tsx
-#: src/pages/admin/organizations.$tenantKey.subscriptions.tsx
-#: src/pages/admin/users.index.tsx
 #: src/shared/locales/index.ts
 msgid "{0}"
 msgstr "{0}"
+
+#. placeholder {0}: ids.length
+#: src/features/master-venue-admin/model/use-bulk-delete-master-venues.ts
+msgid "{0} master venues have been deleted."
+msgstr "{0} master venues have been deleted."
 
 #: src/features/manage-platform-authority/model/use-revoke-platform-admin.ts
 msgid "{displayName} is no longer a Platform Admin."
@@ -45,6 +45,11 @@ msgstr "{min}–{max} guests"
 #: src/features/tenant-venue-semantic-search/ui/SemanticSearchFiltersSummary.tsx
 msgid "{min}+ guests"
 msgstr "{min}+ guests"
+
+#: src/features/master-venue-admin/model/use-update-venue-metadata.ts
+#: src/features/tenant-venue-admin/model/use-update-venue-metadata.ts
+msgid "{sectionLabel} saved."
+msgstr "{sectionLabel} saved."
 
 #: src/pages/admin/master-venue.index.tsx
 msgid "{selectedCount} selected"
@@ -78,6 +83,7 @@ msgid "A translation for the default locale ({0}) is required."
 msgstr "A translation for the default locale ({0}) is required."
 
 #: src/features/invitation-admin/ui/edit-invitation-modal.tsx
+#: src/pages/admin/invitations.index.tsx
 #: src/shared/ui/invitation-status-badge/invitation-status-badge.tsx
 msgid "Accepted"
 msgstr "Accepted"
@@ -110,12 +116,14 @@ msgstr "Actions"
 
 #: src/features/edit-tenant/model/types.ts
 #: src/features/edit-user/model/types.ts
+#: src/pages/admin/organizations.$tenantKey.subscriptions.tsx
 #: src/pages/admin/organizations.index.tsx
 #: src/pages/admin/plans.$planCode.tsx
 #: src/pages/admin/plans.index.tsx
 #: src/pages/admin/subscriptions.$subscriptionId.tsx
 #: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.$userId.tsx
+#: src/pages/admin/users.index.tsx
 #: src/shared/ui/tenant-status-badge/tenant-status-badge.tsx
 #: src/shared/ui/user-status-badge/user-status-badge.tsx
 #: src/widgets/dashboard-tenant-signup-chart/ui/tenant-signup-chart.tsx
@@ -265,8 +273,10 @@ msgstr "All refunds"
 #: src/pages/admin/invitations.index.tsx
 #: src/pages/admin/organizations.$tenantKey.subscriptions.tsx
 #: src/pages/admin/organizations.index.tsx
+#: src/pages/admin/salesrooms.index.tsx
 #: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.index.tsx
+#: src/pages/admin/webhook-logs.index.tsx
 msgid "All statuses"
 msgstr "All statuses"
 
@@ -341,6 +351,7 @@ msgid "Apply"
 msgstr "Apply"
 
 #: src/features/board-admin/ui/board-status-badge.tsx
+#: src/pages/admin/salesrooms.index.tsx
 msgid "Approved"
 msgstr "Approved"
 
@@ -351,6 +362,7 @@ msgstr "Approved:"
 #: src/features/board-admin/ui/board-status-badge.tsx
 #: src/features/page-admin/model/types.ts
 #: src/pages/admin/cms-pages.index.tsx
+#: src/pages/admin/salesrooms.index.tsx
 msgid "Archived"
 msgstr "Archived"
 
@@ -549,14 +561,30 @@ msgstr "Billing settings saved"
 msgid "Board"
 msgstr "Board"
 
+#: src/features/board-admin/model/use-create-board.ts
+msgid "Board created"
+msgstr "Board created"
+
+#: src/features/board-admin/model/use-delete-board.ts
+msgid "Board deleted"
+msgstr "Board deleted"
+
 #: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
 msgid "Board details"
 msgstr "Board details"
+
+#: src/features/board-admin/model/use-patch-board.ts
+msgid "Board saved"
+msgstr "Board saved"
 
 #: src/features/board-admin/ui/selection-upsert-modal.tsx
 #: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
 msgid "Board venue"
 msgstr "Board venue"
+
+#: src/features/board-admin/model/use-patch-board-venue.ts
+msgid "Board venue has been updated."
+msgstr "Board venue has been updated."
 
 #: src/features/board-admin/model/types.ts
 msgid "Board venue is required"
@@ -638,6 +666,7 @@ msgstr "Cancel Immediately"
 msgid "Cancel Subscription"
 msgstr "Cancel Subscription"
 
+#: src/pages/admin/organizations.$tenantKey.subscriptions.tsx
 #: src/pages/admin/subscriptions.$subscriptionId.tsx
 #: src/pages/admin/subscriptions.index.tsx
 msgid "Canceled"
@@ -686,6 +715,9 @@ msgstr "Change password"
 msgid "Change Password"
 msgstr "Change Password"
 
+#: src/features/board-admin/model/use-patch-board.ts
+#: src/features/board-admin/model/use-patch-participant.ts
+#: src/features/board-admin/model/use-patch-plan-item.ts
 #: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
 #: src/pages/admin/subscriptions.$subscriptionId.tsx
 msgid "Changes have been saved."
@@ -694,6 +726,10 @@ msgstr "Changes have been saved."
 #: src/pages/admin/venues.$tenantKey.$venueId.tsx
 msgid "characters"
 msgstr "characters"
+
+#: src/features/board-admin/ui/selection-upsert-modal.tsx
+msgid "Chosen"
+msgstr "Chosen"
 
 #: src/features/edit-tenant/ui/edit-tenant-modal.tsx
 #: src/features/master-venue-admin/ui/venue-fields.tsx
@@ -746,6 +782,10 @@ msgstr "Clear filters"
 #: src/pages/admin/master-venue.index.tsx
 msgid "Clear selection"
 msgstr "Clear selection"
+
+#: src/features/board-admin/ui/plan-item-fields.tsx
+msgid "Client"
+msgstr "Client"
 
 #: src/features/invitation-admin/ui/edit-invitation-modal.tsx
 #: src/pages/admin/audit-logs.tsx
@@ -843,6 +883,14 @@ msgstr "Copy"
 msgid "Correlation ID"
 msgstr "Correlation ID"
 
+#: src/features/board-admin/model/use-create-participant.ts
+msgid "Could not add participant."
+msgstr "Could not add participant."
+
+#: src/features/board-admin/model/use-add-board-venue.ts
+msgid "Could not add venue to board."
+msgstr "Could not add venue to board."
+
 #: src/features/change-admin-password/model/use-change-admin-password.ts
 msgid "Could not change your password. Please try again."
 msgstr "Could not change your password. Please try again."
@@ -851,13 +899,33 @@ msgstr "Could not change your password. Please try again."
 msgid "Could not create billing settings."
 msgstr "Could not create billing settings."
 
+#: src/features/board-admin/model/use-create-plan-item.ts
+msgid "Could not create plan item."
+msgstr "Could not create plan item."
+
+#: src/features/board-admin/model/use-create-board.ts
+msgid "Could not create the board."
+msgstr "Could not create the board."
+
+#: src/features/master-venue-admin/model/use-create-master-venue.ts
+msgid "Could not create the master venue. Please try again."
+msgstr "Could not create the master venue. Please try again."
+
 #: src/pages/admin/cms-pages.$tenantKey.create.tsx
 msgid "Could not create the page. Please check the form and try again."
 msgstr "Could not create the page. Please check the form and try again."
 
+#: src/features/tenant-venue-admin/model/use-create-tenant-venue.ts
+msgid "Could not create the venue. Please try again."
+msgstr "Could not create the venue. Please try again."
+
 #: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
 msgid "Could not delete billing settings."
 msgstr "Could not delete billing settings."
+
+#: src/features/board-admin/model/use-delete-plan-item.ts
+msgid "Could not delete plan item."
+msgstr "Could not delete plan item."
 
 #: src/features/announcement-admin/ui/delete-announcement-modal.tsx
 msgid "Could not delete the announcement. Please try again."
@@ -867,10 +935,15 @@ msgstr "Could not delete the announcement. Please try again."
 msgid "Could not delete the asset."
 msgstr "Could not delete the asset."
 
+#: src/features/board-admin/model/use-delete-board.ts
+msgid "Could not delete the board."
+msgstr "Could not delete the board."
+
 #: src/features/board-admin/ui/delete-board-modal.tsx
 msgid "Could not delete the board. Please try again."
 msgstr "Could not delete the board. Please try again."
 
+#: src/features/master-venue-admin/model/use-delete-master-venue.ts
 #: src/features/master-venue-admin/ui/delete-master-venue-modal.tsx
 msgid "Could not delete the master venue. Please try again."
 msgstr "Could not delete the master venue. Please try again."
@@ -883,10 +956,12 @@ msgstr "Could not delete the page. It may be published."
 msgid "Could not delete the plan item. Please try again."
 msgstr "Could not delete the plan item. Please try again."
 
+#: src/features/master-venue-admin/model/use-bulk-delete-master-venues.ts
 #: src/features/master-venue-admin/ui/bulk-delete-master-venues-modal.tsx
 msgid "Could not delete the selected master venues. Please try again."
 msgstr "Could not delete the selected master venues. Please try again."
 
+#: src/features/tenant-venue-admin/model/use-delete-tenant-venue.ts
 #: src/features/tenant-venue-admin/ui/delete-tenant-venue-modal.tsx
 msgid "Could not delete the venue. Please try again."
 msgstr "Could not delete the venue. Please try again."
@@ -1015,6 +1090,10 @@ msgstr "Could not load the preview."
 msgid "Could not open the billing portal. Please try again."
 msgstr "Could not open the billing portal. Please try again."
 
+#: src/features/board-admin/model/use-delete-participant.ts
+msgid "Could not remove participant."
+msgstr "Could not remove participant."
+
 #: src/features/board-admin/ui/delete-participant-modal.tsx
 msgid "Could not remove the participant. Please try again."
 msgstr "Could not remove the participant. Please try again."
@@ -1022,6 +1101,10 @@ msgstr "Could not remove the participant. Please try again."
 #: src/features/board-admin/ui/remove-board-venue-modal.tsx
 msgid "Could not remove the venue. Please try again."
 msgstr "Could not remove the venue. Please try again."
+
+#: src/features/board-admin/model/use-remove-board-venue.ts
+msgid "Could not remove venue from board."
+msgstr "Could not remove venue from board."
 
 #: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
 msgid "Could not save billing settings."
@@ -1031,6 +1114,19 @@ msgstr "Could not save billing settings."
 msgid "Could not save changes. Please try again."
 msgstr "Could not save changes. Please try again."
 
+#: src/features/board-admin/model/use-upsert-selection.ts
+msgid "Could not save selection."
+msgstr "Could not save selection."
+
+#: src/features/board-admin/model/use-patch-board.ts
+msgid "Could not save the board."
+msgstr "Could not save the board."
+
+#: src/features/master-venue-admin/model/use-update-venue-metadata.ts
+#: src/features/tenant-venue-admin/model/use-update-venue-metadata.ts
+msgid "Could not save the metadata. Please try again."
+msgstr "Could not save the metadata. Please try again."
+
 #: src/pages/admin/cms-pages.$tenantKey.$pageId.tsx
 msgid "Could not save the page. Please check the form and try again."
 msgstr "Could not save the page. Please check the form and try again."
@@ -1038,6 +1134,18 @@ msgstr "Could not save the page. Please check the form and try again."
 #: src/features/invitation-admin/model/use-propose-invitation.ts
 msgid "Could not send the invitation. Please try again."
 msgstr "Could not send the invitation. Please try again."
+
+#: src/features/board-admin/model/use-patch-board-venue.ts
+msgid "Could not update board venue."
+msgstr "Could not update board venue."
+
+#: src/features/board-admin/model/use-patch-participant.ts
+msgid "Could not update participant."
+msgstr "Could not update participant."
+
+#: src/features/board-admin/model/use-patch-plan-item.ts
+msgid "Could not update plan item."
+msgstr "Could not update plan item."
 
 #: src/features/manage-platform-authority/model/use-grant-platform-admin.ts
 #: src/features/manage-platform-authority/model/use-revoke-platform-admin.ts
@@ -1047,6 +1155,14 @@ msgstr "Could not update platform authority. Please try again."
 #: src/features/board-admin/ui/edit-board-venue-modal.tsx
 msgid "Could not update the board venue. Please try again."
 msgstr "Could not update the board venue. Please try again."
+
+#: src/features/master-venue-admin/model/use-update-master-venue.ts
+msgid "Could not update the master venue. Please try again."
+msgstr "Could not update the master venue. Please try again."
+
+#: src/features/tenant-venue-admin/model/use-update-tenant-venue.ts
+msgid "Could not update the venue. Please try again."
+msgstr "Could not update the venue. Please try again."
 
 #: src/features/edit-account/model/use-edit-account.ts
 msgid "Could not update your profile. Please try again."
@@ -1137,6 +1253,9 @@ msgstr "Created by:"
 msgid "Created:"
 msgstr "Created:"
 
+#: src/features/board-admin/model/use-create-board.ts
+#: src/features/master-venue-admin/model/use-create-master-venue.ts
+#: src/features/tenant-venue-admin/model/use-create-tenant-venue.ts
 #: src/pages/admin/cms-pages.$tenantKey.create.tsx
 msgid "Creation failed"
 msgstr "Creation failed"
@@ -1244,12 +1363,16 @@ msgid "Delete Board"
 msgstr "Delete Board"
 
 #: src/features/announcement-admin/ui/delete-announcement-modal.tsx
+#: src/features/board-admin/model/use-delete-board.ts
 #: src/features/board-admin/ui/delete-board-modal.tsx
 #: src/features/board-admin/ui/delete-plan-item-modal.tsx
+#: src/features/master-venue-admin/model/use-bulk-delete-master-venues.ts
+#: src/features/master-venue-admin/model/use-delete-master-venue.ts
 #: src/features/master-venue-admin/ui/bulk-delete-master-venues-modal.tsx
 #: src/features/master-venue-admin/ui/delete-master-venue-modal.tsx
 #: src/features/page-admin/ui/delete-page-modal.tsx
 #: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
+#: src/features/tenant-venue-admin/model/use-delete-tenant-venue.ts
 #: src/features/tenant-venue-admin/ui/delete-tenant-venue-modal.tsx
 msgid "Delete failed"
 msgstr "Delete failed"
@@ -1292,6 +1415,7 @@ msgid "Delete Venue"
 msgstr "Delete Venue"
 
 #: src/pages/admin/organizations.index.tsx
+#: src/pages/admin/users.index.tsx
 #: src/shared/ui/tenant-status-badge/tenant-status-badge.tsx
 #: src/shared/ui/user-status-badge/user-status-badge.tsx
 msgid "Deleted"
@@ -1340,7 +1464,9 @@ msgstr "Done"
 #: src/features/announcement-admin/model/types.ts
 #: src/features/board-admin/ui/board-status-badge.tsx
 #: src/features/page-admin/model/types.ts
+#: src/pages/admin/announcements.index.tsx
 #: src/pages/admin/cms-pages.index.tsx
+#: src/pages/admin/salesrooms.index.tsx
 #: src/shared/ui/announcement-status-badge/announcement-status-badge.tsx
 msgid "Draft"
 msgstr "Draft"
@@ -1533,6 +1659,7 @@ msgstr "Entity Type"
 
 #: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.$userId.tsx
+#: src/pages/admin/venues.$tenantKey.$venueId.tsx
 msgid "Error"
 msgstr "Error"
 
@@ -1557,6 +1684,7 @@ msgstr "Event Payload"
 msgid "Event Type"
 msgstr "Event Type"
 
+#: src/pages/admin/invitations.index.tsx
 #: src/shared/ui/invitation-status-badge/invitation-status-badge.tsx
 msgid "Expired"
 msgstr "Expired"
@@ -1610,7 +1738,19 @@ msgid "External Refund ID"
 msgstr "External Refund ID"
 
 #: src/features/announcement-admin/model/types.ts
+#: src/features/board-admin/model/use-add-board-venue.ts
+#: src/features/board-admin/model/use-create-participant.ts
+#: src/features/board-admin/model/use-create-plan-item.ts
+#: src/features/board-admin/model/use-delete-participant.ts
+#: src/features/board-admin/model/use-delete-plan-item.ts
+#: src/features/board-admin/model/use-patch-board-venue.ts
+#: src/features/board-admin/model/use-patch-participant.ts
+#: src/features/board-admin/model/use-patch-plan-item.ts
+#: src/features/board-admin/model/use-remove-board-venue.ts
+#: src/features/board-admin/model/use-upsert-selection.ts
+#: src/pages/admin/announcements.index.tsx
 #: src/pages/admin/audit-logs.tsx
+#: src/pages/admin/webhook-logs.index.tsx
 #: src/shared/ui/announcement-status-badge/announcement-status-badge.tsx
 msgid "Failed"
 msgstr "Failed"
@@ -1808,6 +1948,10 @@ msgstr "Failed to update subscription"
 msgid "Failed to update venue"
 msgstr "Failed to update venue"
 
+#: src/features/board-admin/ui/selection-upsert-modal.tsx
+msgid "Favourite"
+msgstr "Favourite"
+
 #: src/features/announcement-admin/model/types.ts
 msgid "Feature"
 msgstr "Feature"
@@ -1986,6 +2130,10 @@ msgstr "Identity"
 #: src/pages/admin/users.$userId.tsx
 msgid "Identity unmerged"
 msgstr "Identity unmerged"
+
+#: src/pages/admin/webhook-logs.index.tsx
+msgid "Ignored"
+msgstr "Ignored"
 
 #: src/pages/loading-demo.tsx
 msgid "Implementation Details"
@@ -2196,6 +2344,7 @@ msgid "Location"
 msgstr "Location"
 
 #: src/features/edit-user/model/types.ts
+#: src/pages/admin/users.index.tsx
 #: src/shared/ui/user-status-badge/user-status-badge.tsx
 #: src/widgets/dashboard-tenant-signup-chart/ui/tenant-signup-chart.tsx
 msgid "Locked"
@@ -2275,6 +2424,10 @@ msgstr "Master Venue"
 msgid "Master Venue Catalog"
 msgstr "Master Venue Catalog"
 
+#: src/features/board-admin/ui/selection-upsert-modal.tsx
+msgid "Maybe"
+msgstr "Maybe"
+
 #: src/pages/admin/-organization-tenant-panels.tsx
 #: src/pages/admin/users.index.tsx
 msgid "Member"
@@ -2322,6 +2475,11 @@ msgstr "Metadata change history"
 #: src/features/tenant-venue-admin/ui/venue-metadata-sections.tsx
 msgid "Metadata is not a supported document — section editing is disabled. Use the raw editor below."
 msgstr "Metadata is not a supported document — section editing is disabled. Use the raw editor below."
+
+#: src/features/master-venue-admin/model/use-update-venue-metadata.ts
+#: src/features/tenant-venue-admin/model/use-update-venue-metadata.ts
+msgid "Metadata updated"
+msgstr "Metadata updated"
 
 #: src/pages/admin/plans.$planCode.tsx
 msgid "Metered"
@@ -2811,9 +2969,29 @@ msgstr "Parent page"
 msgid "Participant"
 msgstr "Participant"
 
+#: src/features/board-admin/model/use-create-participant.ts
+msgid "Participant added"
+msgstr "Participant added"
+
+#: src/features/board-admin/model/use-create-participant.ts
+msgid "Participant has been added."
+msgstr "Participant has been added."
+
+#: src/features/board-admin/model/use-delete-participant.ts
+msgid "Participant has been removed."
+msgstr "Participant has been removed."
+
 #: src/features/board-admin/model/types.ts
 msgid "Participant is required"
 msgstr "Participant is required"
+
+#: src/features/board-admin/model/use-delete-participant.ts
+msgid "Participant removed"
+msgstr "Participant removed"
+
+#: src/features/board-admin/model/use-patch-participant.ts
+msgid "Participant updated"
+msgstr "Participant updated"
 
 #: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
 msgid "Participants"
@@ -2860,6 +3038,7 @@ msgstr "Password requirements:"
 msgid "Passwords do not match"
 msgstr "Passwords do not match"
 
+#: src/pages/admin/organizations.$tenantKey.subscriptions.tsx
 #: src/pages/admin/subscriptions.$subscriptionId.tsx
 #: src/pages/admin/subscriptions.index.tsx
 msgid "Past Due"
@@ -2891,7 +3070,10 @@ msgid "Payment gateway customer identifier."
 msgstr "Payment gateway customer identifier."
 
 #: src/features/page-admin/model/types.ts
+#: src/pages/admin/announcements.index.tsx
 #: src/pages/admin/cms-pages.index.tsx
+#: src/pages/admin/invitations.index.tsx
+#: src/pages/admin/webhook-logs.index.tsx
 #: src/shared/ui/announcement-status-badge/announcement-status-badge.tsx
 #: src/shared/ui/invitation-status-badge/invitation-status-badge.tsx
 msgid "Pending"
@@ -2946,6 +3128,26 @@ msgstr "Plan code"
 #: src/pages/admin/subscriptions.$subscriptionId.tsx
 msgid "Plan ID"
 msgstr "Plan ID"
+
+#: src/features/board-admin/model/use-create-plan-item.ts
+msgid "Plan item created"
+msgstr "Plan item created"
+
+#: src/features/board-admin/model/use-delete-plan-item.ts
+msgid "Plan item deleted"
+msgstr "Plan item deleted"
+
+#: src/features/board-admin/model/use-create-plan-item.ts
+msgid "Plan item has been added."
+msgstr "Plan item has been added."
+
+#: src/features/board-admin/model/use-delete-plan-item.ts
+msgid "Plan item has been removed."
+msgstr "Plan item has been removed."
+
+#: src/features/board-admin/model/use-patch-plan-item.ts
+msgid "Plan item updated"
+msgstr "Plan item updated"
 
 #: src/pages/admin/plans.$planCode.tsx
 #: src/pages/admin/plans.index.tsx
@@ -3076,6 +3278,10 @@ msgstr "Pricing model"
 msgid "Pro tip: You can search by vibe, amenities, capacity, or specific location details."
 msgstr "Pro tip: You can search by vibe, amenities, capacity, or specific location details."
 
+#: src/pages/admin/webhook-logs.index.tsx
+msgid "Processed"
+msgstr "Processed"
+
 #: src/pages/admin/webhook-logs.$webhookLogId.tsx
 #: src/pages/admin/webhook-logs.index.tsx
 msgid "Processed At"
@@ -3119,11 +3325,13 @@ msgid "Publish"
 msgstr "Publish"
 
 #: src/features/page-admin/model/types.ts
+#: src/pages/admin/announcements.index.tsx
 #: src/pages/admin/cms-pages.index.tsx
 #: src/shared/ui/announcement-status-badge/announcement-status-badge.tsx
 msgid "Published"
 msgstr "Published"
 
+#: src/pages/admin/announcements.index.tsx
 #: src/shared/ui/announcement-status-badge/announcement-status-badge.tsx
 msgid "Publishing"
 msgstr "Publishing"
@@ -3235,6 +3443,10 @@ msgstr "Refund ID"
 msgid "Refunds"
 msgstr "Refunds"
 
+#: src/features/board-admin/ui/selection-upsert-modal.tsx
+msgid "Rejected"
+msgstr "Rejected"
+
 #: src/features/board-admin/ui/delete-participant-modal.tsx
 #: src/features/board-admin/ui/remove-board-venue-modal.tsx
 #: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
@@ -3341,6 +3553,7 @@ msgstr "Revoke invitation"
 msgid "Revoke Platform Admin"
 msgstr "Revoke Platform Admin"
 
+#: src/pages/admin/invitations.index.tsx
 #: src/shared/ui/invitation-status-badge/invitation-status-badge.tsx
 msgid "Revoked"
 msgstr "Revoked"
@@ -3387,6 +3600,7 @@ msgstr "Save changes"
 msgid "Save Changes"
 msgstr "Save Changes"
 
+#: src/features/board-admin/model/use-patch-board.ts
 #: src/features/tenant-billing-settings/ui/tenant-billing-settings-tab.tsx
 #: src/pages/admin/cms-pages.$tenantKey.$pageId.tsx
 msgid "Save failed"
@@ -3496,6 +3710,14 @@ msgstr "Select the authorities you want to assign to this member."
 msgid "Select venue"
 msgstr "Select venue"
 
+#: src/features/board-admin/model/use-upsert-selection.ts
+msgid "Selection has been recorded."
+msgstr "Selection has been recorded."
+
+#: src/features/board-admin/model/use-upsert-selection.ts
+msgid "Selection saved"
+msgstr "Selection saved"
+
 #: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
 msgid "Selections"
 msgstr "Selections"
@@ -3553,6 +3775,8 @@ msgid "Share token:"
 msgstr "Share token:"
 
 #: src/features/board-admin/ui/board-status-badge.tsx
+#: src/features/board-admin/ui/plan-item-fields.tsx
+#: src/pages/admin/salesrooms.index.tsx
 msgid "Shared"
 msgstr "Shared"
 
@@ -3817,6 +4041,7 @@ msgstr "Subscriptions"
 
 #: src/pages/admin/subscriptions.index.tsx
 #: src/pages/admin/users.$userId.tsx
+#: src/pages/admin/venues.$tenantKey.$venueId.tsx
 msgid "Success"
 msgstr "Success"
 
@@ -3831,6 +4056,7 @@ msgstr "Successful"
 #: src/features/edit-tenant/model/types.ts
 #: src/features/edit-user/model/types.ts
 #: src/pages/admin/organizations.index.tsx
+#: src/pages/admin/users.index.tsx
 #: src/shared/ui/tenant-status-badge/tenant-status-badge.tsx
 #: src/shared/ui/user-status-badge/user-status-badge.tsx
 #: src/widgets/dashboard-tenant-signup-chart/ui/tenant-signup-chart.tsx
@@ -3919,6 +4145,27 @@ msgstr "Text"
 msgid "The billing profile row has been removed."
 msgstr "The billing profile row has been removed."
 
+#: src/features/board-admin/model/use-create-board.ts
+msgid "The board has been created."
+msgstr "The board has been created."
+
+#: src/features/board-admin/model/use-delete-board.ts
+msgid "The board has been deleted."
+msgstr "The board has been deleted."
+
+#: src/features/master-venue-admin/model/use-create-master-venue.ts
+msgid "The master venue has been created successfully."
+msgstr "The master venue has been created successfully."
+
+#: src/features/master-venue-admin/model/use-bulk-delete-master-venues.ts
+#: src/features/master-venue-admin/model/use-delete-master-venue.ts
+msgid "The master venue has been deleted."
+msgstr "The master venue has been deleted."
+
+#: src/features/master-venue-admin/model/use-update-master-venue.ts
+msgid "The master venue has been updated successfully."
+msgstr "The master venue has been updated successfully."
+
 #: src/pages/admin/subscriptions.$subscriptionId.tsx
 msgid "The record has been permanently removed."
 msgstr "The record has been permanently removed."
@@ -3931,6 +4178,18 @@ msgstr "The tenant now has billing settings."
 #: src/pages/admin/venues.$tenantKey.$venueId.tsx
 msgid "The venue could not be found or the API is unavailable."
 msgstr "The venue could not be found or the API is unavailable."
+
+#: src/features/tenant-venue-admin/model/use-create-tenant-venue.ts
+msgid "The venue has been created successfully."
+msgstr "The venue has been created successfully."
+
+#: src/features/tenant-venue-admin/model/use-delete-tenant-venue.ts
+msgid "The venue has been deleted."
+msgstr "The venue has been deleted."
+
+#: src/features/tenant-venue-admin/model/use-update-tenant-venue.ts
+msgid "The venue has been updated successfully."
+msgstr "The venue has been updated successfully."
 
 #: src/features/master-venue-admin/ui/venue-fields.tsx
 #: src/features/tenant-venue-admin/ui/venue-fields.tsx
@@ -4058,6 +4317,7 @@ msgstr "Trial period (days)"
 msgid "Trial Start"
 msgstr "Trial Start"
 
+#: src/pages/admin/organizations.$tenantKey.subscriptions.tsx
 #: src/pages/admin/subscriptions.$subscriptionId.tsx
 #: src/pages/admin/subscriptions.index.tsx
 msgid "Trialing"
@@ -4117,6 +4377,7 @@ msgstr "Unmerge"
 msgid "Unmerge linked identity"
 msgstr "Unmerge linked identity"
 
+#: src/pages/admin/organizations.$tenantKey.subscriptions.tsx
 #: src/pages/admin/subscriptions.$subscriptionId.tsx
 #: src/pages/admin/subscriptions.index.tsx
 msgid "Unpaid"
@@ -4144,6 +4405,10 @@ msgstr "Update"
 #: src/features/board-admin/ui/edit-participant-modal.tsx
 #: src/features/board-admin/ui/edit-plan-item-modal.tsx
 #: src/features/edit-account/model/use-edit-account.ts
+#: src/features/master-venue-admin/model/use-update-master-venue.ts
+#: src/features/master-venue-admin/model/use-update-venue-metadata.ts
+#: src/features/tenant-venue-admin/model/use-update-tenant-venue.ts
+#: src/features/tenant-venue-admin/model/use-update-venue-metadata.ts
 #: src/pages/admin/subscriptions.$subscriptionId.tsx
 msgid "Update failed"
 msgstr "Update failed"
@@ -4240,15 +4505,51 @@ msgstr "UUID of the catalog venue to link."
 msgid "UUID or leave empty to clear."
 msgstr "UUID or leave empty to clear."
 
+#: src/features/board-admin/ui/plan-item-fields.tsx
+msgid "Vendor"
+msgstr "Vendor"
+
 #: src/pages/admin/master-venue.$venueId.tsx
 #: src/pages/admin/venues.$tenantKey.$venueId.tsx
 msgid "Venue"
 msgstr "Venue"
 
+#: src/features/board-admin/model/use-add-board-venue.ts
+msgid "Venue added"
+msgstr "Venue added"
+
+#: src/features/master-venue-admin/model/use-create-master-venue.ts
+#: src/features/tenant-venue-admin/model/use-create-tenant-venue.ts
+msgid "Venue created"
+msgstr "Venue created"
+
+#: src/features/master-venue-admin/model/use-delete-master-venue.ts
+#: src/features/tenant-venue-admin/model/use-delete-tenant-venue.ts
+msgid "Venue deleted"
+msgstr "Venue deleted"
+
+#: src/features/board-admin/model/use-add-board-venue.ts
+msgid "Venue has been added to the board."
+msgstr "Venue has been added to the board."
+
+#: src/features/board-admin/model/use-remove-board-venue.ts
+msgid "Venue has been removed from the board."
+msgstr "Venue has been removed from the board."
+
 #: src/features/board-admin/ui/add-board-venue-modal.tsx
 #: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
 msgid "Venue ID"
 msgstr "Venue ID"
+
+#: src/features/board-admin/model/use-remove-board-venue.ts
+msgid "Venue removed"
+msgstr "Venue removed"
+
+#: src/features/board-admin/model/use-patch-board-venue.ts
+#: src/features/master-venue-admin/model/use-update-master-venue.ts
+#: src/features/tenant-venue-admin/model/use-update-tenant-venue.ts
+msgid "Venue updated"
+msgstr "Venue updated"
 
 #: src/pages/admin/salesrooms.$tenantKey.$boardId.tsx
 #: src/pages/admin/venues.$tenantKey.$venueId.tsx
@@ -4256,6 +4557,10 @@ msgstr "Venue ID"
 #: src/shared/ui/admin-layout/nav-config.tsx
 msgid "Venues"
 msgstr "Venues"
+
+#: src/features/master-venue-admin/model/use-bulk-delete-master-venues.ts
+msgid "Venues deleted"
+msgstr "Venues deleted"
 
 #: src/features/edit-account/ui/edit-account-modal.tsx
 #: src/features/edit-user/ui/edit-user-modal.tsx

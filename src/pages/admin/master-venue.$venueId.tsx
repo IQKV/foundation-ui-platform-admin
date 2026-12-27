@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import {
   Container,
@@ -44,6 +43,7 @@ import {
 import dayjs from "dayjs";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { PageTitle } from "@/shared/lib/page-title";
+import { useModalState } from "@/shared/lib/use-modal-state";
 import { catalogApi } from "@/shared/api";
 import type { MasterVenue, MasterVenueAsset } from "@/entities";
 import { PageHeader } from "@/shared/ui";
@@ -357,9 +357,8 @@ function MasterVenueDetailPage() {
   const { venueId } = Route.useParams();
 
   const [editOpened, { open: openEdit, close: closeEdit }] = useDisclosure(false);
-  const [deleteOpened, { open: openDelete, close: closeDelete }] = useDisclosure(false);
   const [advancedOpened, { toggle: toggleAdvanced }] = useDisclosure(false);
-  const [deletedVenue, setDeletedVenue] = useState<MasterVenue | null>(null);
+  const deleteModal = useModalState<MasterVenue>();
 
   const {
     data: venue,
@@ -494,8 +493,7 @@ function MasterVenueDetailPage() {
               disabled={!venue}
               data-testid={TestSelectors.BUTTON.MASTER_VENUE_DETAIL_DELETE}
               onClick={() => {
-                setDeletedVenue(venue ?? null);
-                openDelete();
+                if (venue) deleteModal.open(venue);
               }}
             >
               <Trans>Delete</Trans>
@@ -857,9 +855,9 @@ function MasterVenueDetailPage() {
 
       <EditMasterVenueModal venue={venue ?? null} opened={editOpened} onClose={closeEdit} />
       <DeleteMasterVenueModal
-        venue={deletedVenue}
-        opened={deleteOpened}
-        onClose={closeDelete}
+        venue={deleteModal.item}
+        opened={deleteModal.opened}
+        onClose={deleteModal.close}
         onDeleted={handleDeleteSuccess}
       />
     </Container>

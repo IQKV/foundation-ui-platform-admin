@@ -1,31 +1,20 @@
-import { createElement } from "react";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { notifications } from "@mantine/notifications";
-import { IconCheck, IconX } from "@tabler/icons-react";
+import { t } from "@lingui/core/macro";
 import { salesroomApi } from "@/shared/api";
+import { useFormMutation } from "@/shared/lib/use-form-mutation";
 
 export function useRemoveBoardVenue(tenantKey: string, boardId: string, onSuccess?: () => void) {
-  const qc = useQueryClient();
-  return useMutation({
+  return useFormMutation({
     mutationFn: (boardVenueId: string) =>
       salesroomApi.removeBoardVenue(tenantKey, boardId, boardVenueId),
-    onSuccess: () => {
-      notifications.show({
-        title: "Venue removed",
-        message: "Venue has been removed from the board.",
-        color: "green",
-        icon: createElement(IconCheck, { size: 16 }),
-      });
-      void qc.invalidateQueries({ queryKey: ["admin", "salesroom-venues", tenantKey, boardId] });
-      onSuccess?.();
+    invalidateKeys: [["admin", "salesroom-venues", tenantKey, boardId]],
+    onSuccess,
+    successNotification: {
+      title: t`Venue removed`,
+      message: t`Venue has been removed from the board.`,
     },
-    onError: () => {
-      notifications.show({
-        title: "Failed",
-        message: "Could not remove venue from board.",
-        color: "red",
-        icon: createElement(IconX, { size: 16 }),
-      });
+    errorNotification: {
+      title: t`Failed`,
+      message: t`Could not remove venue from board.`,
     },
   });
 }

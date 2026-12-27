@@ -1,8 +1,6 @@
-import { notifications } from "@mantine/notifications";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { IconCheck, IconX } from "@tabler/icons-react";
-import { createElement } from "react";
+import { t } from "@lingui/core/macro";
 import { catalogApi } from "@/shared/api";
+import { useFormMutation } from "@/shared/lib/use-form-mutation";
 import { toWriteRequest } from "./types";
 import type { MasterVenueFormValues } from "./types";
 
@@ -11,28 +9,18 @@ interface UseCreateMasterVenueOptions {
 }
 
 export function useCreateMasterVenue({ onSuccess }: UseCreateMasterVenueOptions) {
-  const queryClient = useQueryClient();
-
-  return useMutation({
+  return useFormMutation({
     mutationFn: (values: MasterVenueFormValues) =>
       catalogApi.createMasterVenue(toWriteRequest(values)),
-    onSuccess: () => {
-      notifications.show({
-        title: "Venue created",
-        message: "The master venue has been created successfully.",
-        color: "green",
-        icon: createElement(IconCheck, { size: 16 }),
-      });
-      void queryClient.invalidateQueries({ queryKey: ["admin", "master-venues"] });
-      onSuccess();
+    invalidateKeys: [["admin", "master-venues"]],
+    onSuccess: () => onSuccess(),
+    successNotification: {
+      title: t`Venue created`,
+      message: t`The master venue has been created successfully.`,
     },
-    onError: () => {
-      notifications.show({
-        title: "Creation failed",
-        message: "Could not create the master venue. Please try again.",
-        color: "red",
-        icon: createElement(IconX, { size: 16 }),
-      });
+    errorNotification: {
+      title: t`Creation failed`,
+      message: t`Could not create the master venue. Please try again.`,
     },
   });
 }
