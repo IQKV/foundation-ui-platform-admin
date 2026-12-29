@@ -1,125 +1,127 @@
-# Project Name
+# Foundation UI — Platform Admin
 
-<!-- TEMPLATE: Replace the title above. Remove this comment block when done. -->
+A ready-to-deploy administration interface for SaaS platforms built on the iQ Key Value stack.
+Platform operators get a single, secure surface to manage every tenant, user, and commercial
+entity across the entire platform — without touching the tenant-facing product.
 
-<details>
-  <summary><strong>How to use this template (click to expand)</strong></summary>
+![CI](https://img.shields.io/github/actions/workflow/status/IQKV/foundation-ui-platform-admin/ci.yml?label=CI)
+![License](https://img.shields.io/github/license/IQKV/foundation-ui-platform-admin)
 
-1. Replace the title with your app name.
-2. Update the short description below.
-3. Add CI/coverage/license badges after the title.
-4. Fill in each section with real content; remove placeholder text.
-5. Delete this guidance block when finished.
+---
 
-</details>
+## What this is
 
-Short description of what this admin app does and who it is for.
+When you run a multi-tenant SaaS product, you need an internal control plane that sits
+above all tenants. This is that control plane. It is **not** the app your customers log
+into — it is the app your operators log into to manage everything those customers do.
 
-<!-- Badge examples (optional):
-![CI](https://img.shields.io/github/actions/workflow/status/ORG/REPO/ci.yml?label=CI)
-![License](https://img.shields.io/github/license/ORG/REPO)
--->
+Access requires the `PLATFORM_ADMIN` authority. Everyone else is redirected away.
 
-## About
+---
 
-Describe the purpose of the app, the platform surface it covers, and the authority required to access it.
+## What operators can do
 
-### Implemented
+### Identity & access
 
-- List of implemented areas / modules
+Operators can look up any user on the platform, see their full profile, which organizations
+they belong to, what authorities they hold, and which external (OIDC) identities are linked
+to their account. From the same screen they can edit profile details, reset a password,
+ban or unban an account, lock or unlock it, grant or revoke platform-level authority, and
+force-unmerge a stuck OIDC identity when a user needs account recovery help.
 
-### Not Implemented Yet
+### Organizations & members
 
-- List of planned areas
+Every tenant organization is visible in a searchable, filterable list. Operators can open
+an organization and see its overview, full member roster with their tenant-scoped roles
+(owner, admin, member), billing configuration, active subscriptions, and any refunds on
+record. Organization metadata and member roles can be edited directly.
 
-## Feature Status
+### Invitations
 
-| Area | Status | Notes |
-| ---- | ------ | ----- |
-|      |        |       |
+Operators can see all pending invitations across the platform, propose new ones, edit
+existing ones, and revoke them when needed.
 
-## Tech Stack
+### Subscriptions & billing
 
-- React 19 · TypeScript · Vite (SWC)
-- Mantine UI 9 · mantine-datatable · Tabler Icons
-- TanStack Router · TanStack Query · Zustand
-- Lingui · Zod · Mantine Form · Axios
-- Vitest · Playwright · OxLint · OxFmt
+The subscriptions list gives a platform-wide view of every active, paused, or cancelled
+subscription with search and status filtering. Operators can cancel, pause, or reactivate
+a subscription and update its quantity. The plan catalog is fully manageable: create new
+plans, edit pricing and details, delete obsolete ones.
 
-Architecture follows [Feature-Sliced Design](AGENTS.md).
+### Refunds
 
-## Prerequisites
+A dedicated refunds section lets operators review refund requests and their details across
+all tenants.
 
-- Node.js `^20.19.0` or `^22.12.0` or `>=24.0.0`
-- pnpm `>=10.33.2`
+### Announcements
 
-## Quick Start
+Operators can draft, publish, edit, and delete platform-wide announcements. Announcements
+support multiple translations so the same message reaches users in their own language.
 
-```bash
-git clone https://github.com/IQKV/<repo>.git
-cd <repo>
+### Audit & observability
 
-pnpm install
+The audit log gives a chronological record of significant actions taken across the platform.
+The webhook log tracks every outbound webhook event — searchable by tenant, filterable by
+status — with a detail view for each entry to help debug integration issues.
 
-cp .env.example .env.local
-# Set VITE_API_SERVER_URL to your API gateway
+### Notifications
 
-pnpm dev
-# → http://localhost:5173
-```
+Operators receive in-app notifications delivered over WebSocket. A notification bell in the
+navigation shows unread count and links to the full notification list.
 
-## Environment Variables
+### Operator account
 
-| Variable              | Example                       | Description                                    |
-| --------------------- | ----------------------------- | ---------------------------------------------- |
-| `VITE_API_SERVER_URL` | `https://api.example.com/api` | API base URL (production build)                |
-| `VITE_LOG_LEVEL`      | `info`                        | Client log level: `silent`, `info`, `debug`    |
-| `VITE_DEMO_MODE`      | `false`                       | Show demo sign-in helper (non-production only) |
+Each operator manages their own profile and password from the account screen.
 
-Copy `.env.example` to `.env.local`. For runtime overrides without a rebuild copy `public/config.js.example` to `public/config.js` and set `window.VITE_*` values.
+---
 
-## Scripts
+## Dashboard
 
-```bash
-pnpm dev                  # Vite dev server
-pnpm build                # Type-check + i18n compile + Vite build
-pnpm type-check           # TypeScript only
-pnpm lint                 # OxLint
-pnpm lint:fix             # OxLint --fix + OxFmt
-pnpm test                 # Vitest
-pnpm test:arch            # FSD architecture tests
-pnpm e2e                  # Playwright
-pnpm messages:extract     # Extract i18n strings
-pnpm messages:compile     # Compile PO catalogs
-```
+The landing screen shows live count cards for total users, organizations, and active
+subscriptions — each loading independently so a slow API call in one card never blocks
+the others.
 
-## Project Structure
+---
 
-```
-src/
-├── app/          # Providers, router bootstrap, runtime env
-├── processes/    # Session store, inactivity timer, theme
-├── pages/        # File-based routes (TanStack Router)
-├── widgets/      # Complex UI blocks
-├── features/     # User scenarios and business logic
-├── entities/     # Business entities and data models
-├── shared/       # API clients, UI kit, utilities, locales
-└── architecture.test.ts
-```
+## Feature status
 
-## Authorization Model
+| Area                 | Status  | Notes                                         |
+| -------------------- | ------- | --------------------------------------------- |
+| Sign-in & session    | Done    | `PLATFORM_ADMIN` required; inactivity timeout |
+| Dashboard            | Done    | Live count cards                              |
+| Users                | Done    | Full lifecycle management + OIDC remediation  |
+| Organizations        | Done    | Members, billing, subscriptions, refunds      |
+| Invitations          | Done    | Propose, edit, revoke                         |
+| Subscriptions        | Done    | Full lifecycle + quantity                     |
+| Plan catalog         | Done    | Create, edit, delete                          |
+| Announcements        | Done    | Multi-language publish flow                   |
+| Audit logs           | Done    | Platform-wide                                 |
+| Notifications        | Done    | In-app + WebSocket                            |
+| Refunds              | Done    | List + detail                                 |
+| Webhook logs         | Done    | Search, filter, detail                        |
+| Operator account     | Done    | Profile + password                            |
+| Impersonation        | Planned |                                               |
+| System health / jobs | Planned |                                               |
+| Advanced metrics     | Planned | MRR/ARR, growth charts                        |
 
-Describe the authority required and the route guard behavior.
+---
 
-```
-PLATFORM_ADMIN  — required for all /admin/* routes
-```
+## Deploying this for a new project
 
-## Documentation
+This repository is a GitHub template. Click **Use this template**, name your new repo,
+and the first push will automatically clean up template scaffolding and promote this file
+to `README.md`.
 
-- [Architecture Overview](./docs/architecture/README.md)
-- [Deployment Guide](./docs/deployment/README.md)
-- [Agent / FSD guide](./AGENTS.md)
+After that, three things need updating for your project:
+
+1. The repo URL in Quick Start (`IQKV/foundation-ui-platform-admin` → your repo)
+2. `VITE_API_SERVER_URL` in `.env.local` pointing at your API gateway
+3. The authority role name if your platform uses a different identifier than `PLATFORM_ADMIN`
+
+For everything else — setup, scripts, environment variables, architecture — see the
+[developer README](README.boilerplate.md) that the template workflow preserved alongside this file.
+
+---
 
 ## License
 
@@ -128,18 +130,3 @@ MIT — see [LICENSE](LICENSE).
 ## Contributing
 
 [Contributing Guidelines](.github/CONTRIBUTING.md) · [Code of Conduct](.github/CODE_OF_CONDUCT.md)
-
----
-
-<details>
-  <summary><strong>Pre-publish checklist (remove before merging)</strong></summary>
-
-- [ ] Title and description updated
-- [ ] Badges added
-- [ ] Implemented / Not Implemented sections filled
-- [ ] Feature Status table populated
-- [ ] Environment variables documented
-- [ ] Authorization model reflects actual roles
-- [ ] Links verified
-
-</details>
