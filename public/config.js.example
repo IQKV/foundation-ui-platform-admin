@@ -35,7 +35,7 @@ window.VITE_ENABLED_UI_ADDONS = "platform-health-notes,platform-ai-chat-sessions
 // window.VITE_APP_TITLE = "Key Value Admin";
 // window.VITE_APP_BRAND_NAME = "Key Value";
 // window.VITE_APP_BRAND_TAGLINE = "Admin";
-// window.VITE_APP_VENDOR_NAME = "iQKV Foundation Team";
+// window.VITE_APP_VENDOR_NAME = "iQ Key Value Team";
 
 // ── Auth page copy (optional) ─────────────────────────────────────────────────
 // window.VITE_APP_AUTH_SECTION_LABEL = "Operator access only";

@@ -51,7 +51,7 @@ export const authTagline = getConfig(
   "Manage users, organizations, and subscriptions across all tenants — secured by platform-level authentication.",
 )!;
 
-export const vendorName = getConfig("VITE_APP_VENDOR_NAME", "iQKV Foundation Team")!;
+export const vendorName = getConfig("VITE_APP_VENDOR_NAME", "iQ Key Value Team")!;
 
 /**
  * Navigation layout variant.
